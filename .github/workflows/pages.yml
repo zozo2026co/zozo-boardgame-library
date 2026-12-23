@@ -21,6 +21,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Responsive gallery browser test (local seed)
+        env:
+          VITE_DATA_MODE: local
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          npm run dev -- --host 127.0.0.1 > /tmp/zozo-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5173/ >/dev/null && break; sleep 1; done
+          python tests/gallery-check.py
       - name: Build with Supabase configuration
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}

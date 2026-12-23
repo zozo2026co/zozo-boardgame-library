@@ -14,6 +14,7 @@ with sync_playwright() as p:
     for k in range(1,7):
         assert page.get_by_text(f'{k} / 6폭',exact=False).is_visible()
         loc=page.locator('.painted-game')
+        loc.first.wait_for()
         assert loc.count()==22
         page.wait_for_function("()=>{const e=document.querySelector('.painting-image');return e&&e.complete&&e.naturalWidth>0}")
         links=loc.evaluate_all('(es)=>es.map(e=>e.getAttribute("href"))')
@@ -30,9 +31,11 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='고피쉬한자 7급 2').wait_for()
     page.get_by_text('아직 확인된 정보가 없습니다.').wait_for()
     page.goto('http://127.0.0.1:5173/')
+    page.get_by_role('button',name='검색',exact=True).click()
     page.get_by_role('searchbox').fill('Drecksau')
     assert page.locator('.game-box').count()==1
     page.get_by_role('button',name='초기화').click()
+    page.locator('.painted-game').first.wait_for()
     assert page.locator('.painted-game').count()==22
     # Simulate previous version on another browser preserving an edit and deletion.
     page.evaluate("""async()=>{const g=await fetch('./games.json').then(r=>r.json());const old=g.slice(1,66);old[0].title='스플렌더 보유판';localStorage.setItem('zozo-games-v1',JSON.stringify(old));localStorage.setItem('zozo-catalog-version','4')}""")

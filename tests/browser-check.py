@@ -10,6 +10,7 @@ with sync_playwright() as p:
  print('game boxes:',page.locator('.game-box').count())
  page.screenshot(path='desktop-preview.png',full_page=True)
  page.get_by_role('button',name='다음 폭').click()
+ page.locator('.game-box').first.wait_for()
  assert page.locator('.game-box').count()==22
  assert 'minhwa-chaekgado-2-v18.png' in page.locator('.painting-image').get_attribute('src')
  page.screenshot(path='second-preview.png',full_page=True)
@@ -19,6 +20,7 @@ with sync_playwright() as p:
   page.go_back()
   page.get_by_role('button',name='다음 폭').click()
  page.get_by_role('button',name='다음 폭').click()
+ page.locator('.game-box').first.wait_for()
  assert page.locator('.game-box').count()==22
  assert 'minhwa-chaekgado-3-v18.png' in page.locator('.painting-image').get_attribute('src')
  page.screenshot(path='third-preview.png',full_page=True)
@@ -37,9 +39,11 @@ with sync_playwright() as p:
   page.go_back()
  assert page.get_by_role('link',name='도블 상세 보기').get_attribute('data-shape')=='round-tin'
  assert page.get_by_role('link',name='하나비 상세 보기').get_attribute('data-shape')=='square-tin'
+ page.get_by_role('button',name='검색',exact=True).click()
  page.get_by_role('searchbox').fill('포트레이얼')
  assert page.locator('.game-box').count()==1
  page.get_by_role('button',name='초기화').click()
+ page.locator('.game-box').first.wait_for()
  assert page.locator('.game-box').count()==22
  page.get_by_role('link',name='+ 게임 등록').first.click()
  page.get_by_role('button',name='저장하기').click()
@@ -72,6 +76,7 @@ with sync_playwright() as p:
  page.get_by_text('목록을 불러올 수 없습니다').wait_for()
  page.get_by_role('button',name='초기 목록 복구').click()
  page.get_by_role('button',name='복구 확인').click()
+ page.locator('.game-box').first.wait_for()
  page.locator('.game-box').first.wait_for()
  assert page.locator('.game-box').count()==22
  assert not errors,errors
