@@ -1,0 +1,17 @@
+import {getGameDetails} from '../data/gameDetails.js';
+export default function RuleSummary({id}){
+ const data=getGameDetails(id);
+ if(!data)return <section className="rule-summary" aria-label="게임 기본 정보"><h2>게임 정보와 간단한 룰</h2><p className="rule-note">아직 확인된 정보가 없습니다.</p></section>;
+ return <section className="rule-summary" aria-label="게임 기본 정보와 간단한 룰">
+   <dl className="game-facts">
+    <div><dt>인원</dt><dd>{data.players}</dd></div>
+    <div><dt>권장 연령</dt><dd>{data.age}</dd></div>
+    <div><dt>플레이 시간</dt><dd>{data.duration}</dd></div>
+   </dl>
+   <h2>간단한 룰</h2>
+   <ol className="rule-steps">{data.rules.map((rule,i)=><li key={i}>{rule}</li>)}</ol>
+   <p className="rule-note">기본 진행 흐름을 요약한 내용입니다. 세부 규칙은 해당 판본의 설명서를 확인하세요.</p>
+   {data.note&&<p className="rule-note">{data.note}</p>}
+   <div className="rule-sources"><span>참고 자료</span>{data.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}</div>
+ </section>
+}

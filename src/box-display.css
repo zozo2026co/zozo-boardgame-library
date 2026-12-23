@@ -1,0 +1,94 @@
+/* Physical game boxes: shallow lids, adjacent edges, and varied orientation. */
+.display-cabinet{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:12px;background:linear-gradient(90deg,#65452f,#835b39 8%,#a1784e 33%,#815634 65%,#b18a5b 95%,#5a3c29);border:2px solid #62442e;box-shadow:0 10px 22px var(--shadow),inset 0 0 0 2px #b48c5c;position:relative}
+.display-cabinet:before,.display-cabinet:after{content:"";position:absolute;pointer-events:none;left:6px;right:6px;height:2px;background:#c9a36f;z-index:1}
+.display-cabinet:before{top:5px}.display-cabinet:after{bottom:5px}
+.display-cell{min-width:0;min-height:235px;display:flex;flex-direction:column;padding:15px 14px 0;position:relative;background:linear-gradient(180deg,#4c331a49 0,transparent 24%,transparent 83%,#6f4a2f25 100%),radial-gradient(ellipse at 50% 35%,#f2dfba,#c8a979);border:1px solid #694b32;box-shadow:inset 4px 7px 10px #4a301c58,inset -3px 0 8px #744f3438}
+.display-cell:after{content:"";position:absolute;bottom:0;left:0;right:0;height:9px;box-shadow:0 -1px 2px #49341a42;background:linear-gradient(#c8a26c 0%,#a77a44 21%,#7d522f 100%);pointer-events:none}
+.display-cell h3{align-self:center;font-family:"Noto Serif KR",Batang,serif;color:#5b442d;letter-spacing:.075em;font-size:.8rem;font-weight:600;border-bottom:1px solid #a68a605c;padding:2px 13px 6px}
+.display-inventory{padding:14px 0 17px;display:flex;flex:1;align-items:flex-end;align-content:flex-end;justify-content:center;flex-wrap:wrap;gap:12px;min-width:0}
+.box-stack{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width: min(50%,235px);min-width:128px;flex:1 1 148px}
+.box-standing{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:7px;flex:1 1 130px;min-width:0}
+.game-box{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;color:var(--box-ink);padding:4px 7px 6px 4px;border-radius:3px 4px 4px 3px;transition:transform .18s,filter .18s;box-shadow:2px 5px 5px #49341a65;background:linear-gradient(95deg,#0004,transparent 20%,#fff2 45%,#0005),var(--box-color);min-width:0;max-width:100%;flex-shrink:0;border:1px solid #3d271f65}
+.game-box:before{content:"";position:absolute;top:1px;left:2px;right:7px;height:3px;background:#fff5;border-radius:2px;z-index:2;pointer-events:none}
+.game-box:after{content:"";position:absolute;top:4px;bottom:3px;right:1px;width:5px;background:linear-gradient(90deg,#ffffff22,#0005);border-radius:0 1px 3px 0;pointer-events:none}
+.game-box:hover,.game-box:focus-visible{transform:translateY(-5px);filter:brightness(1.08);z-index:3}
+.box-face{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;width:100%;height:100%;background:linear-gradient(120deg,#fff1,transparent 60%,#0002),var(--box-color);padding:5px 4px;border:1px solid #0003;box-shadow:inset 0 1px 0 #fff6;text-align:center;border-radius:2px}
+.box-title,.box-english{display:block;position:relative;z-index:1;overflow-wrap:anywhere;word-break:keep-all;text-shadow:0 1px 0 #0001}
+.box-title{font-family:"Noto Serif KR",Batang,serif;font-size:clamp(.76rem,2.4vw,.95rem);font-weight:750;line-height:1.2}
+.box-english{font-family:Georgia,serif;font-weight:600;font-size:clamp(.54rem,1.65vw,.68rem);line-height:1.1}
+.box-motif{position:absolute;inset:0;opacity:.3;z-index:-1;pointer-events:none}
+.pattern-tile .box-motif{background:repeating-conic-gradient(from 45deg,var(--box-accent) 0 12.5%,transparent 0 25%) 0 0/32px 32px;mask-image:linear-gradient(90deg,#000,transparent 36%,transparent 64%,#000)}
+.pattern-check .box-motif{background:repeating-linear-gradient(90deg,transparent 0 15px,var(--box-accent) 15px 17px),repeating-linear-gradient(0deg,transparent 0 15px,var(--box-accent) 15px 17px)}
+.pattern-grid .box-motif{background:repeating-linear-gradient(90deg,transparent 0 18px,var(--box-accent) 19px 20px),repeating-linear-gradient(0deg,transparent 0 18px,var(--box-accent) 19px 20px);transform:rotate(-12deg) scale(1.4)}
+.pattern-dots .box-motif{background:radial-gradient(circle at 20% 22%,var(--box-accent) 0 8%,transparent 9%),radial-gradient(circle at 82% 80%,var(--box-accent) 0 13%,transparent 14%),radial-gradient(circle at 81% 20%,var(--box-accent) 0 4%,transparent 5%),radial-gradient(circle at 13% 83%,var(--box-accent) 0 6%,transparent 7%)}
+.pattern-wave .box-motif{background:repeating-radial-gradient(ellipse at 40% 140%,transparent 0 9px,var(--box-accent) 10px 12px,transparent 13px 24px)}
+.pattern-field .box-motif{background:linear-gradient(150deg,transparent 50%,var(--box-accent) 51% 63%,transparent 64%),linear-gradient(30deg,var(--box-accent) 0 19%,transparent 20%)}
+.pattern-trail .box-motif{background:repeating-linear-gradient(130deg,transparent 0 12px,var(--box-accent) 13px 18px,transparent 19px 34px)}
+.pattern-gem .box-motif{background:conic-gradient(from 30deg at 85% 14%,transparent,var(--box-accent),transparent 36%,var(--box-accent) 39%,transparent 48%)}
+.pattern-stars .box-motif{background:radial-gradient(var(--box-accent) 1.5px,transparent 2px) 0 0/19px 19px,radial-gradient(var(--box-accent) 1px,transparent 1.5px) 9px 8px/29px 29px}
+.stack-box{height:49px;width:100%;max-width:100%;border-radius:2px}
+.stack-box.large{height:52px}.stack-box.medium{height:44px;width:91%}.stack-box.small{height:38px;width:75%}
+.stack-box:nth-child(2n){transform:translateX(2px)}.stack-box:nth-child(2n):hover,.stack-box:nth-child(2n):focus-visible{transform:translate(2px,-4px)}
+.stack-box .box-face{gap:2px;padding:2px 8px}
+.stack-box .box-title{font-size:.85rem}.stack-box .box-english{font-size:.65rem}
+.face-box{width:90px;height:125px}.face-box.large{width:126px;height:142px}.face-box.small{width:75px;height:84px}
+.face-box .box-face{gap:5px;padding:5px}
+.tin{border-radius:12px;width:91px;height:92px;border:3px solid #a9aba4;background:linear-gradient(135deg,#e5e4dc,#8d928f 45%,#efebe2 70%,#7d817e);padding:3px 4px 5px 3px;box-shadow:2px 4px 5px #4d3d2f66}
+.tin:after,.tin:before{display:none}.tin .box-face{border-radius:7px;border:1px solid #5b5047;box-shadow:inset 1px 1px 2px #fff5}
+.shelf-reaction .tin:nth-child(1){border-radius:50%;width:94px;height:94px}.shelf-reaction .tin:nth-child(1) .box-face{border-radius:50%}
+.has-photo .box-face{padding:0}.box-photo{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
+.photo-title{position:absolute;bottom:0;left:0;right:0;background:#1d1c1bcc;color:#fff9e9;padding:2px 4px;font-size:.68rem;font-weight:600;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.shelf-strategy .box-stack{max-width:310px;flex-basis:100%}.shelf-strategy .stack-box{height:52px}.shelf-strategy .stack-box:nth-child(1){width:90%}.shelf-strategy .stack-box:nth-child(2){width:96%}.shelf-strategy .stack-box:nth-child(3){width:100%}
+.shelf-cards .box-stack{max-width:170px;flex:0 1 150px}.shelf-reaction .box-standing{flex-basis:100%}.shelf-puzzle .box-standing{flex:0 1 auto}.shelf-language .box-stack{max-width:245px}.shelf-language .face-box{width:98px;height:129px}
+.shelf-family .box-stack{max-width:250px}.shelf-family .box-standing{flex:0 1 auto}.shelf-family .face-box.medium{width:80px;height:125px}
+:root[data-theme=dark] .display-cabinet{background:linear-gradient(90deg,#4c3021,#755137 35%,#997349 65%,#4f3221);border-color:#4b3020;box-shadow:0 10px 20px #0008,inset 0 0 0 2px #9d774b}
+:root[data-theme=dark] .display-cell{background:radial-gradient(ellipse at 50% 40%,#445460,#263441 83%);box-shadow:inset 4px 6px 13px #08152199;border-color:#443021}
+:root[data-theme=dark] .display-cell h3{color:#ead2a8;border-color:#9b805a}
+:root[data-theme=dark] .display-cell:after{background:linear-gradient(#a38152,#80552f 30%,#4a2f1c)}
+@media(min-width:720px){
+ .display-cabinet{grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;padding:14px}
+ .display-cell{grid-column:span 6;min-height:253px;padding:16px 20px 0}
+ .shelf-family,.shelf-language{grid-column:span 7}
+ .shelf-strategy,.shelf-puzzle{grid-column:span 5}
+ .shelf-family{order:0}.shelf-strategy{order:1}.shelf-puzzle{order:2}.shelf-language{order:3}.shelf-reaction{order:4}.shelf-cards{order:5}
+ .display-cabinet.one-section .display-cell{grid-column:1/-1}
+ .display-inventory{gap:16px;padding-top:17px;padding-bottom:20px}
+ .box-stack{max-width:245px;flex-basis:175px}
+ .stack-box.large{height:57px}.stack-box.medium{height:49px}
+ .face-box.medium{height:143px;width:105px}.face-box.large{height:161px;width:136px}
+ .shelf-family .face-box.medium{height:145px;width:100px}
+ .shelf-language .face-box{height:139px;width:111px}
+ .tin{height:106px;width:107px}.shelf-reaction .tin:nth-child(1){height:108px;width:108px}
+ .shelf-strategy .stack-box{height:57px}
+ .shelf-cards .box-stack{max-width:220px;flex-basis:200px}
+ .stack-box .box-title{font-size:.95rem}.stack-box .box-english{font-size:.72rem}
+}
+@media(min-width:1000px){
+ .display-cell{min-height:266px}
+ .display-inventory{gap:21px}
+ .shelf-family .box-standing{gap:10px}
+ .shelf-family .face-box.medium{width:118px;height:162px}
+ .shelf-puzzle .box-stack{flex:1 1 160px}
+ .shelf-language .face-box{width:138px;height:161px}
+ .shelf-language .box-stack{max-width:300px}
+ .shelf-strategy .box-stack{max-width:370px}
+}
+@media(max-width:430px){
+ .display-cell{padding:10px 9px 0;min-height:212px}
+ .display-inventory{gap:9px;padding-bottom:16px}
+ .box-stack{width:auto;min-width:113px;flex-basis:115px}
+ .shelf-family .box-standing{flex-basis:125px}
+ .shelf-family .face-box.medium{width:67px;height:103px}
+ .box-standing{gap:5px}
+ .shelf-puzzle .face-box.large{width:99px;height:124px}
+ .shelf-language .face-box{width:83px;height:112px}
+ .tin{width:79px;height:79px}.shelf-reaction .tin:nth-child(1){width:83px;height:83px}
+ .stack-box .box-title{font-size:.77rem}.stack-box .box-english{font-size:.59rem}
+}
+@media(prefers-reduced-motion:reduce){.game-box{transition:none!important}}
+/* Keep smaller card titles inside the lid and fit the last row to its contents. */
+.stack-box.small{height:45px}
+.stack-box.small .box-title{font-size:.79rem;line-height:1.1}
+.stack-box.small .box-english{font-size:.59rem;line-height:1.1}
+.face-box.small .box-title{font-size:.76rem;letter-spacing:-.06em}
+@media(min-width:720px){.shelf-reaction,.shelf-cards{min-height:195px}.stack-box.small{height:48px}.face-box.small{width:86px;height:91px}}

@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {filterGames,validateGame,isGameList,upsertGame,removeGame} from '../src/lib/games.js';
+const games=JSON.parse(fs.readFileSync(new URL('../public/games.json',import.meta.url)));
+test('초기 게임 132종 및 유효한 데이터',()=>{assert.equal(games.length,132);assert.ok(isGameList(games))});
+test('한글, 영문, 공백 무시 검색',()=>{assert.equal(filterGames(games,{query:'포트레이얼'})[0].id,'portrayal');assert.equal(filterGames(games,{query:"that'slife"})[0].id,'thats-life');assert.equal(filterGames(games,{query:'오딘을 위하여'})[0].id,'odin')});
+test('종류와 난이도 복합 필터',()=>{const result=filterGames(games,{category:'가족 전략',difficulty:'쉬움'});assert.ok(result.length>=2);assert.ok(result.every(g=>g.category==="가족 전략"&&g.difficulty==="쉬움"));assert.equal(filterGames(games,{query:'no-such-game'}).length,0)});
+test('필수 항목, 중복 제목, 색상 검증',()=>{assert.ok(validateGame({...games[0],title:' '}).title);assert.ok(validateGame(games[0],games).title);assert.deepEqual(validateGame(games[0],games,games[0].id),{});assert.ok(validateGame({...games[0],color:'bad'}).color)});
+test('신규 등록, 수정, 삭제',()=>{const item={...games[0],title:'새 게임',english:'New Game'};const added=upsertGame(games,item);assert.equal(added.length,133);const id=added.at(-1).id;const edited=upsertGame(added,{...item,title:'수정된 게임'},id);assert.equal(edited.at(-1).title,'수정된 게임');assert.equal(edited.at(-1).id,id);assert.equal(removeGame(edited,id).length,132);assert.equal(games.length,132)});
+test('잘못된 저장 데이터 및 중복 ID 거부',()=>{assert.equal(isGameList(null),false);assert.equal(isGameList([games[0],games[0]]),false);assert.equal(isGameList([{id:'bad'}]),false);assert.equal(isGameList([]),true)});
+
+import {getGameDetails} from '../src/data/gameDetails.js';
+test('기본 66종의 읽기 전용 기본 정보와 규칙',()=>{
+ for(const g of games.slice(0,66)){const info=getGameDetails(g.id);assert.ok(info);assert.ok(info.players&&info.age&&info.duration);assert.equal(info.rules.length,3);assert.ok(info.sources.every(s=>s.url.startsWith('https://')))}
+ assert.equal(getGameDetails('new-game'),null);
+});
+test('소장 정보 수정은 읽기 전용 카탈로그를 바꾸지 않는다',()=>{
+ const updated=upsertGame(games,{...games[0],title:'아줄 나의 소장판'},'azul');
+ assert.equal(updated[0].title,'아줄 나의 소장판');assert.equal(getGameDetails('azul').players,'2~4명');
+});
+
+import {mergeNewSamples} from "../src/lib/games.js";
+test("새 카탈로그는 기존 수정 및 삭제를 보존하고 추가 112종만 합친다",()=>{const saved=games.slice(1,20).map(g=>({...g,title:g.title+" 소장판"})); const merged=mergeNewSamples(saved,games);assert.equal(merged.length,131);assert.equal(merged[0].title,saved[0].title);assert.ok(!merged.some(g=>g.id===games[0].id));assert.equal(mergeNewSamples(merged,games).length,131);});
+
+import {makePanels,paintedLayouts} from '../src/data/paintedLayouts.js';
+import {getBoxShape} from '../src/data/boxProfiles.js';
+test('132종은 중복 없이 고정한 6폭에 배치되며 삭제가 다른 위치를 바꾸지 않는다',()=>{
+ const panels=makePanels(games);
+ assert.equal(panels.length,6);
+ assert.deepEqual(panels.map(p=>p.games.length),[22,22,22,22,22,22]);
+ assert.equal(new Set(panels.flatMap(p=>p.games.map(g=>g.id))).size,132);
+ const deleted=makePanels(games.filter(g=>g.id!=='dobble'));
+ const i=panels[0].slots.findIndex(s=>s[0]==='dobble');
+ assert.equal(deleted[0].games[i],null);
+ assert.equal(deleted[0].games[i+1].id,panels[0].games[i+1].id);
+ assert.equal(getBoxShape(games.find(g=>g.id==='dobble')),'round-tin');
+ assert.equal(getBoxShape(games.find(g=>g.id==='hanabi')),'square-tin');
+ assert.equal(getBoxShape(games.find(g=>g.id==='tweegles')),'square-tin');
+ assert.equal(paintedLayouts.flatMap(p=>p.slots).length,132);
+});
+test('추가 게임은 실제 입력한 모양으로 확장 진열장에 배치된다',()=>{
+ const extra={...games[0],id:'extra',shape:'round-tin',size:'small'};
+ const panels=makePanels([...games,extra]);
+ assert.equal(panels.length,7);
+ assert.equal(getBoxShape(panels[6].games[0]),'round-tin');
+ assert.equal(panels[6].artwork,undefined);
+});
+
+test("기존 상자 형태를 수정하면 원본 그림 대신 확장 진열장에 놓인다",()=>{const changed=games.map(g=>g.id==="dobble"?{...g,shape:"square"}:g);const p=makePanels(changed);assert.equal(p[6].games[0].id,"dobble");assert.ok(p[0].games.includes(null));});
+
+test('v1.5에서 6폭으로 변경하면 기존 삭제를 복원하지 않고 추가한다',()=>{const saved=games.slice(1,40);const result=mergeNewSamples(saved,games,'2');assert.equal(result.length,131);assert.ok(!result.some(g=>g.id===games[0].id));assert.deepEqual(result.slice(39,43).map(g=>g.id),['terraforming-mars','streams','haenyeo','metro']);});
+
+test('v1.6~1.7의 기존 수정·삭제를 유지하며 이후 88종 추가',()=>{const saved=games.slice(1,44);const result=mergeNewSamples(saved,games,'3');assert.equal(result.length,131);assert.deepEqual(result.slice(43).map(g=>g.id),games.slice(44).map(g=>g.id));assert.ok(!result.some(g=>g.id===games[0].id));});
+
+test('v1.8 저장 데이터에서 66종만 추가하고 기존 편집·삭제를 유지',()=>{const saved=games.slice(1,66).map(g=>({...g,title:g.title+' 보유판'}));const merged=mergeNewSamples(saved,games,'4');assert.equal(merged.length,131);assert.equal(merged[0].title,saved[0].title);assert.equal(mergeNewSamples(merged,games,'5').length,131);assert.ok(!merged.some(g=>g.id===games[0].id));assert.ok(merged.some(g=>g.id==='gofish-hanja-1'));assert.ok(merged.some(g=>g.id==='gofish-hanja-2'));});
+test('딕싯과 기념일 확장은 인접 배치되고 첫 폭 매직 폴드와 중복되지 않는다',()=>{const p=makePanels(games);assert.ok(p[0].games.some(g=>g.id==='magic-fold'));const i=p[4].games.findIndex(g=>g.id==='dixit');assert.equal(p[4].games[i+1].id,'dixit-anniversary');assert.equal(p.flatMap(x=>x.games).filter(g=>g.id==='dixit').length,1);});
+test('추가 66종 상세 미검증 데이터는 기존 검증 정보와 구분',()=>{for(const g of games.slice(66))assert.equal(getGameDetails(g.id),null);});
+
+import {makeBackup,parseBackup,mergeBackup,summarizeBackup} from '../src/lib/backup.js';
+test('백업 JSON 왕복 시 등록 데이터와 사진을 보존한다',()=>{
+ const input=[{...games[0],image:'data:image/png;base64,AAAA',title:'개인 소장판'}];
+ const output=parseBackup(JSON.stringify(makeBackup(input)));
+ assert.deepEqual(output.games,input);
+});
+test('손상 파일, 다른 형식, 중복 ID, 잘못된 필드 백업을 거부한다',()=>{
+ assert.throws(()=>parseBackup('잘못된 JSON'));
+ assert.throws(()=>parseBackup(JSON.stringify(games)));
+ assert.throws(()=>parseBackup(JSON.stringify({...makeBackup(games),games:[games[0],games[0]]})));
+ assert.throws(()=>parseBackup(JSON.stringify({...makeBackup(games),games:[{...games[0],title:123}]})));
+});
+test('백업 병합은 기존 수정 내용을 덮어쓰지 않고 신규 항목만 추가한다',()=>{
+ const old=[{...games[0],title:'내가 수정한 제목'}];
+ const incoming=[games[0],games[1]];
+ const result=mergeBackup(old,incoming);
+ assert.equal(result.length,2);assert.equal(result[0].title,old[0].title);
+ assert.equal(summarizeBackup(old,incoming).changedCount,1);
+ assert.equal(summarizeBackup(old,incoming).newCount,1);
+});
+
+test('잘못된 필드 자료형과 ID는 예외 없이 거부한다',()=>{
+ for(const field of ['title','english','description','image','color']){
+  assert.equal(isGameList([{...games[0],[field]:123}]),false);
+ }
+ assert.equal(isGameList([{...games[0],id:'bad/id'}]),false);
+ assert.ok(validateGame({...games[0],title:42},games).title);
+});

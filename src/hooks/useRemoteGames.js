@@ -1,0 +1,47 @@
+import {useCallback,useEffect,useState} from 'react';
+import {createGameRepository} from '../lib/supabaseGames.js';
+import {isGameList,validateGame,upsertGame,removeGame} from '../lib/games.js';
+
+let repository;
+function getRepository(){
+ if(!repository)repository=createGameRepository(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
+ return repository;
+}
+async function defaults(){
+ const response=await fetch(import.meta.env.BASE_URL+'games.json');
+ if(!response.ok)throw new Error('초기 게임 목록 요청에 실패했습니다.');
+ const data=await response.json();
+ if(!isGameList(data))throw new Error('초기 게임 목록 형식이 올바르지 않습니다.');
+ return data;
+}
+export function useRemoteGames(){
+ const [games,setGames]=useState([]);
+ const [status,setStatus]=useState('loading');
+ const [error,setError]=useState('');
+ const load=useCallback(async(ignore=()=>false)=>{
+  setStatus('loading');setError('');
+  try{
+   const repo=getRepository();
+   await repo.initialize(await defaults());
+   const next=await repo.list();
+   if(!ignore()){setGames(next);setStatus('ready');}
+  }catch(e){if(!ignore()){setError(e.message||'원격 요청에 실패했습니다.');setStatus('error');}}
+ },[]);
+ useEffect(()=>{let cancelled=false;load(()=>cancelled);return()=>{cancelled=true;};},[load]);
+ async function save(game,id){
+  const errors=validateGame(game,games,id);
+  if(Object.keys(errors).length)throw new Error(Object.values(errors)[0]);
+  const next=upsertGame(games,game,id);
+  const item=id?next.find(g=>g.id===id):next.at(-1);
+  if(!item)throw new Error('수정할 게임이 없습니다.');
+  if(id)await getRepository().update(item);else await getRepository().create(item);
+  setGames(current=>id?current.map(g=>g.id===id?item:g):[...current,item]);
+ }
+ async function remove(id){await getRepository().remove(id);setGames(current=>removeGame(current,id));}
+ async function restore(next){
+  if(!isGameList(next))throw new Error('게임 목록 형식이 잘못되었습니다.');
+  await getRepository().replace(next);setGames(next);
+ }
+ // No reset of an unreadable remote collection: retry without destructive operations.
+ return {games,status,error,retry:load,save,remove,restore,mode:'remote'};
+}
