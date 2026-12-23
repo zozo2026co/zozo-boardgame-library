@@ -79,6 +79,24 @@ with sync_playwright() as p:
     page.locator('.painted-game').first.wait_for()
     page.get_by_role('link',name='아줄 상세 보기').click()
     page.get_by_role('heading',name='아줄',exact=True).wait_for()
+    # Context state is shared across route changes and remembered on reload.
+    page.get_by_role('button',name='어두운 테마로 전환').click()
+    page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+    assert page.evaluate("localStorage.getItem('zozo-theme')")=='dark'
+    page.set_viewport_size({'width':1440,'height':900})
+    page.get_by_role('navigation',name='주 메뉴').get_by_role('link',name='소장 목록').click()
+    page.get_by_role('heading',name='소장 목록',exact=True).wait_for()
+    assert page.get_by_role('button',name='밝은 테마로 전환').is_visible()
+    page.reload()
+    page.get_by_role('heading',name='소장 목록',exact=True).wait_for()
+    page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+    assert page.get_by_role('button',name='밝은 테마로 전환').is_visible()
+    page.get_by_role('button',name='밝은 테마로 전환').click()
+    page.wait_for_function("document.documentElement.dataset.theme === 'light'")
+    assert page.evaluate("localStorage.getItem('zozo-theme')")=='light'
+    # Keep test navigation independent of the owner's actual collection.
+    page.goto('http://127.0.0.1:5173/#/missing-test-route')
+    page.get_by_role('heading',name='페이지를 찾을 수 없습니다.').wait_for()
     assert not errors,errors
     browser.close()
-    print('PASS: seven panels, 132 unique links, blank box registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail')
+    print('PASS: seven panels, 132 unique links, blank box registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')
