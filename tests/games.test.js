@@ -27,9 +27,9 @@ import {makePanels,paintedLayouts} from '../src/data/paintedLayouts.js';
 import {getBoxShape} from '../src/data/boxProfiles.js';
 test('132종은 중복 없이 고정한 6폭에 배치되며 삭제가 다른 위치를 바꾸지 않는다',()=>{
  const panels=makePanels(games);
- assert.equal(panels.length,6);
- assert.deepEqual(panels.map(p=>p.games.length),[22,22,22,22,22,22]);
- assert.equal(new Set(panels.flatMap(p=>p.games.map(g=>g.id))).size,132);
+ assert.equal(panels.length,7);
+ assert.deepEqual(panels.map(p=>p.games.length),[22,22,22,22,22,22,22]);
+ assert.equal(new Set(panels.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,132);
  const deleted=makePanels(games.filter(g=>g.id!=='dobble'));
  const i=panels[0].slots.findIndex(s=>s[0]==='dobble');
  assert.equal(deleted[0].games[i],null);
@@ -43,18 +43,18 @@ test('추가 게임은 실제 입력한 모양으로 확장 진열장에 배치�
  const extra={...games[0],id:'extra',shape:'round-tin',size:'small'};
  const panels=makePanels([...games,extra]);
  assert.equal(panels.length,7);
- assert.equal(getBoxShape(panels[6].games[0]),'round-tin');
- assert.equal(panels[6].artwork,undefined);
+ assert.equal(getBoxShape(panels[6].games.find(Boolean)),'round-tin');
+ assert.equal(panels[6].artwork,"minhwa-chaekgado-7-v22.png");
 });
 
-test("기존 상자 형태를 수정하면 원본 그림 대신 확장 진열장에 놓인다",()=>{const changed=games.map(g=>g.id==="dobble"?{...g,shape:"square"}:g);const p=makePanels(changed);assert.equal(p[6].games[0].id,"dobble");assert.ok(p[0].games.includes(null));});
+test("기존 상자 형태를 수정하면 원본 그림 대신 확장 진열장에 놓인다",()=>{const changed=games.map(g=>g.id==="dobble"?{...g,shape:"square"}:g);const p=makePanels(changed);assert.equal(p[6].games.find(Boolean).id,"dobble");assert.ok(p[0].games.includes(null));});
 
 test('v1.5에서 6폭으로 변경하면 기존 삭제를 복원하지 않고 추가한다',()=>{const saved=games.slice(1,40);const result=mergeNewSamples(saved,games,'2');assert.equal(result.length,131);assert.ok(!result.some(g=>g.id===games[0].id));assert.deepEqual(result.slice(39,43).map(g=>g.id),['terraforming-mars','streams','haenyeo','metro']);});
 
 test('v1.6~1.7의 기존 수정·삭제를 유지하며 이후 88종 추가',()=>{const saved=games.slice(1,44);const result=mergeNewSamples(saved,games,'3');assert.equal(result.length,131);assert.deepEqual(result.slice(43).map(g=>g.id),games.slice(44).map(g=>g.id));assert.ok(!result.some(g=>g.id===games[0].id));});
 
 test('v1.8 저장 데이터에서 66종만 추가하고 기존 편집·삭제를 유지',()=>{const saved=games.slice(1,66).map(g=>({...g,title:g.title+' 보유판'}));const merged=mergeNewSamples(saved,games,'4');assert.equal(merged.length,131);assert.equal(merged[0].title,saved[0].title);assert.equal(mergeNewSamples(merged,games,'5').length,131);assert.ok(!merged.some(g=>g.id===games[0].id));assert.ok(merged.some(g=>g.id==='gofish-hanja-1'));assert.ok(merged.some(g=>g.id==='gofish-hanja-2'));});
-test('딕싯과 기념일 확장은 인접 배치되고 첫 폭 매직 폴드와 중복되지 않는다',()=>{const p=makePanels(games);assert.ok(p[0].games.some(g=>g.id==='magic-fold'));const i=p[4].games.findIndex(g=>g.id==='dixit');assert.equal(p[4].games[i+1].id,'dixit-anniversary');assert.equal(p.flatMap(x=>x.games).filter(g=>g.id==='dixit').length,1);});
+test('딕싯과 기념일 확장은 인접 배치되고 첫 폭 매직 폴드와 중복되지 않는다',()=>{const p=makePanels(games);assert.ok(p[0].games.some(g=>g.id==='magic-fold'));const i=p[4].games.findIndex(g=>g.id==='dixit');assert.equal(p[4].games[i+1].id,'dixit-anniversary');assert.equal(p.flatMap(x=>x.games).filter(g=>g?.id==='dixit').length,1);});
 test('추가 66종 상세 미검증 데이터는 기존 검증 정보와 구분',()=>{for(const g of games.slice(66))assert.equal(getGameDetails(g.id),null);});
 
 import {makeBackup,parseBackup,mergeBackup,summarizeBackup} from '../src/lib/backup.js';
@@ -84,4 +84,18 @@ test('잘못된 필드 자료형과 ID는 예외 없이 거부한다',()=>{
  }
  assert.equal(isGameList([{...games[0],id:'bad/id'}]),false);
  assert.ok(validateGame({...games[0],title:42},games).title);
+});
+
+test('제7폭 22개 빈 상자, 등록 위치 유지, 삭제 시 빈 상자 복원, 154종 이후 확장',()=>{
+ const empty=makePanels(games)[6];assert.equal(empty.games.length,22);assert.ok(empty.games.every(g=>g===null));
+ const a=upsertGame(games,{...games[0],title:'신규 A',english:'New A',size:'small',shape:'round-tin'});
+ const b=upsertGame(a,{...games[0],title:'신규 B',english:'New B',size:'small'});
+ const first=a.at(-1),second=b.at(-1);assert.notEqual(first.gallerySlot,second.gallerySlot);
+ const edited=upsertGame(b,{...second,title:'신규 B 수정'},second.id);
+ assert.equal(edited.at(-1).gallerySlot,second.gallerySlot);
+ const panel=makePanels(removeGame(edited,first.id))[6];
+ assert.equal(panel.games[panel.slots.findIndex(s=>s.id===first.gallerySlot)],null);
+ assert.equal(panel.games[panel.slots.findIndex(s=>s.id===second.gallerySlot)].id,second.id);
+ const big=[...games,...Array.from({length:23},(_,i)=>({...games[0],id:'overflow-'+i}))];
+ const expanded=makePanels(big);assert.equal(expanded.length,8);assert.equal(expanded[6].games.filter(Boolean).length,22);assert.equal(expanded[7].games.length,1);
 });

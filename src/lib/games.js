@@ -1,3 +1,4 @@
+import {reserveGallerySlot} from "../data/paintedLayouts.js";
 export const categories=['가족 전략','심화 전략','두뇌·퍼즐','순발력·관찰','언어·표현','협동·카드'];
 export const levels=['쉬움','보통','어려움'];
 export const sizes=['small','medium','large'];
@@ -21,7 +22,7 @@ export function validateGame(game, games=[], id){
  return errors;
 }
 export function isGameList(value){return Array.isArray(value)&&value.every(g=>g&&typeof g==='object'&&typeof g.id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(g.id)&&Object.keys(validateGame(g)).length===0)&&new Set(value.map(g=>g.id)).size===value.length;}
-export function upsertGame(games,game,id){const next={...game,title:game.title.trim(),english:game.english.trim(),id:id||crypto.randomUUID()};return id?games.map(g=>g.id===id?next:g):[...games,next];}
+export function upsertGame(games,game,id){const next={...game,title:game.title.trim(),english:game.english.trim(),id:id||crypto.randomUUID()};const slot=reserveGallerySlot(games,{...next,gallerySlot:games.find(g=>g.id===id)?.gallerySlot});if(slot)next.gallerySlot=slot;else delete next.gallerySlot;return id?games.map(g=>g.id===id?next:g):[...games,next];}
 export function removeGame(games,id){return games.filter(g=>g.id!==id);}
 
 // Append only additions after the saved version; never restore deleted old entries or overwrite edits.

@@ -21,6 +21,6 @@ export default function Shelf({games}){
   </div>
   <div id="gallery-filters" hidden={!searchOpen}><Filters filters={filters} onChange={setFilters}/></div>
   {active&&<div className="gallery-results"><span aria-live="polite">{filtered.length}종 검색 결과</span><button className="text-button" onClick={clear}>작품으로 돌아가기</button></div>}
-  {!filtered.length?<Empty><button className="button secondary" onClick={clear}>필터 초기화</button><Link className="button" to="/games/new">게임 등록</Link></Empty>:active?<div className="filtered-display">{filtered.map(g=><GameSpine key={g.id} game={g}/>)}</div>:<PaintedCabinet games={games}/>}
+  {active&&!filtered.length?<Empty><button className="button secondary" onClick={clear}>필터 초기화</button><Link className="button" to="/games/new">게임 등록</Link></Empty>:active?<div className="filtered-display">{filtered.map(g=><GameSpine key={g.id} game={g}/>)}</div>:<PaintedCabinet games={games}/>}
  </section>;
 }

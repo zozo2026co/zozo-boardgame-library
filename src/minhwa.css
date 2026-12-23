@@ -162,3 +162,20 @@
  .gallery-shell .gallery-exhibit{flex:1;display:flex;flex-direction:column;justify-content:center}
  .gallery-shell .gallery-exhibit:has(.zoomed){justify-content:flex-start}
 }
+
+/* The seventh painting separates the illustrated furniture from the React objects.
+   Untitled boxes have no text, labels or decorative motifs. */
+.future-slot{position:absolute;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.future-box{box-sizing:border-box;position:relative;width:95%;height:var(--blank-height);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.3cqw;color:var(--box-ink);background:linear-gradient(112deg,#ffffff22 0%,transparent 42%,#36220d25 100%),var(--box-color);border:.12cqw solid #3d2f24;box-shadow:inset -.52cqw 0 0 #39271d37,inset .22cqw .19cqw 0 #fff6d24d,.3cqw .25cqw .28cqw #0007;border-radius:.18cqw;text-align:center;overflow:hidden;padding:.7cqw}
+.future-slot[data-size=large] .future-box.filled{height:98%}
+.future-slot[data-size=medium] .future-box.filled{height:83%;width:92%}
+.future-slot[data-size=small] .future-box.filled{height:68%;width:82%}
+.future-slot[data-shape=square] .future-box,.future-slot[data-shape=square-tin] .future-box,.future-slot[data-shape=round-tin] .future-box{height:auto;aspect-ratio:1;max-height:100%}
+.future-slot[data-shape=round-tin] .future-box{border-radius:50%;border:.3cqw double #8d8269;box-shadow:inset 0 0 0 .22cqw #ffffff25,.3cqw .25cqw .28cqw #0007}
+.future-slot[data-shape=square-tin] .future-box{border-radius:8%;border:.3cqw double #8d8269}
+.future-box.filled{pointer-events:auto;cursor:pointer}
+.future-box.filled:hover,.future-box.filled:focus-visible{outline:.25cqw solid #fae1a0;outline-offset:.16cqw;z-index:3}
+.future-motif{font-size:2.6cqw;line-height:1;opacity:.8}
+.future-title{font:700 1.15cqw/1.2 "Noto Serif KR",Batang,serif;word-break:keep-all;overflow-wrap:anywhere}
+.future-english{font:600 .72cqw/1.2 Georgia,serif;overflow-wrap:anywhere}
+.future-slot[data-shape=square] .future-box.filled,.future-slot[data-shape=square-tin] .future-box.filled,.future-slot[data-shape=round-tin] .future-box.filled{height:auto}

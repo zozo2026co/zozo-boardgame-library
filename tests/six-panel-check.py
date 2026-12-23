@@ -12,7 +12,7 @@ with sync_playwright() as p:
     page.get_by_text('132종의 소장품',exact=False).wait_for()
     all_links=[]
     for k in range(1,7):
-        assert page.get_by_text(f'{k} / 6폭',exact=False).is_visible()
+        assert page.get_by_text(f'{k} / 7폭',exact=False).is_visible()
         loc=page.locator('.painted-game')
         loc.first.wait_for()
         assert loc.count()==22
@@ -26,7 +26,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(root/'design-review'/f'runtime-panel-{k}.png'),full_page=True)
         if k<6: page.get_by_role('button',name='다음 폭').click()
     assert len(set(all_links))==132
-    assert page.get_by_role('button',name='다음 폭').is_disabled()
+    assert page.get_by_role('button',name='다음 폭').is_enabled()
     page.get_by_role('link',name='고피쉬한자 7급 2 상세 보기').click()
     page.get_by_role('heading',name='고피쉬한자 7급 2').wait_for()
     page.get_by_text('아직 확인된 정보가 없습니다.').wait_for()

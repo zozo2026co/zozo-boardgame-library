@@ -15,7 +15,7 @@ with sync_playwright() as p:
  assert page.locator('.painted-game').count()==22
  for i in range(9): page.get_by_role('button',name='다음 폭').click()
  assert page.get_by_text('10 / 10폭',exact=False).is_visible()
- assert page.locator('.expansion-shelf .game-box').count()==8
+ assert page.locator('.expansion-shelf .game-box').count()==6
  assert page.get_by_role('button',name='다음 폭').is_disabled()
  page.get_by_role('button',name='검색',exact=True).click()
  page.get_by_role('searchbox').fill('검증용 게임 199')
