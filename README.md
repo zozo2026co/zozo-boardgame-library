@@ -1,200 +1,342 @@
 # ZOZO Boardgame Library — 보드게임 책가도
 
-Codyssey Mission 1-2 | React SPA | Version 2.0 (Supabase 원격 CRUD)
+**Codyssey Mission 1-2 · React SPA · 최종 제출판 v2.3**
 
-단청과 채색 민화의 섬세한 먹선, 전통 소품을 현대적인 보드게임 컬렉션 관리와 결합한 싱글 페이지 앱입니다. 여섯 민화의 배색과 문양을 유지하며 상자 모양에 맞게 수정하고 게임 상자에 데이터 기반의 클릭 영역과 한글·영문 제목을 연결합니다. 기본 22개씩 여섯 폭, 제7폭 22개 빈 상자, 이후 20개씩 여러 폭으로 나눠 표시하며 200종 규모도 지원합니다. 좁은 화면에서는 확대 진열을 좌우로 감상하거나 전체 그림을 볼 수 있습니다. 검색 결과는 별도의 게임 상자 화면으로 표시합니다. 제1폭 채색 화조는 원형 도블, 사각 틴 하나비·트위글스, 작은 카드 상자를 구분하며 제2폭 석록 청화는 단청·대나무·국화와 청화백자를 중심으로 차별화했습니다. 현재 132종은 고정 작품 여섯 폭에 22종씩 배치됩니다. 새 게임 또는 사용자가 상자 형태나 크기를 바꾼 소장품은 7폭 이상의 데이터 기반 진열장에 표시되므로 다른 게임의 위치가 뒤바뀌지 않습니다. 각 폭의 그림은 실제 제품 디자인이 아닌 전시용 재해석입니다. 상자 형태는 제품 이미지 및 소장 사진의 시각적 분류를 참고하고 크기 비율은 미술적 근사치입니다. 게임 상자 색상·크기·난이도는 전시용 분류이며 공식 지표나 실제 박스의 정확한 재현이 아닙니다. 가로 상자, 정면 상자, 원형·사각 틴케이스로 배치합니다. 현재의 상자 그림은 실물 사진이 아닌 전시용 디자인입니다. 초기 66종의 상세 화면은 외부 제품 이미지와 출처를 연결합니다(65종의 이미지). 추가 66종은 제품 이미지와 규칙 확인 중이며 화면에 미등록 상태를 표시합니다. 포트레이얼은 제품 판본 출처만 연결했으며 이미지 미등록입니다. 외부 이미지가 차단되면 오류 안내와 출처 링크를 보여줍니다. 소장판과 참고 판본이 다를 수 있습니다. 자신이 등록한 사진이 우선하며, 수정 화면에서 추가할 수 있습니다.
+조선 민화 책가도를 모티브로 개인 소장 보드게임을 등록하고 관리하는 웹서비스입니다. 그림을 감상하는 경험과 실제 데이터 관리 기능을 결합했습니다.
 
-## 평가 전 핵심 학습 (V2.0)
+- **[서비스 바로 가기](https://zozo2026co.github.io/zozo-boardgame-library/)**
+- [소스 저장소](https://github.com/zozo2026co/zozo-boardgame-library)
+- [최종 자동 테스트·배포 결과 (성공)](https://github.com/zozo2026co/zozo-boardgame-library/actions/runs/51334848696)
+- [Supabase 설정 과정](SUPABASE-설정.md) · [개발 과정 및 이전 버전 기록](docs/DEVELOPMENT-HISTORY.md)
 
-- **SPA / 라우팅:** React의 HashRouter로 URL 해시가 바뀌면 전체 페이지를 새로 불러오지 않고 해당 컴포넌트만 렌더링합니다. GitHub Pages에서 서버측 라우팅 설정 없이 사용할 수 있습니다.
-- **동적 라우트:** 책가도의 상자는 `/games/:id` 링크입니다. GameDetail에서 useParams로 ID를 읽고 배열에서 소장품을 찾습니다.
-- **데이터 분리:** `public/games.json`은 초기 소장품 목록, `useRemoteGames`는 Supabase 연동과 원격 CRUD, `useGames`는 로컬 검증·이전 버전 보존을 담당합니다. `src/data/gameDetails.js`는 출처가 있는 읽기 전용 인원·연령·시간·간단한 룰입니다. 같은 ID로 조회하되 저장된 소장 정보를 덮어쓰지 않습니다. 신규 게임의 참고 정보가 없으면 미등록 상태를 표시합니다.
-- **컴포넌트 / 커스텀 훅:** RuleSummary는 규칙 표시를 담당하고, useFilters는 검색·분류·난이도 로직을 재사용합니다. useGames는 데이터 상태·저장을 담당합니다.
-- **CRUD:** Create(등록), Read(목록/상세), Update(소장 이름·분류·사진 등 수정), Delete(두 단계 확인 삭제). 출처에 근거한 규칙 정보는 사용자의 확정에 따라 읽기 전용입니다.
-- **검증:** npm test는 데이터·검색·폼·CRUD·조회 분리를 점검합니다. 브라우저 테스트는 링크, 오류/빈 상태, 새로고침 후 저장, 반응형, 200종 페이지 전환을 확인합니다.
-- **한계와 확장:** 원격 모드에서는 Supabase에 게임 목록을 저장하지만 익명 게스트 계정은 브라우저 변경 시 접근이 어려우므로 JSON 백업을 이용합니다. 로컬 시험 모드는 브라우저에만 데이터를 저장합니다. 소장 목록의 백업·복원 메뉴에서 JSON 파일을 내보내거나 가져올 수 있습니다. 데이터의 판본 차이는 참고 자료 및 주석을 확인하세요. 200종은 구조 검증을 마쳤고 실소장 목록 및 규칙은 단계적으로 작성합니다.
+## 1. 프로젝트 소개와 구현 목표
 
-로컬 시험 모드의 기존 저장 목록은 v1.8 전환 시 이전 카탈로그 버전에 맞춰 새로운 22종(v1.5 이전 26종, v1.3 이전 46종)만 중복 없이 추가하고 기존 소장품 수정·삭제를 보존합니다. 브라우저 저장이 실패하면 원래 목록을 계속 사용합니다.
+| 구분 | 내용 |
+|---|---|
+| 핵심 데이터 | 보드게임 한 종의 소장 정보: 제목, 원어 제목, 분류, 난이도, 상자 크기·형태·색상, 소개, 사진 |
+| 데이터 관리 | Supabase 기반 등록·조회·수정·삭제, 검색, JSON 백업과 복원 |
+| 시각화 | 기본 132종을 제1~6폭에 배치, 제7폭에 신규 소장품을 위한 22개 무제목 상자 |
+| 사용자 경험 | 익명 게스트 로그인으로 별도 회원가입 없이 체험, PC·모바일 감상, 라이트·다크 모드 |
+| 학습 목표 | 라우팅 → 컴포넌트 → 이벤트 → 상태 변경 → 비동기 요청 → 화면 갱신의 연결 이해 |
 
-## 실행 방법 (Windows PowerShell / VS Code)
+그림 배경과 게임 정보를 분리했습니다. 초기 132종은 등록한 데이터이며 제7폭의 빈 상자는 게임 데이터가 아닙니다. 새 게임을 등록하면 크기와 형태가 반영된 상자가 나타나고 삭제하면 해당 자리가 비워집니다. 추가 등록이 제7폭 정원(22개)을 넘으면 일반 확장 진열장으로 표시합니다. 판본별 실제 상자 크기와 그림은 정확히 동일하지 않을 수 있습니다.
 
-Node.js 22.12 이상 또는 24 LTS 권장. React 19, Vite 7, React Router 7, Supabase JS 2, 순수 CSS, Node Test Runner 및 Playwright.
+## 2. 평가자 시연 순서 (약 3~5분)
 
-### 원격 연결 (제출 필수)
+1. 서비스에 접속하여 첫 화면, 7폭 전환, 확대 버튼을 확인합니다.
+2. 제1폭의 **아줄**을 클릭해 상세 정보로 이동합니다. 소장 목록에서 한글·영문 검색, 분류·난이도 필터, 일치하지 않는 결과의 빈 상태를 확인합니다.
+3. **+ 게임 등록**을 누르고 제목을 비운 채 저장하면 필수 입력 오류가 표시됩니다.
+4. 테스트용 한국어·원어 제목(예: '평가용 게임', 'Evaluation Game')을 넣고 저장합니다. 목록 수가 증가하고 제7폭에도 새 데이터가 표시됩니다.
+5. 등록한 테스트 게임의 상세 화면에서 **정보 수정**으로 들어가 제목을 바꿉니다. 저장한 다음 새로고침해 원격 저장 내용을 확인합니다.
+6. **본인이 등록한 테스트 게임만** 삭제합니다. 두 단계 확인 뒤 목록과 제7폭의 빈 상자가 갱신됩니다.
+7. 헤더의 달 모양 테마 버튼을 눌러 상세·목록 이동 및 새로고침 후 다크 모드가 유지되는지 확인합니다.
+8. 소장 목록에서 백업·복원 화면을 확인하고, 주소에 `#/not-found-test`를 입력해 Not Found 화면을 확인합니다.
 
-`supabase/schema.sql`을 새 Supabase 프로젝트 SQL Editor에서 한 번 실행하고, Authentication에서 Anonymous Sign-Ins를 활성화합니다. `.env.example`을 복사해 `.env`를 만든 뒤 프로젝트 URL과 **publishable key**를 입력합니다. Dashboard의 service_role/secret key는 클라이언트에 넣지 않습니다. 실제 Supabase 프로젝트 연결 및 CRUD·게스트 격리는 검증 완료했습니다. GitHub Pages 공개 배포 및 공개 사이트 원격 CRUD 검증도 완료했습니다. 자세한 절차는 `SUPABASE-설정.md` 참조.
+평가자별로 독립적인 익명 게스트 컬렉션이 제공됩니다. 기존 소장 자료를 변경하거나 전체 복원할 필요는 없습니다.
 
-명시적인 로컬 시험 모드만 사용하려면 PowerShell에서 `$env:VITE_DATA_MODE="local"` 후 `npm run dev`를 실행합니다. 제출 빌드에서는 이 값을 설정하지 않습니다. 로컬 게임 자료는 기존 JSON 백업으로 원격 목록에 옮길 수 있습니다.
+## 3. 필수 평가 문항 16개 대응표
 
-```powershell
-npm ci
-npm run dev
+아래는 평가표에 맞춘 자체 점검이며 교육기관의 공식 평가 결과를 의미하지 않습니다.
+
+| 번호 | 평가 기준 | 구현 및 확인 위치 |
+|---:|---|---|
+| 1 | 5개 이상의 라우트, Not Found | [main.jsx](src/main.jsx), [App.jsx](src/App.jsx): 7개 기능 라우트와 `*` 경로 |
+| 2 | 원격 데이터 CRUD | [useRemoteGames.js](src/hooks/useRemoteGames.js), [supabaseGames.js](src/lib/supabaseGames.js): 목록 조회, ID 상세, insert/update/delete |
+| 3 | 로딩·오류·빈 상태 | [States.jsx](src/components/States.jsx): StatePanel의 상태 분기, Empty의 공통 빈 상태 |
+| 4 | 폼 유효성 검증과 제출 상태 | [GameForm.jsx](src/pages/GameForm.jsx), [games.js](src/lib/games.js): controlled input, validateGame, saving, 필드·요청 오류 |
+| 5 | 공개 배포에서 정상 작동 | [GitHub Actions 실행 결과](https://github.com/zozo2026co/zozo-boardgame-library/actions/runs/51334848696), 공개 사이트 실측 |
+| 6 | 커스텀 훅으로 데이터 로직 분리 | [useRemoteGames.js](src/hooks/useRemoteGames.js): load/save/remove/restore, [useFilters.js](src/hooks/useFilters.js) |
+| 7 | 폴더 역할 분리 | `src/pages`, `src/components`, `src/hooks`, `src/lib`, `src/context`, `src/data` |
+| 8 | props를 받는 재사용 컴포넌트 8개 이상 | 아래 재사용 컴포넌트 표의 11개 |
+| 9 | 공통 상태 UI | [StatePanel, Empty](src/components/States.jsx)를 데이터 화면과 검색·상세·404에서 재사용 |
+| 10 | 훅 설계 이유 | 아래 6절: 데이터 요청과 표시 로직 분리, 중복 감소, 단일 원본 상태 |
+| 11 | props와 state 차이 | 아래 6절: App에서 전달하는 games/save와 폼·필터의 로컬 state 비교 |
+| 12 | useEffect 실행 시점·의존성 | 아래 6절: load, dark, pathname, 인접 그림 변경에 따른 실행 |
+| 13 | 비동기 처리 이해 | 아래 6절: 요청 전 loading/saving, await 완료, catch 분기 |
+| 14 | 리렌더링 사례 3곳 이상 | 아래 7절: 필터, 폼 입력, CRUD, 폭 전환, 테마 |
+| 15 | 전체 기능 연결 흐름 | 아래 8절: 등록 이벤트부터 DB·제7폭까지 이어지는 흐름 |
+| 16 | DB 선택 이유와 연동 문제 해결 | 아래 9절: Supabase, 익명 인증, RLS, 중복 초기화 방지, 환경변수 |
+
+## 4. SPA 라우팅과 공통 레이아웃
+
+[main.jsx](src/main.jsx)의 HashRouter는 URL 해시를 읽고 [App.jsx](src/App.jsx)의 Routes가 표시할 페이지를 결정합니다. GitHub Pages의 정적 호스팅에서도 직접 접근과 새로고침이 가능합니다. 공통 [Layout](src/components/Layout.jsx)의 헤더·네비게이션·테마 버튼·푸터는 각 페이지의 Outlet을 감쌉니다.
+
+| 경로 | 페이지 | 역할 |
+|---|---|---|
+| `#/` | Shelf | 책가도 감상 및 검색 |
+| `#/games` | GameList | 목록 및 복합 필터 |
+| `#/games/new` | GameForm | 신규 등록 |
+| `#/games/:id` | GameDetail | useParams로 ID 읽기, 원격 조회된 목록에서 해당 게임 선택 |
+| `#/games/:id/edit` | GameForm | 기존 데이터로 폼 초기화, 수정 |
+| `#/backup` | Backup | JSON 내보내기·병합·전체 복원 |
+| `#/about` | About | 서비스 소개 |
+| 일치하지 않는 경로 | Empty | Not Found, 홈으로 이동 |
+
+목록은 원격 DB에서 가져오고 상세 화면은 그 데이터를 라우트 ID로 찾아 표시합니다. 개별 상세 요청을 중복 호출하지 않는 설계이며, 새로고침이나 상세 URL 직접 접근 시에도 App의 데이터 요청이 먼저 실행됩니다.
+
+## 5. 컴포넌트 설계와 파일 구조
+
+```text
+public/                 초기 games.json 및 책가도 원본 이미지
+src/
+  main.jsx              ThemeProvider, HashRouter, React 진입점
+  App.jsx               라우트 및 공유 게임 데이터, 상태 UI 연결
+  pages/                화면 단위 컴포넌트 6개 (등록·수정은 GameForm 공유)
+  components/           공통 UI 및 전시 컴포넌트
+  context/ThemeContext.jsx  전역 테마 상태 및 useTheme
+  hooks/                원격·로컬 데이터 훅과 필터 훅
+  lib/                  Supabase API, 데이터 검증 및 백업 처리
+  data/                 전시 배치, 상자 형태, 읽기 전용 참고 규칙
+  styles.css / box-display.css / minhwa.css
+supabase/schema.sql      테이블·RLS·초기화 및 복원 함수
+tests/                  Node 단위 테스트, Playwright 브라우저 검사
+.github/workflows/pages.yml  자동 테스트·빌드·배포
 ```
 
-터미널에 표시되는 로컬 주소를 열면 됩니다.
+페이지는 화면 단위의 역할을, UI 컴포넌트는 작은 표시·입력·상태 역할을 담당합니다. 같은 데이터를 전달하면 같은 UI 패턴이 재사용됩니다.
 
-```powershell
+### props를 받는 재사용 컴포넌트
+
+| 컴포넌트 | 실제 props | 재사용 방식 |
+|---|---|---|
+| [Filters](src/components/Filters.jsx) | filters, onChange | 책가도와 목록의 공통 검색·분류·난이도 |
+| [FormField](src/components/FormField.jsx) | name, label, error, children | 등록·수정의 여러 입력 필드 |
+| [GameSpine](src/components/GameSpine.jsx) | game, orientation | 검색 결과와 확장 진열장의 상자 |
+| [PaintedCabinet](src/components/PaintedCabinet.jsx) | games | 컬렉션에 따라 진열 폭 구성 |
+| [Painting](src/components/PaintedCabinet.jsx) | panel, zoom, onNavigate | 선택한 폭에 따라 그림·상자 표시 |
+| [FutureBox](src/components/PaintedCabinet.jsx) | slot, game | 제7폭 22개 빈 자리 또는 등록 게임 |
+| [ExpansionShelf](src/components/PaintedCabinet.jsx) | games, green | 초과 컬렉션을 폭 단위로 배치 |
+| [BoxPhoto](src/components/BoxPhoto.jsx) | game | 게임별 소장 사진·제품 참고 이미지·미등록 상태 |
+| [RuleSummary](src/components/RuleSummary.jsx) | id | 게임별 기본 정보·간단한 규칙 또는 미확인 안내 |
+| [StatePanel](src/components/States.jsx) | status, error, retry, recover, children | 여러 데이터 라우트의 공통 요청 상태 |
+| [Empty](src/components/States.jsx) | title, children | 검색 결과 없음, 미등록 게임, 404 등 |
+
+ThemeToggle, ThemeDocumentSync와 Layout도 별도 컴포넌트이지만 props를 받지 않는 구성이므로 8개 이상 조건의 집계에는 포함하지 않았습니다.
+
+## 6. React 핵심 개념 이해
+
+### 6-1. props와 state
+
+- **props**: 부모가 자식에게 전달하는 입력값입니다. 예를 들어 App에서 `<GameForm games={store.games} save={store.save}/>`처럼 데이터를 전달합니다. 자식이 props를 직접 수정하지 않습니다.
+- **state**: 컴포넌트가 기억하는 변경 가능한 값입니다. `useRemoteGames`는 games/status/error, GameForm은 form/errors/saving, PaintedCabinet은 page/zoom을 관리합니다.
+- 여러 페이지가 같이 쓰는 게임 목록은 App에서 관리하는 훅에 둡니다. 한 화면에만 필요한 검색 조건, 폼 입력값, 이미지 로딩 상태는 해당 컴포넌트의 state에 둡니다.
+- 사용자 입력은 이벤트로 부모의 save를 호출하고, 부모 쪽 상태 변화가 새 props로 전달되는 단방향 데이터 흐름을 따릅니다.
+
+### 6-2. 커스텀 훅으로 분리한 이유
+
+[useRemoteGames.js](src/hooks/useRemoteGames.js)는 요청 상태, 오류, CRUD 및 재시도를 관리합니다. DB 호출은 [supabaseGames.js](src/lib/supabaseGames.js)에 분리하여 페이지마다 동일한 네트워크 코드를 작성하지 않습니다.
+
+[useFilters.js](src/hooks/useFilters.js)는 검색 조건을 관리하고 `useMemo`로 결과를 계산합니다. 목록 화면과 책가도가 같은 필터 의미를 공유합니다. 명시적인 로컬 시험 모드의 `useGames`는 원격 DB에 접근하지 않고 테스트할 때만 사용합니다.
+
+이 구조는 원본 데이터가 어디에 있는지 추적하기 쉽고, 화면과 데이터 저장 방식의 변경을 분리하며, 순수 데이터 처리 함수를 독립적으로 테스트할 수 있는 장점이 있습니다.
+
+### 6-3. useEffect 실행 시점과 의존성
+
+| 코드 위치 | 의존성 | 역할 |
+|---|---|---|
+| useRemoteGames의 `useEffect` | `[load]` | 처음 화면이 마운트되고 load 함수가 달라질 때 데이터 요청. load는 useCallback으로 고정하며 정리 함수가 이전 효과의 응답 반영을 막음 |
+| ThemeContext의 ThemeDocumentSync | `[dark]` | 테마 변경 후 HTML data-theme와 localStorage 동기화 |
+| Layout의 `useEffect` | `[pathname]` | 라우트 변경 후 모바일 메뉴 닫기 |
+| PaintedCabinet의 `useEffect` | `[previous,next]` | 인접 폭의 원본 그림 미리 요청 |
+| Painting의 `useEffect` | `[zoom]` | 확대 모드 전환 후 스크롤 위치 초기화 |
+
+useEffect는 렌더 결과가 DOM에 반영된 뒤 외부 시스템과 동기화하는 데 쓰입니다. 입력값 계산이나 클릭마다 필요한 직접적인 작업을 모두 useEffect에 넣는 것이 아닙니다. 개발 모드 StrictMode에서는 검사를 위해 효과의 설정·정리가 추가 실행될 수 있으며, 원격 초기화 RPC는 재실행해도 기존 자료를 다시 덮어쓰지 않습니다.
+
+### 6-4. 비동기 상태 분리
+
+| 상태 | 실제 코드 | 사용자에게 보이는 결과 |
+|---|---|---|
+| Loading | load 시작 전 `setStatus('loading')` | 공통 스피너 및 로딩 안내 |
+| Success | await repo.list 이후 `setGames(next)`, `setStatus('ready')` | 실제 목록·상세·책가도 렌더링 |
+| Error | catch에서 error/status 갱신 | 오류 내용 및 다시 시도 버튼 |
+| Empty | 데이터 요청은 성공했지만 검색 결과가 비어 있음 | Empty 안내, 필터 초기화. 빈 컬렉션의 책가도는 예술 작품으로 계속 감상 가능 |
+| Submitting | `setSaving(true)`, await save | 저장 중… 표시, 제출 버튼 비활성화 |
+| Mutation failure | GameForm 또는 GameDetail catch | 저장·삭제 오류, 성공하기 전 기존 목록 보존 |
+
+실제 로딩 실패와 조회 성공 후 빈 결과는 서로 다른 상태입니다. 필수 입력 검사는 서버 요청 전 수행하고, 네트워크 오류는 await/catch로 처리합니다.
+
+## 7. 이벤트 → 상태 변경 → 리렌더링 사례
+
+| 사례 | 엘리먼트/이벤트와 코드 위치 | 상태 및 화면 변화 |
+|---|---|---|
+| 검색 | Filters의 onChange → useFilters | filters 변경 → useMemo로 filtered 재계산 → 목록 수와 상자 변화 |
+| 폼 입력 | GameForm의 update(key,value) | form state의 특정 필드 변경 → value가 입력란에 반영, 해당 오류 초기화 |
+| 신규 등록·수정 | GameForm submit → useRemoteGames save | DB 성공 후 setGames → 목록·상세·제7폭 갱신 |
+| 삭제 | GameDetail의 두 단계 확인 → remove | DB 성공 후 setGames → 목록과 상자 갱신 |
+| 폭 전환·확대 | PaintedCabinet의 setPage / setZoom | 선택 작품과 확대 표시 변경 |
+| 테마 | ThemeToggle → Context의 toggleTheme | dark 변경 → 버튼 표시 및 전체 CSS 테마 동기화, 새로고침 후 유지 |
+
+React는 state나 props가 변경되면 관련 컴포넌트의 JSX를 다시 계산하고, 필요한 DOM 차이만 반영합니다. 전체 웹페이지를 다시 다운로드하는 것과는 다릅니다.
+
+## 8. 실제 소장품 등록의 전체 데이터 흐름
+
+```mermaid
+flowchart TD
+ A["#/games/new · HashRouter"] --> B["GameForm (controlled input)"]
+ B --> C["onChange → form state"]
+ C --> D["onSubmit → validateGame"]
+ D -->|검증 실패| E["필드 오류 표시"]
+ D -->|검증 성공| F["saving = true · 제출 버튼 비활성화"]
+ F --> G["App에서 전달한 save / useRemoteGames"]
+ G --> H["Supabase repository.create"]
+ H -->|성공| I["setGames · 목록 이동"]
+ H -->|실패| J["오류 표시 · 기존 데이터 유지"]
+ I --> K["새 games props → GameList / PaintedCabinet"]
+ K --> L["allocateFutureGames → 제7폭 상자 배치"]
+```
+
+신규 등록은 [games.js](src/lib/games.js)의 upsertGame에서 ID 및 제7폭 배치 ID를 지정합니다. 원격 저장이 성공하면 React의 공유 games 배열을 새 값으로 갱신합니다. [paintedLayouts.js](src/data/paintedLayouts.js)와 [futureLayout.js](src/data/futureLayout.js)가 등록한 게임과 빈 자리를 연결합니다. 수정 시 이미 저장된 배치 ID를 유지하고 삭제하면 해당 상자를 비웁니다. 이전에 등록되어 배치 ID가 없는 게임은 읽을 때 자동 배치하며 DB 전체를 다시 쓰지 않습니다.
+
+이렇게 전시 그림과 원격 데이터 관리가 연결되므로 책가도는 단순 이미지 갤러리가 아닌 React 기반 SPA입니다.
+
+## 9. 기술 스택·원격 DB 선택 및 문제 해결
+
+| 기술 | 선택 이유 |
+|---|---|
+| React 19 | 컴포넌트와 선언적 UI, 상태 관리 학습 |
+| React Router 7 / HashRouter | SPA의 화면 전환, 동적 ID 경로와 GitHub Pages 정적 배포 |
+| Vite 7 | 개발 서버, 빌드, 환경변수 처리 |
+| Supabase JS 2 / PostgreSQL | 별도 서버를 구현하지 않고 DB CRUD와 인증, 접근 제한 사용 가능 |
+| 순수 CSS | 기존 민화 디자인의 반응형 배치 및 테마 유지 |
+| GitHub Actions / Pages | 소스 저장, 자동 테스트, 환경변수 빌드 및 공개 배포 |
+| Node Test Runner / Playwright | 데이터 로직과 실제 브라우저 동작 검증 |
+
+### Supabase 연동 과정에서 해결한 문제
+
+- **평가자도 CRUD를 체험하게 하기:** 일반 로그인 화면 대신 Anonymous Sign-In으로 익명 인증 후 사용자별 컬렉션을 생성합니다. [supabaseGames.js](src/lib/supabaseGames.js)의 ensureSession에서 기존 세션을 확인합니다.
+- **다른 사람 자료 덮어쓰기 방지:** [schema.sql](supabase/schema.sql)의 RLS(Row Level Security)는 auth.uid()가 owner_id와 일치하는 행만 접근하도록 제한합니다.
+- **초기 목록 중복·삭제 복구 방지:** 별도 zozo_collections 테이블의 초기화 표시를 기준으로 zozo_initialize RPC가 처음 한 번만 132종을 삽입합니다. 게임 수가 0이어도 처음 방문과 구분합니다.
+- **저장과 화면 일치:** await로 DB 성공을 확인한 뒤 state를 업데이트합니다. 실패 시 기존 자료를 유지합니다.
+- **API 키 관리:** `.env`는 Git 제외 대상이고 `.env.example`에 변수명만 제공합니다. 프런트엔드용 publishable key만 사용하며, 서버용 secret/service_role key는 포함하면 안 됩니다. GitHub Actions Secrets에서 빌드 환경변수를 전달합니다. publishable key는 브라우저에서 사용되는 공개 키이므로 실제 데이터 보호는 RLS 정책이 담당합니다.
+- **다른 컴퓨터에서 자료 이동:** 익명 세션은 해당 브라우저에 귀속되므로 JSON 백업/복원을 지원합니다. 코드·민화 원본은 GitHub, 개인 등록 데이터는 Supabase/JSON으로 구분합니다.
+
+## 10. 보너스 과제 — 2개 구현, 1개 부분 구현
+
+### 1) 전역 상태 관리 — Context API (완료)
+
+[ThemeContext.jsx](src/context/ThemeContext.jsx)에서 createContext, ThemeProvider, useContext를 사용해 테마 상태를 전역으로 관리합니다. [main.jsx](src/main.jsx)에서 ThemeProvider를 HashRouter의 바깥에 두어 모든 페이지가 동일한 테마에 접근합니다.
+
+```jsx
+// ThemeProvider의 핵심 코드 (실제 소스 일부)
+const [dark, setDark] = useState(/* 기존 저장값 초기화 */);
+const toggleTheme = useCallback(() => setDark(previous => !previous), []);
+const value = useMemo(() => ({ dark, toggleTheme }), [dark, toggleTheme]);
+```
+
+- ThemeToggle([코드](src/components/ThemeToggle.jsx))은 useTheme으로 상태와 이벤트 함수를 받아 버튼을 렌더링합니다.
+- ThemeDocumentSync는 같은 Context에서 dark를 읽어 useEffect로 문서의 data-theme와 localStorage를 갱신합니다.
+- Context가 중간 컴포넌트를 거쳐 props를 전달해야 하는 상황을 줄여줍니다. 테마와 게임 데이터는 목적과 변경 시점이 다르므로 별도로 관리합니다.
+- 기존 localStorage 키인 zozo-theme와 CSS를 그대로 유지했습니다. 기존 선택한 밝은/어두운 테마와 디자인이 보존됩니다.
+
+### 2) 렌더링 성능 최적화 — 메모이제이션 (완료)
+
+[useFilters.js](src/hooks/useFilters.js)의 실제 코드:
+
+```jsx
+const filtered = useMemo(() => filterGames(games, filters), [games, filters]);
+```
+
+원본 게임 목록 또는 필터 값이 달라질 때만 필터링을 다시 계산하여 다른 상태 변화로 인해 발생하는 불필요한 계산을 줄입니다. [useRemoteGames.js](src/hooks/useRemoteGames.js)의 useCallback은 load 함수 참조를 안정화해 effect 의존성에 사용할 수 있게 합니다. ThemeProvider도 동일한 의존성이면 Context value 객체를 재사용합니다.
+
+이는 메모이제이션 적용의 근거이며, 실제 프레임 시간이나 렌더링 횟수의 성능 향상 정도를 별도 측정한 결과는 아닙니다.
+
+### 3) 인증 및 보호 라우트 (부분 구현, 보너스 완료 집계 제외)
+
+Supabase Auth 익명 세션과 RLS를 적용하여 게스트별 DB 데이터를 격리합니다. 그러나 로그인 화면과 React Protected Route는 구현하지 않았습니다. 평가자가 회원가입 없이 바로 시연할 수 있도록 기존 접근 방식을 유지했으므로 이 보너스는 완료로 주장하지 않습니다.
+
+## 11. 로컬 실행 방법
+
+Node.js 22.12 이상 또는 24 LTS를 권장합니다. 저장소를 내려받거나 clone한 후 프로젝트 폴더에서 명령을 실행합니다.
+
+```bash
+git clone https://github.com/zozo2026co/zozo-boardgame-library.git
+cd zozo-boardgame-library
+npm ci
+```
+
+### 원격 DB 모드 (과제 제출판)
+
+새로운 개인 DB를 연결하려면 [SUPABASE-설정.md](SUPABASE-설정.md)를 먼저 읽고 해당 Supabase 프로젝트에 schema.sql을 한 번 실행한 뒤 익명 인증을 활성화합니다. **이미 연결된 프로젝트에는 SQL을 임의로 다시 실행하지 않습니다.**
+
+`.env.example`을 `.env`로 복사(CP 명령 또는 Windows의 Copy-Item)하고 자신의 값을 입력합니다.
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+```
+
+```bash
+npm run dev
 npm test
 npm run build
 npm run preview
 ```
 
-## 평가 항목
+터미널의 localhost 주소를 열어 확인합니다. 제출용 빌드에는 `VITE_DATA_MODE=local`을 설정하지 않습니다.
 
-| 항목 | 구현 |
-|---|---|
-| React SPA, 라우트 5개 이상 | HashRouter로 7개 기능 라우트 + 404 |
-| CRUD | 새 게임, 목록/상세, 수정, 두 단계 확인 삭제 |
-| 데이터 저장 | 최초 public/games.json fetch, 이후 Supabase 원격 CRUD (실제 연결 검증 완료) |
-| 로딩/오류/빈 상태 | StatePanel, Empty, 재시도, 명시적 초기 목록 복구 |
-| 폼 검증 | 필수 한국어·원어 제목, 중복, 분류/난이도/색상/이미지 검사 |
-| 커스텀 훅 | useRemoteGames, useGames, useFilters |
-| 디렉터리 구조 | pages / components / hooks / lib |
-| 반응형 | 모바일 우선, 520px/850px 미디어 쿼리 |
-| 추가 기능 | 다크 테마 유지, 사진 등록, 복합 검색 |
-| 배포 | GitHub Actions Pages workflow 실행 성공, 공개 URL 검증 완료 |
+### DB 없이 독립적인 로컬 시험 모드
 
-## 라우팅
-
-| 경로 | 화면 |
-|---|---|
-| `#/` | 책가도 |
-| `#/games` | 소장 목록 |
-| `#/games/new` | 게임 등록 |
-| `#/games/:id` | 게임 상세 |
-| `#/games/:id/edit` | 게임 수정 |
-| `#/backup` | JSON 백업·복원 |
-| `#/about` | 프로젝트 소개 |
-| 기타 | 404 안내 |
-
-HashRouter를 사용해 GitHub Pages처럼 별도 서버 라우팅이 없는 정적 호스팅에서도 상세 경로를 새로 고침할 수 있습니다. Vite의 base를 './'로 지정해 저장소 하위 경로에서도 자산을 불러옵니다.
-
-## 주요 코드
-
-```
-public/
-  games.json             초기 게임 132종
-  images/                책가도 디자인 구상 이미지
-src/
-  App.jsx                라우트 구성 및 공유 데이터
-  main.jsx               React 진입점
-  components/            레이아웃, 필터, 게임 상자, 상태 안내
-  pages/                 7개 기능 라우트 화면
-  hooks/
-    useGames.js          데이터 로드, 저장, 오류 상태
-    useFilters.js        검색/복합 필터
-  lib/games.js            순수 데이터 처리 및 폼 검증
-  styles.css             라이트/다크, 반응형 책가도
-tests/
-  games.test.js          단위 테스트
-  browser-check.py       선택적 Playwright 브라우저 점검
-.github/workflows/
-  pages.yml               검증·빌드·Pages 배포
-```
-
-### 데이터 흐름
-
-게임 목록 → useRemoteGames 훅으로 관리 → 페이지 컴포넌트 props 전달 → 사용자 이벤트 → validateGame → Supabase 요청 → 성공 시 React 상태 변경 → UI 재렌더링. 실패 시 오류 표시, 기존 상태 보존.
-
-- 최초 fetch는 비동기이며 로딩 화면, 응답 오류/저장 데이터 오류는 오류 화면으로 표시합니다.
-- localStorage 쓰기가 실패하면 목록을 먼저 바꾸지 않고 폼 또는 상세 화면에 오류를 표시합니다.
-- useFilters는 useMemo로 원본 데이터나 검색 조건이 변경될 때 결과를 계산합니다.
-- 이미지 크기는 파일당 1MB 제한입니다. localStorage는 브라우저별 용량 한계가 있어 전체 컬렉션의 사진을 등록할 때 IndexedDB 또는 백엔드 저장 방식으로 확장할 예정입니다.
-- 로컬 저장 데이터는 해당 브라우저와 사이트에서만 유지됩니다. 브라우저 저장소 초기화 시 사라질 수 있으며 다른 기기와 자동 동기화되지 않습니다. 소장 목록의 백업·복원 메뉴에서 JSON 파일을 내보내거나 가져올 수 있습니다.
-
-### 테스트
-
-`npm test`: 초기 데이터, 한글/영어 검색, 복합 필터 및 빈 결과, 유효성 검사, CRUD, 잘못된 저장 데이터 검증.
-
-브라우저 점검은 빌드 결과를 기준으로 Chromium에서 수동 기능 및 자동 스크립트로 수행했습니다. 등록→상세→수정→새로고침→2단계 삭제, 검색, 빈 결과, 테마, 390px 모바일 가로 넘침, 깨진 저장 데이터의 복구를 검증합니다.
-
-선택 테스트 실행: Python Playwright와 Chromium 설치 후 서버를 별도로 실행하고 `python tests/browser-check.py`를 실행합니다. 기본 브라우저 경로는 Linux /usr/bin/chromium이며 CHROMIUM_PATH 환경변수로 바꿀 수 있습니다.
-
-## GitHub Pages 배포
-
-1. GitHub에 새 공개 저장소 `zozo-boardgame-library` 생성 (README 자동 추가 없이 빈 저장소 권장).
-2. 이 프로젝트 폴더에서 PowerShell 실행.
+PowerShell:
 
 ```powershell
-git init
-git add .
-git commit -m "Complete Mission 1-2 boardgame library"
-git branch -M main
-git remote add origin https://github.com/zozo2026co/zozo-boardgame-library.git
-git push -u origin main
+$env:VITE_DATA_MODE="local"
+npm run dev
+# 원격 모드로 다시 돌아가려면 환경변수를 제거 후 개발 서버 재시작
+Remove-Item Env:VITE_DATA_MODE
 ```
 
-3. 저장소 Settings → Pages → Build and deployment → Source에서 GitHub Actions를 선택합니다.
-4. Actions의 Deploy React SPA to GitHub Pages 워크플로 실행이 실패했거나 아직 실행되지 않았다면 Run workflow를 선택합니다.
-5. Actions 배포가 성공한 뒤 Settings → Pages에 표시된 실제 URL을 확인합니다.
+macOS/Linux:
 
-**제출 URL:** https://zozo2026co.github.io/zozo-boardgame-library/
+```bash
+VITE_DATA_MODE=local npm run dev
+```
 
-**소스:** https://github.com/zozo2026co/zozo-boardgame-library
+로컬 시험 모드는 해당 브라우저의 localStorage를 사용합니다. 실제 원격 CRUD와 구별하며 평가용 공개 사이트는 Supabase 모드입니다.
 
-**최초 배포 테스트 기록:** https://github.com/zozo2026co/zozo-boardgame-library/actions/runs/51289356916
+## 12. 테스트 및 배포 확인 (2026-12-23)
 
-기존 포트폴리오에는 배포 URL 확인 후 링크를 추가합니다. 기존 소스는 이번 작업에서 변경하지 않습니다.
+| 확인 항목 | 결과 | 근거 |
+|---|---|---|
+| 단위 테스트 | **22/22 통과, 실패 0** | `npm test`, [games.test.js](tests/games.test.js) |
+| 브라우저 회귀 테스트 | **통과** | [gallery-check.py](tests/gallery-check.py), 최종 Actions 로그 |
+| 반응형 | 5개 뷰포트 통과 | 1440×900, 1366×768, 390×844, 844×390, 768×1024 |
+| 제7폭 상자 등록·수정·삭제 | 통과 | 독립 로컬 시험 컬렉션에서 22개 빈 자리 → 등록 → 수정 → 삭제 확인 |
+| Context 테마 | 통과 | 다크 모드, 라우트 전환, 새로고침, 라이트 모드 복귀 |
+| Not Found | 통과 | 존재하지 않는 경로의 공통 안내 |
+| 원격 DB 모드 빌드 | 통과 | 환경변수 포함 Vite 빌드 |
+| GitHub Pages 배포 | **성공** | [최종 Actions 실행](https://github.com/zozo2026co/zozo-boardgame-library/actions/runs/51334848696), 앱 코드 커밋 `b924e4c` |
+| 실제 Supabase 원격 CRUD | 이전 원격 버전에서 통과 | 초기 132종, 테스트 게임 등록·조회·수정·삭제, 게스트 격리. 이후 DB 및 CRUD 코드 변경 없음 |
+| 최종 공개 사이트 직접 확인 | 통과 | 원격 소장 목록 133종(이전 추가 등록 1종 포함), 제7폭의 아로사의 살인사건 상세 열기, 새로고침 후 테마 유지·복귀 |
 
-## 다음 버전
+22개 단위 테스트는 데이터 검증·검색·필터·CRUD 순수 로직·배치·백업 등을 다룹니다. Playwright는 원격 데이터에 영향을 주지 않도록 로컬 모드에서 실행했습니다. 최종 공개 사이트에서는 기존 원격 자료를 읽어 제7폭 및 테마 기능을 확인했으며, 소장 데이터를 새로 수정하거나 삭제하지 않았습니다. 원격 CRUD 전 과정은 v2.0 배포에서 실제 확인한 것으로 구분하여 기록합니다.
 
-전체 게임 데이터 확충, 실제 소장판 사진, 제8폭 이상의 개별 회화 배경, 고급 수업 필터, 컬렉션 연대기, 저장 데이터 백업/동기화 확장.
+브라우저 테스트를 직접 재현하려면 Python Playwright/Chromium 설치 후 위의 로컬 시험 모드로 서버를 시작하고 별도 터미널에서 실행합니다.
 
-### V1.5 상자 배치
-- boxProfiles.js: 원형 틴 / 사각 틴 / 정사각형 / 직사각형과 상대적인 크기 분류.
-- paintedLayouts.js: 두 작품의 고정 ID-위치 매핑, 삭제된 자리 비우기, 변경 및 신규 게임을 위한 확장 진열장.
-- 200종 데이터는 10폭으로 확인: 최초 3폭은 민화, 이후 7폭은 데이터 기반 진열장. 별도 민화 제작은 추후 작업.
-- 실제 박스 치수를 측정한 것은 아니며 판본 차이와 장식용 상자가 존재한다.
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/gallery-check.py
+```
 
-### v1.6 — 소장품 44종
-- 제1폭에 테라포밍 마스(대형, 붉은 화성과 천문도)와 스트림스(소형, 숫자 타일과 조각보)를 추가했습니다.
-- 제2폭에는 메트로(철로와 기차)와 해녀(제주 바다와 물결)를 추가했습니다.
-- 22종씩 2폭을 유지하고, 네 게임의 한글·영문 이름과 읽기 전용 규칙 및 제품 이미지 출처를 연결했습니다.
-- 상자 크기는 상대적 분류이고 참고 제품 사진의 판본과 소장품은 다를 수 있습니다.
+[pages.yml](.github/workflows/pages.yml)은 main 소스 변경 후 자동으로 의존성 설치 → 단위 테스트 → 로컬 브라우저 시험 → Supabase 환경변수를 포함한 빌드 → Pages 배포를 실행합니다. README와 개발 이력만 갱신하는 커밋은 이미 검증된 앱을 재배포하지 않도록 처리했습니다.
 
-### v1.7 — 제2폭 문양 절제
-- 메트로는 기차를 생략하고 나전·창살처럼 이어지는 기하학적 노선 문양으로 표현합니다.
-- 해녀는 인물의 직접적 묘사 대신 파도와 해양 소품으로 상징화합니다.
-- 제1폭과 44종의 목록 및 기능은 그대로 유지합니다.
+### 코드 품질 보조 지표와 향후 개선
 
-### v1.8 — 청금 모란 제3폭과 소품 변주
-- 이전 44종을 보존하고 사진에서 확인한 22종을 추가, 총 66종·3폭.
-- 제2폭과 제3폭 소품을 각각 다른 화병·장식으로 변주하고 상자 위치는 유지했습니다.
-- 200종 확장은 3폭의 작품과 7폭의 추가 진열장으로 검사합니다.
+- 순환 복잡도 10 이하, 중복률 5% 이하, 품질 점수 80 이상, 스멜 5건 이하 등은 과제 권장 기준입니다. 별도 정적 분석 도구로 수치를 측정하지 않았으므로 해당 기준의 통과를 단정하지 않습니다.
+- 프로덕션 빌드는 성공했으나 JS 번들이 500kB 이상이라는 Vite 경고가 있습니다. 추후 동적 import나 코드 분할로 개선할 수 있습니다.
+- 초기 66종의 참고 정보와 65종 제품 이미지 출처를 제공하며 나머지 소장품은 확인 후 보강합니다. 실제 패키지 사진은 외부 링크 차단이나 판본 차이가 있을 수 있습니다.
+- 일반 로그인·보호 라우트, 기기 간 계정 동기화, 추가 민화 폭, 사진 기반 자동 등록은 추후 확장합니다. 원격 장애를 의도적으로 유도한 최종 운영 시험은 수행하지 않았습니다.
 
-### v1.9 — 6폭 132종 통합 및 소장 자료 JSON 백업
-- 제4폭 진홍 금채, 제5폭 자운 화초, 제6폭 비취 매화의 고정 위치 66개를 추가했습니다. 기존 자료는 보존합니다.
-- 제1폭 매직 폴드, 제5폭 딕싯 본판과 기념일 확장판 인접 배치.
-- 이전 카탈로그 버전 4(v1.8)의 66종 수정/삭제는 존중하고 새 66종만 병합합니다.
-- 추가 게임 상세의 규칙과 실물 제품 사진은 검토 전 상태로 표시합니다. 분류 및 난이도·색상·상자 형태는 현재 임시 전시용 분류입니다.
-- 소장 목록 > 백업·복원에서 JSON 다운로드, 신규 게임만 병합, 전체 복원을 제공합니다. 전체 복원은 현재 목록 다운로드와 명시적인 사용자 확인 뒤에만 가능하며 백업 당시의 데이터로 교체합니다.
-- JSON 백업은 브라우저의 game 목록과 사용자 등록 이미지이며, 민화 원본 및 소스 코드와는 별개입니다. 기기 간 이동은 소스 ZIP과 JSON 백업 각각 보관합니다.
-- React 학습: useState로 import 미리보기·오류·확인 상태 관리, File API와 Blob으로 데이터 이동, 검증 및 병합 로직을 src/lib/backup.js로 분리, 커스텀 훅 useGames의 persist/restore로 localStorage 상태와 화면을 동기화.
-- 테스트: npm test, npm run build, tests/six-panel-check.py, tests/browser-check.py, tests/detail-check.py, tests/scale-check.py, tests/backup-check.py. 200종 확인 시 6폭 민화 + 4폭 추가 진열입니다.
-- 다른 PC에서 이어가기: Node.js/npm이 설치된 상태에서 ZIP 압축 해제 후 VS Code로 zozo-boardgame-library 폴더 열기, 터미널에서 npm ci → npm run dev, 출력된 localhost 주소 열기. 코드 수정 전 npm test. ZIP에 node_modules는 제외되며 npm ci로 재설치합니다. 이후 v2.0에서 GitHub Pages 배포를 완료했습니다.
+## 13. 평가 발표를 위한 핵심 답변
 
+**Q. 왜 React를 사용했나요?** 게임 목록을 하나의 state로 관리하고 여러 페이지에 props로 전달하여 등록·수정·삭제 결과를 별도의 페이지 새로고침 없이 UI에 반영할 수 있기 때문입니다.
 
-## v2.0 공개 배포 확인 (2026-12-23)
+**Q. 왜 Supabase를 선택했나요?** 자체 백엔드 서버 개발보다 React 상태와 비동기 요청 학습에 집중하면서 실제 원격 CRUD와 사용자별 데이터 격리를 구현할 수 있었기 때문입니다.
 
-- GitHub Actions: npm ci, npm test (21/21 통과), 원격 환경변수 빌드 및 Pages 배포 성공.
-- 실제 Supabase 연결 시험: 초기 132종, 임시 레코드 등록·조회·수정·삭제, 게스트 간 데이터 격리 확인. 기존 목록 보존.
-- 실제 공개 사이트 브라우저 시험: 로딩 안내 → 132종 조회 → 등록 시 한글·원어 제목 필수 오류 → 임시 게임 등록 후 133종 → 상세 라우트 → 수정 → 새로고침 후 수정 내용 유지 → 두 단계 확인으로 임시 게임만 삭제 → 132종 복귀.
-- 검색: 카르카손 1/132종, 일치하지 않는 검색 0/132종 및 빈 상태 안내. 백업 페이지에서 132종 표시 및 내보내기/불러오기 UI 확인. 미등록 경로의 Not Found 안내 확인.
-- 민화 제1~6폭의 페이지 전환 및 이미지 로딩 확인. 최초 배포의 코드 커밋: `a9d7ab9`.
-- 실제 원격 장애 유도는 하지 않았습니다. 오류 및 백업 복원 로직은 이전 로컬/모의 테스트와 단위 테스트에서 검증했습니다.
-- 익명 게스트별 데이터가 보존되지만 다른 브라우저와 계정이 자동 연동되지는 않습니다. JSON 백업을 별도로 보관해 이동합니다. 인증 강화 및 실물 이미지·룰 검증은 이후 확장 사항입니다.
+**Q. 전역과 지역 상태를 어떻게 구분했나요?** 전체 페이지에 공통인 테마는 Context에, 공유 게임 목록은 App의 데이터 훅에, 입력·검색·폭 선택 등의 일시적인 상태는 각 화면에 두었습니다.
 
+**Q. 이 작품에서 React를 이해했다는 것을 어떻게 보여주나요?** 새 게임의 폼 입력 → 유효성 검사 → Supabase 저장 → games state 갱신 → 제7폭의 빈 상자가 등록 게임으로 변하는 과정을 직접 시연합니다. 이 흐름이 과제의 기능과 학습 목표를 연결합니다.
 
-## v2.1 — 작품 감상 중심 반응형 갤러리
+---
 
-- 기본 화면은 원본 비율의 그림 전체를 화면 높이에 맞춰 표시합니다. 검색은 접이식이며 소장 목록에서 관리할 수 있습니다.
-- PC/태블릿/모바일 세로·가로 화면에서 그림과 제목의 위치를 함께 유지합니다. 확대 모드는 내부 스크롤을 지원하며 전체 감상 모드는 좌우 밀기, 화살표와 폭 선택으로 전환합니다.
-- 모바일 메뉴와 검색, 확대 모드는 React state로 관리합니다. 인접 폭은 미리 요청하고 이미지 로드 전에는 제목을 표시하지 않습니다.
-- `tests/gallery-check.py`는 GitHub Actions에서 로컬 시험 데이터로 화면 크기, 6폭 132개 링크, 검색, 상세, 확대 및 모바일 메뉴를 점검합니다. 원격 데이터 및 민화 원본은 수정하지 않았습니다.
-
-## v2.2 — 제7폭 연화 청자 (과제 제출판)
-- 제1~6폭, 초기 132종과 기존 Supabase 소장 데이터를 변경하지 않았습니다.
-- 제7폭은 데이터가 없어도 감상할 수 있는 연화·청자 작품이며 22개의 무제목·무문양 상자를 배치합니다. 등록한 게임은 크기, 색, 형태와 제목을 반영하고 선택하면 상세 화면으로 이동합니다.
-- 신규 등록 시 선택한 배치 ID를 게임 JSON에 함께 저장하며 수정할 때 유지합니다. 삭제하면 해당 자리가 다시 빈 상자가 됩니다. 이전 등록 자료는 읽기 시 자동 배치하며, 저장·수정 전까지 DB를 변경하지 않습니다. 초과 항목은 기존 일반 확장 진열장에 표시합니다.
-- 기존 Supabase 원격 CRUD, 폼, 상태 처리, 라우팅, JSON 백업을 유지합니다. 빈 상자는 등록된 게임 수에 포함되지 않습니다. 그림은 전시용 재해석이며 실제 패키지 이미지가 아닙니다.
-- 검증: npm test, npm run build, tests/gallery-check.py (7폭·빈 상자·등록/수정/삭제, 반응형).
+기획 및 개발의 이전 단계는 [개발 이력](docs/DEVELOPMENT-HISTORY.md)에 보존했습니다. 최종 제출을 위해 7폭을 유지하고 디자인 원본과 기존 소장 자료는 변경하지 않았습니다.
