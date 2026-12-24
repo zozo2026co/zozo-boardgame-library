@@ -93,6 +93,14 @@ with sync_playwright() as p:
     page.get_by_role('button',name='밝은 테마로 전환').click()
     page.wait_for_function("document.documentElement.dataset.theme === 'light'")
     assert page.evaluate("localStorage.getItem('zozo-theme')")=='light'
+    # All seven supplied photos must load without an external network request.
+    for game_id in ['portrayal','layers','great-western','clue','survive','noah','akkilantis']:
+        page.goto('http://127.0.0.1:5173/#/games/'+game_id)
+        photo=page.locator('.product-box-image')
+        photo.wait_for()
+        page.wait_for_function("img => img.complete && img.naturalWidth > 0",arg=photo.element_handle())
+        assert photo.get_attribute('src').endswith('/images/products/'+game_id+'.webp')
+        assert page.get_by_text('사용자 제공 제품 참고 사진').is_visible()
     # Keep test navigation independent of the owner's actual collection.
     page.goto('http://127.0.0.1:5173/#/missing-test-route')
     page.get_by_role('heading',name='페이지를 찾을 수 없습니다.').wait_for()

@@ -114,3 +114,9 @@ test('승인된 기본 목록 정리만 적용하고 고피쉬 두 판본을 보
  const deleted=games.filter(g=>g.id!=='gofish-hanja-1');
  assert.ok(planCatalogCleanup(deleted,games).games.some(g=>g.id==='gofish-hanja-2'));
 });
+
+import {boxImages} from '../src/data/boxImages.js';
+test('사용자 제공 제품 사진 7종이 해당 게임에 연결되어 있으며 실제 WebP 파일이다',()=>{
+ const ids=['portrayal','layers','great-western','clue','survive','noah','akkilantis'];
+ for(const id of ids){assert.ok(games.some(g=>g.id===id));const ref=boxImages[id];assert.equal(ref.localImage,'images/products/'+id+'.webp');const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');}
+});

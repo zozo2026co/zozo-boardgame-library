@@ -1,4 +1,4 @@
-// Public product reference images; may be a different edition from the owner’s box.
+// Public product reference images and user-supplied product photos.
 export const boxImages={
   "thats-life": {
     "image": "https://www.dicetower.com/sites/default/files/styles/original_medium/public/bgg_images/pic108094.jpg?itok=q5gnGPM5",
@@ -191,12 +191,12 @@ export const boxImages={
     "source": "Mattel Blokus Game – Office Supplies & Equipment"
   },
   "layers": {
-    "url": "https://www.thingoolmarket.com/goods/goods_view.php?goodsNo=1000026149",
-    "source": "띵굴마켓"
+    "localImage": "images/products/layers.webp",
+    "source": "사용자 제공 제품 참고 사진"
   },
   "portrayal": {
-    "url": "https://boardgamegeek.com/boardgameversion/30229",
-    "source": "BoardGameGeek 2005 영문판"
+    "localImage": "images/products/portrayal.webp",
+    "source": "사용자 제공 제품 참고 사진"
   },
   "terraforming-mars": {
     "image": "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/original/products/18325/522311/Gamenerdzimagez6470__32846.1776461383.png",
@@ -244,8 +244,8 @@ export const boxImages={
     "image": "https://i.ebayimg.com/images/g/YXkAAOSwHoZl76Ry/s-l1200.jpg"
   },
   "great-western": {
-    "url": "https://prod.danawa.com/info/?pcode=13959470",
-    "source": "코리아보드게임즈 ㅤ그레이트 웨스턴 트레일 : 다나와 가격비교"
+    "localImage": "images/products/great-western.webp",
+    "source": "사용자 제공 제품 참고 사진"
   },
   "dominion": {
     "image": "https://i.ebayimg.com/images/g/hicAAOSw80JmkT4J/s-l1200.jpg",
@@ -263,8 +263,8 @@ export const boxImages={
     "source": "Battle Sheep Board Game by Blue Orange Games"
   },
   "clue": {
-    "url": "https://imaginaire.com/fr/jeux-de-societe/clue-edition-classique-1949-anglais.html",
-    "source": "CLUE -  ÉDITION CLASSIQUE 1949 (ANGLAIS)"
+    "localImage": "images/products/clue.webp",
+    "source": "사용자 제공 제품 참고 사진"
   },
   "dobble-animals": {
     "image": "https://cdn2.philibertnet.com/494068-thickbox_default/dobble-animaux-blister.jpg",
@@ -307,8 +307,8 @@ export const boxImages={
     "source": "Istanbul Game — Toycra"
   },
   "survive": {
-    "url": "https://www.boardgamesindia.com/survive-escape-from-atlantis",
-    "source": "Survive: Escape from Atlantis! | Board Games India"
+    "localImage": "images/products/survive.webp",
+    "source": "사용자 제공 제품 참고 사진"
   },
   "reef": {
     "image": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/150/15088/15088274.jpeg",
@@ -391,8 +391,8 @@ export const boxImages={
     "source": "Twin It! | | Gamewright"
   },
   "noah": {
-    "url": "https://lesamismonstres.fr/asmodee-noe-jeu-de-societe",
-    "source": "Noé : Jeu de défausse tactique - Bombyx - Asmodee"
+    "localImage": "images/products/noah.webp",
+    "source": "사용자 제공 제품 참고 사진"
   },
   "blitz": {
     "image": "https://image.yes24.com/goods/121575031/XL",
@@ -643,5 +643,9 @@ export const boxImages={
     "image": "https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/dae01abebbb2c116f7f44489b4febcad.jpg",
     "url": "https://www.happybaobab.com/product/%EA%B3%A0%ED%94%BC%EC%89%AC-%ED%95%9C%EC%9E%90-7%EA%B8%89-2/441/category/52/display/1/",
     "source": "행복한바오밥 · 고피쉬 한자 7급 2"
+  },
+  "akkilantis": {
+    "localImage": "images/products/akkilantis.webp",
+    "source": "사용자 제공 제품 참고 사진"
   }
 };
