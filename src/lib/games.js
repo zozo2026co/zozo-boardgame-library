@@ -10,12 +10,12 @@ export function filterGames(games,{query='',category='',difficulty=''}={}){
 export function validateGame(game, games=[], id){
  const errors={};
  if(typeof game.title!=='string'||!game.title.trim()) errors.title='한글 게임명을 입력해 주세요.';
- if(typeof game.english!=='string'||!game.english.trim()) errors.english='원어 게임명을 입력해 주세요.';
+ if(typeof game.english!=='string') errors.english='원어 게임명은 텍스트여야 합니다.';
  if(!categories.includes(game.category)) errors.category='게임 분류를 선택해 주세요.';
  if(!levels.includes(game.difficulty)) errors.difficulty='난이도를 선택해 주세요.';
  if(game.shape&&!['round-tin','square-tin','square','rectangle'].includes(game.shape))errors.shape='상자 형태를 선택해 주세요.';
  if(!sizes.includes(game.size)) errors.size='상자 크기를 선택해 주세요.';
- if(!errors.title&&!errors.english&&games.some(g=>g.id!==id&&g.title.trim().toLowerCase()===game.title?.trim().toLowerCase()&&g.english.trim().toLowerCase()===game.english?.trim().toLowerCase())) errors.title='동일한 게임이 이미 등록되어 있습니다.';
+ if(!errors.title&&!errors.english&&games.some(g=>g.id!==id&&g.title.trim().toLowerCase()===game.title?.trim().toLowerCase()&&(!g.english.trim()||!game.english.trim()||g.english.trim().toLowerCase()===game.english.trim().toLowerCase()))) errors.title='동일한 게임이 이미 등록되어 있습니다.';
  if(typeof game.color!=='string'||!/^#[0-9a-f]{6}$/i.test(game.color)) errors.color='색상을 선택해 주세요.';
  if(typeof game.image!=='string'||(game.image&&!/^data:image\/(png|jpeg|webp|gif);base64,/.test(game.image))) errors.image='PNG, JPG, WebP 또는 GIF 이미지를 선택해 주세요.';
  if(typeof game.description!=='string')errors.description='게임 소개는 텍스트여야 합니다.';

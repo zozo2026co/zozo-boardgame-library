@@ -36,7 +36,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1440,'height':900})
     page.goto('http://127.0.0.1:5173/#/games/new')
     page.locator('#title').fill('제7폭 검증 게임')
-    page.locator('#english').fill('Gallery Test')
+    # Korean-only games must be saved without a romanized title.
     page.get_by_role('button',name='저장하기').click()
     page.get_by_role('link',name='제7폭 검증 게임',exact=False).wait_for()
     page.goto('http://127.0.0.1:5173/')

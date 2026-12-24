@@ -120,3 +120,14 @@ test('사용자 제공 제품 사진 7종이 해당 게임에 연결되어 있�
  const ids=['portrayal','layers','great-western','clue','survive','noah','akkilantis'];
  for(const id of ids){assert.ok(games.some(g=>g.id===id));const ref=boxImages[id];assert.equal(ref.localImage,'images/products/'+id+'.webp');const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');}
 });
+
+
+test('한글 제목만으로 등록하고 검색할 수 있으며 중복 등록은 거부한다',()=>{
+ const item={...games[0],title:'다다다',english:''};
+ assert.deepEqual(validateGame(item,games),{});
+ const next=upsertGame(games,item);const saved=next.at(-1);
+ assert.equal(saved.english,'');assert.ok(isGameList(next));
+ assert.equal(filterGames(next,{query:'다다다'})[0].id,saved.id);
+ assert.ok(validateGame({...item,english:'DaDaDa'},next).title);
+ assert.ok(validateGame({...item,title:''},games).title);
+});
