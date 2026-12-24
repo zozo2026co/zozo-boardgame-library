@@ -52,6 +52,7 @@ with sync_playwright() as p:
  assert len(db)==130
  page.get_by_role('link',name='+ 게임 등록').first.click()
  page.locator('#title').fill('다다다')
+ page.locator('#boxColor').select_option('ink')
  # Korean-only game: leave the original title blank.
  fail_next=True
  page.get_by_role('button',name='저장하기').click()
@@ -60,15 +61,19 @@ with sync_playwright() as p:
  page.get_by_role('button',name='저장하기').click()
  page.get_by_role('link',name='다다다').wait_for()
  assert len(db)==131
+ assert next(g for g in db.values() if g['title']=='다다다')['boxColor']=='ink'
  page.goto('http://127.0.0.1:5173/')
  page.get_by_role('button',name='제7폭 연화 청자').click()
  page.get_by_role('link',name='다다다 상세 보기').click()
  page.get_by_role('link',name='정보 수정').click()
+ assert page.locator('#boxColor').input_value()=='ink'
+ page.locator('#boxColor').select_option('accent')
  page.locator('#title').fill('원격 수정')
  page.get_by_role('button',name='저장하기').click()
  page.get_by_role('heading',name='원격 수정').wait_for()
  page.reload()
  page.get_by_role('heading',name='원격 수정').wait_for()
+ assert next(g for g in db.values() if g['title']=='원격 수정')['boxColor']=='accent'
  page.get_by_role('button',name='목록에서 삭제').click()
  page.get_by_role('button',name='계속').click()
  page.get_by_role('button',name='최종 삭제').click()

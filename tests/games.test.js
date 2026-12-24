@@ -96,7 +96,7 @@ test('제7폭 22개 빈 상자, 등록 위치 유지, 삭제 시 빈 상자 복�
  const panel=makePanels(removeGame(edited,first.id))[6];
  assert.equal(panel.games[panel.slots.findIndex(s=>s.id===first.gallerySlot)],null);
  assert.equal(panel.games[panel.slots.findIndex(s=>s.id===second.gallerySlot)].id,second.id);
- const big=[...games,...Array.from({length:23},(_,i)=>({...games[0],id:'overflow-'+i}))];
+ const big=[...games,...Array.from({length:23},(_,i)=>({...games[0],id:'overflow-'+i,size:'small'}))];
  const expanded=makePanels(big);assert.equal(expanded.length,8);assert.equal(expanded[6].games.filter(Boolean).length,22);assert.equal(expanded[7].games.length,22);assert.equal(expanded[7].games.filter(Boolean).length,1);
 });
 
@@ -122,7 +122,7 @@ test('사용자 제공 제품 사진 7종이 해당 게임에 연결되어 있�
 });
 
 test('제8~10폭은 앞선 22개 슬롯을 채운 뒤 열리고 기존 위치를 보존한다',()=>{
- const extra=Array.from({length:89},(_,i)=>({...games[0],id:'expansion-test-'+i}));
+ const extra=Array.from({length:89},(_,i)=>({...games[0],id:'expansion-test-'+i,size:'small'}));
  for(const [n,count] of [[0,7],[22,7],[23,8],[44,8],[45,9],[66,9],[67,10],[88,10],[89,11]]){
   const panels=makePanels([...games,...extra.slice(0,n)]);
   assert.equal(panels.length,count);
@@ -148,14 +148,14 @@ test('한글 제목만으로 등록하고 검색할 수 있으며 중복 등록�
 });
 
 import {futurePlacements,futureLayouts} from '../src/data/futureLayout.js';
-import {boxTemplates,getBoxTemplate} from '../src/data/boxArt.js';
+import {boxTemplates,getBoxTemplate,getBoxColorOptions} from '../src/data/boxArt.js';
 test('민화 상자 6종은 실제 비율 유지, 각 선반 안에 배치, 서로 겹치지 않음',()=>{
  const shapes=['rectangle','square','rectangle','rectangle','round-tin','square-tin'];
  const sizes=['large','large','medium','small','small','small'];
  const extra=Array.from({length:88},(_,i)=>({...games[0],id:'sprite-'+i,shape:shapes[i%6],size:sizes[i%6]}));
  assert.deepEqual(extra.slice(0,6).map(getBoxTemplate).map(t=>t.id),boxTemplates.map(t=>t.id));
  for(const panel of makePanels([...games,...extra]).slice(6,10)){
-  const placements=futurePlacements(panel);assert.equal(placements.length,22);
+  const placements=futurePlacements(panel);assert.ok(placements.length>=18&&placements.length<=22);
   for(const a of placements){
    const [,,w,h]=getBoxTemplate(a.game).rect;
    assert.ok(Math.abs(a.w/a.h-w/h)<0.001);
@@ -170,4 +170,43 @@ test('민화 상자 6종은 실제 비율 유지, 각 선반 안에 배치, 서�
  }
  assert.ok(validateGame({...games[0],boxTemplate:'invalid'}).boxTemplate);
  assert.deepEqual(validateGame({...games[0],boxTemplate:'auto'}),{});
+});
+
+test('유동 배치: 대형 18종, 중형 20종, 소형 22종 이후 다음 폭을 열고 혼합 배치도 보존',()=>{
+ for(const [size,capacity] of [['large',18],['medium',20],['small',22]]){
+  const extra=Array.from({length:capacity+1},(_,i)=>({...games[0],id:size+'-'+i,size}));
+  assert.equal(makePanels([...games,...extra.slice(0,capacity)]).length,7);
+  const p=makePanels([...games,...extra]);
+  assert.equal(p[6].games.filter(Boolean).length,capacity);
+  assert.equal(p[7].games.filter(Boolean).length,1);
+ }
+ const mixed=Array.from({length:23},(_,i)=>({...games[0],id:'mixed-'+i,size:['large','medium','small'][i%3]}));
+ const p=makePanels([...games,...mixed]);
+ assert.ok(p[6].games.filter(Boolean).length>=18&&p[6].games.filter(Boolean).length<=22);
+ assert.equal(p.slice(6).flatMap(x=>x.games.filter(Boolean)).length,23);
+ // Existing saved positions remain, even if the old 22-slot rule exceeded the new budget.
+ const old=futureLayouts[0].slots.map((s,i)=>({...games[0],id:'old-'+i,size:'large',gallerySlot:s.id}));
+ const retained=makePanels([...games,...old,{...games[0],id:'next',size:'small'}]);
+ assert.deepEqual(retained[6].games.map(g=>g?.gallerySlot),old.map(g=>g.gallerySlot));
+ assert.equal(retained[7].games.filter(Boolean).length,1);
+});
+
+test('민화 6종 각각 원래 색·먹빛·추가 색을 지원하고 백업과 기존 기록을 보존한다',()=>{
+ for(const base of boxTemplates){
+  const game={...games[0],shape:base.shape,size:base.size,boxTemplate:base.id};
+  assert.equal(getBoxTemplate(game),base);
+  assert.equal(getBoxColorOptions(game).length,3);
+  for(const choice of ['ink','accent']){
+   const selected={...game,boxColor:choice};
+   const art=getBoxTemplate(selected);
+   assert.equal(art.id,base.id);
+   assert.equal(art.sprite,'minhwa-box-'+choice+'.webp');
+   assert.ok(Math.abs(art.rect[2]/art.rect[3]-base.rect[2]/base.rect[3])<0.08);
+   assert.deepEqual(validateGame(selected),{});
+   assert.deepEqual(parseBackup(JSON.stringify(makeBackup([selected]))).games,[selected]);
+   const bin=fs.readFileSync(new URL('../public/images/'+art.sprite,import.meta.url));
+   assert.equal(bin.toString('ascii',8,12),'WEBP');
+  }
+ }
+ assert.ok(validateGame({...games[0],boxColor:'invalid'}).boxColor);
 });

@@ -35,6 +35,14 @@ export const futureLayouts=[futureLayout,
   {x:74,bottom:940,width:1110,count:8,height:200,size:'small'}])
 ];
 const allSlots=futureLayouts.flatMap(p=>p.slots);
+// A full shelf budget accommodates 18 large, 20 medium, or 22 small boxes.
+// Mixed collections consume proportional space; saved slot IDs are never evicted.
+const spaceCost={large:1/18,medium:1/20,small:1/22};
+export function canFitFutureGame(panel,assigned,game){
+ const occupied=panel.slots.map(s=>assigned.get(s.id)).filter(Boolean);
+ const used=occupied.reduce((sum,g)=>sum+(spaceCost[g.size]||spaceCost.medium),0);
+ return occupied.length<panel.slots.length&&used+(spaceCost[game.size]||spaceCost.medium)<=1+1e-9;
+}
 export function allocateFutureGames(games){
  const assigned=new Map();
  const overflow=[];
@@ -44,7 +52,7 @@ export function allocateFutureGames(games){
   else pending.push(game);
  }
  for(const game of pending){
-  const panel=futureLayouts.find(p=>p.slots.some(s=>!assigned.has(s.id)));
+  const panel=futureLayouts.find(p=>canFitFutureGame(p,assigned,game));
   const slot=panel?.slots.find(s=>s.size===game.size&&!assigned.has(s.id))||panel?.slots.find(s=>!assigned.has(s.id));
   if(slot)assigned.set(slot.id,game);else overflow.push(game);
  }

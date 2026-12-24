@@ -1,12 +1,14 @@
 import {getBoxTemplate} from '../data/boxArt.js';
 
-const spriteUrl=import.meta.env.BASE_URL+'images/minhwa-box-templates.webp';
+
 export function BoxFace({game}){
  const t=getBoxTemplate(game);
  const [x,y,w,h]=t.rect;
  const [cx,cy,labelWidth]=t.labelAt;
- return <span className="sprite-box-face" data-template={t.id} style={{aspectRatio:w+'/'+h}}>
-  <img className="sprite-box-sheet" src={spriteUrl} alt="" draggable={false} style={{width:1536/w*100+'%',height:1024/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'}}/>
+ const [sheetW,sheetH]=t.sheetSize||[1536,1024];
+ const spriteUrl=import.meta.env.BASE_URL+'images/'+(t.sprite||'minhwa-box-templates.webp');
+ return <span className="sprite-box-face" data-template={t.id} data-color={game.boxColor||'original'} style={{aspectRatio:w+'/'+h}}>
+  <img className="sprite-box-sheet" src={spriteUrl} alt="" draggable={false} style={{width:sheetW/w*100+'%',height:sheetH/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'}}/>
   <span className="sprite-box-caption" style={{left:cx+'%',top:cy+'%',width:labelWidth+'%'}}>
    <span className="sprite-box-title">{game.title||'게임 제목'}</span>
    {game.english?.trim()&&<span className="sprite-box-english">{game.english}</span>}

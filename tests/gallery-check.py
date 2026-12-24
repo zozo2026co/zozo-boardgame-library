@@ -39,6 +39,12 @@ with sync_playwright() as p:
     page.locator('#title').fill('제7폭 검증 게임')
     page.locator('#boxTemplate').select_option('coral-plum')
     assert page.locator('.sprite-box-face[data-template=coral-plum]').count()==1
+    page.locator('#boxColor').select_option('ink')
+    assert page.locator('.sprite-box-face[data-color=ink] img').get_attribute('src').endswith('minhwa-box-ink.webp')
+    page.wait_for_function("document.querySelector('.sprite-box-face img').naturalWidth > 0")
+    page.locator('#boxColor').select_option('accent')
+    assert page.locator('.sprite-box-face[data-color=accent] img').get_attribute('src').endswith('minhwa-box-accent.webp')
+    page.locator('#boxColor').select_option('ink')
     # Korean-only games must be saved without a romanized title.
     page.get_by_role('button',name='저장하기').click()
     page.get_by_role('link',name='제7폭 검증 게임',exact=False).wait_for()
@@ -48,10 +54,13 @@ with sync_playwright() as p:
     assert page.locator('.future-box').count()==1
     assert page.locator('.sprite-gallery-box .sprite-box-face[data-template=coral-plum]').count()==1
     assert page.locator('.sprite-gallery-box .sprite-box-english').count()==0
+    assert page.locator('.sprite-gallery-box .sprite-box-face[data-color=ink] img').get_attribute('src').endswith('minhwa-box-ink.webp')
     page.wait_for_function("document.querySelector('.sprite-gallery-box img').naturalWidth > 0")
     page.get_by_role('link',name='제7폭 검증 게임 상세 보기').click()
     page.get_by_role('heading',name='제7폭 검증 게임',exact=True).wait_for()
     page.get_by_role('link',name='정보 수정').click()
+    assert page.locator('#boxColor').input_value()=='ink'
+    page.locator('#boxColor').select_option('accent')
     page.locator('#title').fill('제7폭 수정 게임')
     page.get_by_role('button',name='저장하기').click()
     page.get_by_role('heading',name='제7폭 수정 게임',exact=True).wait_for()
@@ -114,7 +123,7 @@ with sync_playwright() as p:
     seed=json.loads((Path(__file__).resolve().parents[1]/'public/games.json').read_text())
     shapes=['rectangle','square','rectangle','rectangle','round-tin','square-tin']
     sizes=['large','large','medium','small','small','small']
-    extra=[dict(seed[0],id='future-test-'+str(i),title='테스트 '+str(i),english='',shape=shapes[i%6],size=sizes[i%6]) for i in range(67)]
+    extra=[dict(seed[0],id='future-test-'+str(i),title='테스트 '+str(i),english='',shape=shapes[i%6],size='small') for i in range(67)]
     page.evaluate("(games)=>{localStorage.setItem('zozo-games-v1',JSON.stringify(games));localStorage.setItem('zozo-catalog-version','5')}",seed+extra)
     page.goto('http://127.0.0.1:5173/')
     page.set_viewport_size({'width':1440,'height':900})
@@ -126,6 +135,15 @@ with sync_playwright() as p:
         page.wait_for_function("document.querySelector('.sprite-gallery-box img').naturalWidth > 0")
         check_fit(1440,900)
     assert page.get_by_role('button',name='다음 폭').is_disabled()
+    large=[dict(seed[0],id='large-test-'+str(i),title='대형 '+str(i),english='',shape='square',size='large') for i in range(19)]
+    page.evaluate("(games)=>{localStorage.setItem('zozo-games-v1',JSON.stringify(games))}",seed+large)
+    page.reload()
+    page.get_by_role('button',name='제7폭 연화 청자').click()
+    page.locator('.artwork-ready').wait_for()
+    assert page.locator('.sprite-gallery-box').count()==18
+    page.get_by_role('button',name='제8폭 모란 청화').click()
+    page.locator('.artwork-ready').wait_for()
+    assert page.locator('.sprite-gallery-box').count()==1
     assert not errors,errors
     browser.close()
     print('PASS: seven panels, 132 unique links, empty shelf registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')
