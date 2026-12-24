@@ -1,3 +1,4 @@
+import {motifLabels,boxTemplateIds} from '../data/boxArt.js';
 import {reserveGallerySlot} from "../data/paintedLayouts.js";
 export const categories=['가족 전략','심화 전략','두뇌·퍼즐','순발력·관찰','언어·표현','협동·카드'];
 export const levels=['쉬움','보통','어려움'];
@@ -14,6 +15,8 @@ export function validateGame(game, games=[], id){
  if(!categories.includes(game.category)) errors.category='게임 분류를 선택해 주세요.';
  if(!levels.includes(game.difficulty)) errors.difficulty='난이도를 선택해 주세요.';
  if(game.shape&&!['round-tin','square-tin','square','rectangle'].includes(game.shape))errors.shape='상자 형태를 선택해 주세요.';
+ if(game.motif!==undefined&&(typeof game.motif!=='string'||!Object.hasOwn(motifLabels,game.motif)))errors.motif='상자 문양을 선택해 주세요.';
+ if(game.boxTemplate!==undefined&&!boxTemplateIds.has(game.boxTemplate)) errors.boxTemplate='민화 상자 디자인을 선택해 주세요.';
  if(!sizes.includes(game.size)) errors.size='상자 크기를 선택해 주세요.';
  if(!errors.title&&!errors.english&&games.some(g=>g.id!==id&&g.title.trim().toLowerCase()===game.title?.trim().toLowerCase()&&(!g.english.trim()||!game.english.trim()||g.english.trim().toLowerCase()===game.english.trim().toLowerCase()))) errors.title='동일한 게임이 이미 등록되어 있습니다.';
  if(typeof game.color!=='string'||!/^#[0-9a-f]{6}$/i.test(game.color)) errors.color='색상을 선택해 주세요.';

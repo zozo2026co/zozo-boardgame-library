@@ -3,22 +3,14 @@ import {useEffect,useRef,useState} from 'react';
 import GameSpine from './GameSpine.jsx';
 import {makePanels} from '../data/paintedLayouts.js';
 import {getBoxShape} from '../data/boxProfiles.js';
+import {BoxFace} from './BoxArtwork.jsx';
+import {futurePlacements} from '../data/futureLayout.js';
 const pct=(v,n)=>100*v/n+'%';
 const imageUrl=artwork=>import.meta.env.BASE_URL+'images/'+artwork;
 
-function FutureBox({slot,game}){
- if(!game)return null;
- const shape=getBoxShape(game);
- const size=game?.size||slot.size;
- const color=game?.color||slot.color;
- const rgb=color.match(/[0-9a-f]{2}/gi).map(c=>parseInt(c,16));
- const ink=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>155?'#35291f':'#fff6df';
- const style={left:pct(slot.x,1536),top:pct(slot.y,1024),width:pct(slot.w,1536),height:pct(slot.h,1024),'--box-color':color,'--box-ink':ink,'--blank-height':slot.height+'%'};
- return <div className="future-slot" style={style} data-size={size} data-shape={shape}>
- <Link className="future-box filled" to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}>
-  <span className="future-motif" aria-hidden="true">◇</span><span className="future-title">{game.title}</span><span className="future-english">{game.english}</span>
- </Link>
- </div>
+function FutureBox({placement,game}){
+ const style={left:pct(placement.x,1536),top:pct(placement.y,1024),width:pct(placement.w,1536),height:pct(placement.h,1024)};
+ return <Link className="future-box sprite-gallery-box filled" style={style} to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}><BoxFace game={game}/></Link>
 }
 function Painting({panel,zoom,onNavigate}){
  const [status,setStatus]=useState('loading');
@@ -40,7 +32,7 @@ function Painting({panel,zoom,onNavigate}){
     <img key={retry} className="painting-image" src={imageUrl(panel.artwork)} alt={panel.title+' 전통 민화 책가도'} onLoad={()=>setStatus('ready')} onError={()=>setStatus('error')} draggable={false} />
     {status==='loading'&&<div className="artwork-status" role="status"><span className="spinner"/>작품을 불러오는 중입니다.</div>}
     {status==='error'&&<div className="artwork-status" role="alert">작품을 불러오지 못했습니다.<button className="button secondary" onClick={()=>{setStatus('loading');setRetry(v=>v+1)}}>다시 시도</button></div>}
-    {status==='ready'&&panel.future&&panel.slots.map((slot,i)=><FutureBox key={slot.id} slot={slot} game={panel.games[i]}/>)}
+    {status==='ready'&&panel.future&&futurePlacements(panel).map(({slot,game,...placement})=><FutureBox key={slot.id} placement={placement} game={game}/>)}
     {status==='ready'&&!panel.future&&panel.slots.map(([id,x,y,w,h,tx,ty,tw],i)=>{
       const game=panel.games[i];
       const style={left:pct(x,1536),top:pct(y,1024),width:pct(w,1536),height:pct(h,1024),'--label-x':tx+'%','--label-y':ty+'%','--label-w':tw+'%'};

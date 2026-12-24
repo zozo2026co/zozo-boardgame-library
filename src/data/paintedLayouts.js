@@ -1,5 +1,5 @@
 import {boxProfiles,boxSizes,getBoxShape} from "./boxProfiles.js";
-import {futureLayout,allocateFutureGames} from "./futureLayout.js";
+import {futureLayouts,allocateFutureGames} from "./futureLayout.js";
 // Artwork coordinates, based on a 1536 x 1024 reference canvas.
 // Each game has a fixed location. A removal must not shift other titles onto wrong boxes.
 export const paintedLayouts=[
@@ -765,7 +765,8 @@ export function makePanels(games){
  const byId=new Map(games.filter(fitsOriginal).map(g=>[g.id,g]));
  const panels=paintedLayouts.map(p=>({...p,games:p.slots.map(s=>byId.get(s[0])??null)}));
  const {assigned,overflow}=allocateFutureGames(games.filter(g=>!fitsOriginal(g)));
- panels.push({...futureLayout,games:futureLayout.slots.map(s=>assigned.get(s.id)??null)});
+ const last=Math.max(0,futureLayouts.findLastIndex(p=>p.slots.some(s=>assigned.has(s.id))));
+ for(const p of futureLayouts.slice(0,last+1))panels.push({...p,games:p.slots.map(s=>assigned.get(s.id)??null)});
  for(let i=0;i<overflow.length;i+=20)panels.push({title:'확장 진열',games:overflow.slice(i,i+20)});
  return panels;
 }

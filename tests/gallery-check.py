@@ -1,5 +1,6 @@
 """Responsive gallery smoke test using local seed mode, without changing remote data."""
-import os
+import os,json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
@@ -36,6 +37,8 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1440,'height':900})
     page.goto('http://127.0.0.1:5173/#/games/new')
     page.locator('#title').fill('제7폭 검증 게임')
+    page.locator('#boxTemplate').select_option('coral-plum')
+    assert page.locator('.sprite-box-face[data-template=coral-plum]').count()==1
     # Korean-only games must be saved without a romanized title.
     page.get_by_role('button',name='저장하기').click()
     page.get_by_role('link',name='제7폭 검증 게임',exact=False).wait_for()
@@ -43,6 +46,9 @@ with sync_playwright() as p:
     page.get_by_role('button',name='제7폭 연화 청자').click()
     page.locator('.future-box.filled').wait_for()
     assert page.locator('.future-box').count()==1
+    assert page.locator('.sprite-gallery-box .sprite-box-face[data-template=coral-plum]').count()==1
+    assert page.locator('.sprite-gallery-box .sprite-box-english').count()==0
+    page.wait_for_function("document.querySelector('.sprite-gallery-box img').naturalWidth > 0")
     page.get_by_role('link',name='제7폭 검증 게임 상세 보기').click()
     page.get_by_role('heading',name='제7폭 검증 게임',exact=True).wait_for()
     page.get_by_role('link',name='정보 수정').click()
@@ -104,6 +110,22 @@ with sync_playwright() as p:
     # Keep test navigation independent of the owner's actual collection.
     page.goto('http://127.0.0.1:5173/#/missing-test-route')
     page.get_by_role('heading',name='페이지를 찾을 수 없습니다.').wait_for()
+    # Simulate a filled collection in the test browser only; no Supabase records touched.
+    seed=json.loads((Path(__file__).resolve().parents[1]/'public/games.json').read_text())
+    shapes=['rectangle','square','rectangle','rectangle','round-tin','square-tin']
+    sizes=['large','large','medium','small','small','small']
+    extra=[dict(seed[0],id='future-test-'+str(i),title='테스트 '+str(i),english='',shape=shapes[i%6],size=sizes[i%6]) for i in range(67)]
+    page.evaluate("(games)=>{localStorage.setItem('zozo-games-v1',JSON.stringify(games));localStorage.setItem('zozo-catalog-version','5')}",seed+extra)
+    page.goto('http://127.0.0.1:5173/')
+    page.set_viewport_size({'width':1440,'height':900})
+    for number,title,count in [(7,'연화 청자',22),(8,'모란 청화',22),(9,'매화 문방',22),(10,'국화 금채',1)]:
+        page.get_by_role('button',name=f'제{number}폭 {title}').click()
+        page.locator('.artwork-ready').wait_for()
+        assert page.locator('.sprite-gallery-box').count()==count
+        assert page.locator('.painting-image').get_attribute('src').endswith('minhwa-chaekgado-'+ ('7-v22.png' if number==7 else str(number)+'.webp'))
+        page.wait_for_function("document.querySelector('.sprite-gallery-box img').naturalWidth > 0")
+        check_fit(1440,900)
+    assert page.get_by_role('button',name='다음 폭').is_disabled()
     assert not errors,errors
     browser.close()
     print('PASS: seven panels, 132 unique links, empty shelf registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')

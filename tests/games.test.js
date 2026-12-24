@@ -97,7 +97,7 @@ test('제7폭 22개 빈 상자, 등록 위치 유지, 삭제 시 빈 상자 복�
  assert.equal(panel.games[panel.slots.findIndex(s=>s.id===first.gallerySlot)],null);
  assert.equal(panel.games[panel.slots.findIndex(s=>s.id===second.gallerySlot)].id,second.id);
  const big=[...games,...Array.from({length:23},(_,i)=>({...games[0],id:'overflow-'+i}))];
- const expanded=makePanels(big);assert.equal(expanded.length,8);assert.equal(expanded[6].games.filter(Boolean).length,22);assert.equal(expanded[7].games.length,1);
+ const expanded=makePanels(big);assert.equal(expanded.length,8);assert.equal(expanded[6].games.filter(Boolean).length,22);assert.equal(expanded[7].games.length,22);assert.equal(expanded[7].games.filter(Boolean).length,1);
 });
 
 import {planCatalogCleanup} from '../src/lib/catalogCleanup.js';
@@ -121,6 +121,21 @@ test('사용자 제공 제품 사진 7종이 해당 게임에 연결되어 있�
  for(const id of ids){assert.ok(games.some(g=>g.id===id));const ref=boxImages[id];assert.equal(ref.localImage,'images/products/'+id+'.webp');const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');}
 });
 
+test('제8~10폭은 앞선 22개 슬롯을 채운 뒤 열리고 기존 위치를 보존한다',()=>{
+ const extra=Array.from({length:89},(_,i)=>({...games[0],id:'expansion-test-'+i}));
+ for(const [n,count] of [[0,7],[22,7],[23,8],[44,8],[45,9],[66,9],[67,10],[88,10],[89,11]]){
+  const panels=makePanels([...games,...extra.slice(0,n)]);
+  assert.equal(panels.length,count);
+  const ids=panels.flatMap(p=>p.games.filter(Boolean).map(g=>g.id));
+  assert.equal(ids.length,games.length+n);assert.equal(new Set(ids).size,ids.length);
+ }
+ const panels=makePanels([...games,...extra.slice(0,23)]);
+ const index=panels[7].games.findIndex(Boolean);
+ const placed={...panels[7].games[index],gallerySlot:panels[7].slots[index].id};
+ const after=makePanels([...games,...extra.slice(1,22),placed]);
+ assert.equal(after[7].games[index].id,placed.id);
+});
+
 
 test('한글 제목만으로 등록하고 검색할 수 있으며 중복 등록은 거부한다',()=>{
  const item={...games[0],title:'다다다',english:''};
@@ -130,4 +145,29 @@ test('한글 제목만으로 등록하고 검색할 수 있으며 중복 등록�
  assert.equal(filterGames(next,{query:'다다다'})[0].id,saved.id);
  assert.ok(validateGame({...item,english:'DaDaDa'},next).title);
  assert.ok(validateGame({...item,title:''},games).title);
+});
+
+import {futurePlacements,futureLayouts} from '../src/data/futureLayout.js';
+import {boxTemplates,getBoxTemplate} from '../src/data/boxArt.js';
+test('민화 상자 6종은 실제 비율 유지, 각 선반 안에 배치, 서로 겹치지 않음',()=>{
+ const shapes=['rectangle','square','rectangle','rectangle','round-tin','square-tin'];
+ const sizes=['large','large','medium','small','small','small'];
+ const extra=Array.from({length:88},(_,i)=>({...games[0],id:'sprite-'+i,shape:shapes[i%6],size:sizes[i%6]}));
+ assert.deepEqual(extra.slice(0,6).map(getBoxTemplate).map(t=>t.id),boxTemplates.map(t=>t.id));
+ for(const panel of makePanels([...games,...extra]).slice(6,10)){
+  const placements=futurePlacements(panel);assert.equal(placements.length,22);
+  for(const a of placements){
+   const [,,w,h]=getBoxTemplate(a.game).rect;
+   assert.ok(Math.abs(a.w/a.h-w/h)<0.001);
+   assert.ok(a.y>=a.slot.y-0.001&&a.y+a.h<=a.slot.y+a.slot.h+0.001);
+   const rowSlots=panel.slots.filter(s=>s.id.split('-')[1]===a.slot.id.split('-')[1]);
+   assert.ok(a.x>=rowSlots[0].x&&a.x+a.w<=rowSlots.at(-1).x+rowSlots.at(-1).w+0.001);
+   for(const b of placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+0.001||b.x+b.w<=a.x+0.001||a.y+a.h<=b.y+0.001||b.y+b.h<=a.y+0.001);
+  }
+ }
+ for(const layout of futureLayouts.slice(1)){
+  const bin=fs.readFileSync(new URL('../public/images/'+layout.artwork,import.meta.url));assert.equal(bin.toString('ascii',8,12),'WEBP');
+ }
+ assert.ok(validateGame({...games[0],boxTemplate:'invalid'}).boxTemplate);
+ assert.deepEqual(validateGame({...games[0],boxTemplate:'auto'}),{});
 });

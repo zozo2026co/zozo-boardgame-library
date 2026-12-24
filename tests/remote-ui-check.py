@@ -11,7 +11,7 @@ def b64(obj):return base64.urlsafe_b64encode(json.dumps(obj).encode()).decode().
 token=b64({'alg':'HS256','typ':'JWT'})+'.'+b64({'sub':uid,'aud':'authenticated','role':'authenticated','exp':int(time.time())+3600})+'.test'
 user={'id':uid,'aud':'authenticated','role':'authenticated','is_anonymous':True,'app_metadata':{},'user_metadata':{},'created_at':'2026-12-23T00:00:00Z'}
 session={'access_token':token,'token_type':'bearer','expires_in':3600,'expires_at':int(time.time())+3600,'refresh_token':'test-refresh-token','user':user}
-db={}; initialized=False; fail_next=False; calls=[]
+db={}; initialized=False; fail_next=False; fail_reads=False; calls=[]
 def handler(route):
  global initialized,fail_next
  request=route.request
@@ -31,6 +31,7 @@ def handler(route):
  if path.endswith('/rpc/zozo_replace'):
   db.clear();db.update({g['id']:g for g in json.loads(request.post_data)['p_games']});respond(None);return
  if path.endswith('/zozo_games'):
+  if fail_reads and method=='GET':respond({"message":"테스트 조회 오류","code":"P0001"},400);return
   if fail_next:
    fail_next=False;respond({'message':'테스트 원격 요청 오류','code':'P0001'},400);return
   if method=='GET':respond([{'game':g} for g in db.values()]);return
@@ -47,18 +48,21 @@ with sync_playwright() as p:
  page=browser.new_page()
  page.route('https://zozo-test.supabase.co/**',handler)
  page.goto('http://127.0.0.1:5173/#/games')
- page.get_by_text('132 / 132종').wait_for()
- assert len(db)==132
+ page.get_by_text('130 / 130종').wait_for()
+ assert len(db)==130
  page.get_by_role('link',name='+ 게임 등록').first.click()
- page.locator('#title').fill('원격 테스트')
- page.locator('#english').fill('Remote Test')
+ page.locator('#title').fill('다다다')
+ # Korean-only game: leave the original title blank.
  fail_next=True
  page.get_by_role('button',name='저장하기').click()
  page.get_by_text('저장하지 못했습니다. 테스트 원격 요청 오류').wait_for()
- assert len(db)==132
+ assert len(db)==130
  page.get_by_role('button',name='저장하기').click()
- page.get_by_role('link',name='원격 테스트').click()
- assert len(db)==133
+ page.get_by_role('link',name='다다다').wait_for()
+ assert len(db)==131
+ page.goto('http://127.0.0.1:5173/')
+ page.get_by_role('button',name='제7폭 연화 청자').click()
+ page.get_by_role('link',name='다다다 상세 보기').click()
  page.get_by_role('link',name='정보 수정').click()
  page.locator('#title').fill('원격 수정')
  page.get_by_role('button',name='저장하기').click()
@@ -68,13 +72,14 @@ with sync_playwright() as p:
  page.get_by_role('button',name='목록에서 삭제').click()
  page.get_by_role('button',name='계속').click()
  page.get_by_role('button',name='최종 삭제').click()
- page.get_by_text('132 / 132종').wait_for()
- assert len(db)==132
- fail_next=True
+ page.get_by_text('130 / 130종').wait_for()
+ assert len(db)==130
+ fail_reads=True
  page.reload()
  page.get_by_role('heading',name='목록을 불러올 수 없습니다').wait_for()
+ fail_reads=False
  page.get_by_role('button',name='다시 시도').click()
- page.get_by_text('132 / 132종').wait_for()
+ page.get_by_text('130 / 130종').wait_for()
  page.goto('http://127.0.0.1:5173/#/not-found')
  page.get_by_text('페이지를 찾을 수 없습니다.').wait_for()
  assert {'GET','POST','PATCH','DELETE'} <= {m for m,path in calls if path.endswith('/zozo_games')}
