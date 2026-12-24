@@ -1,4 +1,5 @@
 import {useCallback,useEffect,useState} from 'react';
+import {planCatalogCleanup} from '../lib/catalogCleanup.js';
 import {createGameRepository} from '../lib/supabaseGames.js';
 import {isGameList,validateGame,upsertGame,removeGame} from '../lib/games.js';
 
@@ -22,8 +23,22 @@ export function useRemoteGames(){
   setStatus('loading');setError('');
   try{
    const repo=getRepository();
-   await repo.initialize(await defaults());
-   const next=await repo.list();
+   const stock=await defaults();
+   await repo.initialize(planCatalogCleanup(stock,stock).games);
+   const current=await repo.list();
+   if(ignore())return;
+   const plan=planCatalogCleanup(current,stock);
+   let next=current;
+   if(plan.update||plan.remove.length){
+    try{
+     const merged=plan.update?await repo.updateStock(plan.update.before,plan.update.after):true;
+     for(const game of plan.remove){
+      if(game.id==='gofish-hanja-2'&&!merged)continue;
+      await repo.removeStock(game);
+     }
+    }catch(e){console.warn('선택적 기본 목록 정리를 완료하지 못했습니다.',e.message);}
+    next=await repo.list();
+   }
    if(!ignore()){setGames(next);setStatus('ready');}
   }catch(e){if(!ignore()){setError(e.message||'원격 요청에 실패했습니다.');setStatus('error');}}
  },[]);

@@ -7,16 +7,17 @@ const pct=(v,n)=>100*v/n+'%';
 const imageUrl=artwork=>import.meta.env.BASE_URL+'images/'+artwork;
 
 function FutureBox({slot,game}){
- const shape=game?getBoxShape(game):slot.shape;
+ if(!game)return null;
+ const shape=getBoxShape(game);
  const size=game?.size||slot.size;
  const color=game?.color||slot.color;
  const rgb=color.match(/[0-9a-f]{2}/gi).map(c=>parseInt(c,16));
  const ink=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>155?'#35291f':'#fff6df';
  const style={left:pct(slot.x,1536),top:pct(slot.y,1024),width:pct(slot.w,1536),height:pct(slot.h,1024),'--box-color':color,'--box-ink':ink,'--blank-height':slot.height+'%'};
  return <div className="future-slot" style={style} data-size={size} data-shape={shape}>
- {game?<Link className="future-box filled" to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}>
+ <Link className="future-box filled" to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}>
   <span className="future-motif" aria-hidden="true">◇</span><span className="future-title">{game.title}</span><span className="future-english">{game.english}</span>
- </Link>:<div className="future-box blank" aria-hidden="true"/>}
+ </Link>
  </div>
 }
 function Painting({panel,zoom,onNavigate}){

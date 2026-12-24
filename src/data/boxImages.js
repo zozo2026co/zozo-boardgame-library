@@ -56,9 +56,9 @@ export const boxImages={
     "source": "Telestrations — Kards Unlimited"
   },
   "dixit": {
-    "image": "https://b2b.asmodee.es/product/image/large/libdix01ml2_01.png",
-    "url": "https://b2b.asmodee.es/dixit-classic-libdix01ml2",
-    "source": "Dixit Classic | Asmodee Spain"
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000539859713",
+    "source": "아트박스/코리아보드게임즈 딕싯 2021 - SSG.COM",
+    "image": "https://sitem.ssgcdn.com/13/97/85/item/1000539859713_i1_750.jpg"
   },
   "architecto": {
     "image": "https://foxmind.com/wp-content/uploads/2019/10/architecto-foxmind_01-1000x1000.jpg",
@@ -81,9 +81,9 @@ export const boxImages={
     "source": "ペンギンパーティー:韓国版の画像（penguin party korea version）【ボードゲーム情報】"
   },
   "ramses": {
-    "image": "https://hobbygames.ru/image/data/-new/ravensburger/ramses/ramses-00.jpg",
-    "url": "https://hobbygames.ru/ramses-ii-ramzes-2",
-    "source": "Купить Ramses II в магазине Hobby Games"
+    "url": "https://www.puzzle.hu/ravensburger-ramses-ii-tarsasjatek-26160-8955",
+    "source": "Ravensburger Ramses II társasjáték (26160) - Szórakoztató társasjáték",
+    "image": "https://puzzle.cdn.shoprenter.hu/custom/puzzle/image/cache/w700h700wt1q90/product/tarsasjatek/26160-ravensburger-ramses-ii-tarsasjatek-1.jpg.webp?lastmod=0.1773993254"
   },
   "bonanza": {
     "image": "https://www.instacart.com/image-server/1200x1200/www.instacart.com/assets/domains/product-image/file/large_d7a3ce5e-e3f2-49f2-a7fe-aaed7db72dd5.jpeg",
@@ -191,7 +191,6 @@ export const boxImages={
     "source": "Mattel Blokus Game – Office Supplies & Equipment"
   },
   "layers": {
-    "image": "https://thingotr4652.cdn-nhncommerce.com/data/goods/22/09/37/1000026149/register_magnify_097.jpg",
     "url": "https://www.thingoolmarket.com/goods/goods_view.php?goodsNo=1000026149",
     "source": "띵굴마켓"
   },
@@ -205,9 +204,9 @@ export const boxImages={
     "source": "Game Nerdz / 영문 기본판"
   },
   "streams": {
-    "image": "https://img.danawa.com/prod_img/500000/015/419/img/3419015_1.jpg?_v=20251101045833&shrink=360%3A360",
-    "url": "https://prod.danawa.com/info/?pcode=3419015",
-    "source": "다나와 / 행복한바오밥 참고판"
+    "image": "https://dicetower.com/sites/default/files/styles/original_medium/public/bgg_images/Streams-pic3760784.jpg?itok=lt0J4Cm2",
+    "url": "https://dicetower.com/board-game/103814",
+    "source": "Streams | The Dice Tower"
   },
   "haenyeo": {
     "image": "https://www.gaminglib.com/cdn/shop/files/haenyeo-sea-divers-of-jeju-4390871.webp?v=1777359369&width=900",
@@ -220,9 +219,9 @@ export const boxImages={
     "source": "DungeonDice / Queen Games 참고판"
   },
   "make-break": {
-    "image": "https://www.bigw.com.au/medias/sys_master/images/images/h41/hc8/140484739792926.jpg",
-    "url": "https://www.bigw.com.au/product/make-n-break-game/p/9901524973",
-    "source": "Make 'N' Break Game | BIG W"
+    "url": "https://www.cimri.com/yetiskinler-icin-oyunlar/en-ucuz-ravensburger-265558-make-n-break-oyunu-fiyatlari%2C859121",
+    "source": "Ravensburger Make N Break 8 Yaş Üstü 4 Kişilik Kutu Oyunu Fiyatları | Cimri",
+    "image": "https://cdn.cimri.io/image/1000x1000/ravensburgermakenbreakyastkiilikkutuoyunu_117483198.jpg"
   },
   "equilibrio": {
     "image": "https://foxmind.com/wp-content/uploads/2019/10/equilibrio-foxmind_02-1000x1000.jpg",
@@ -240,12 +239,11 @@ export const boxImages={
     "source": "Sagrada | Board Game – Gameology"
   },
   "ticket-ride": {
-    "image": "https://www.bigw.com.au/medias/sys_master/images/images/h00/h73/133227236753438.jpg",
-    "url": "https://www.bigw.com.au/product/ticket-to-ride-board-game/p/9900457781",
-    "source": "Ticket To Ride Board Game | BIG W"
+    "url": "https://www.ebay.com/itm/386851674961",
+    "source": "Ticket To Ride Days Of Wonder Board Game 10 Million Sold SEALED NEW 9780975277324| eBay",
+    "image": "https://i.ebayimg.com/images/g/YXkAAOSwHoZl76Ry/s-l1200.jpg"
   },
   "great-western": {
-    "image": "https://img.danawa.com/prod_img/500000/470/959/img/13959470_1.jpg?_v=20210421110843&shrink=360%3A360",
     "url": "https://prod.danawa.com/info/?pcode=13959470",
     "source": "코리아보드게임즈 ㅤ그레이트 웨스턴 트레일 : 다나와 가격비교"
   },
@@ -265,7 +263,6 @@ export const boxImages={
     "source": "Battle Sheep Board Game by Blue Orange Games"
   },
   "clue": {
-    "image": "https://imaginaire.com/docs/0714043011373.JPG",
     "url": "https://imaginaire.com/fr/jeux-de-societe/clue-edition-classique-1949-anglais.html",
     "source": "CLUE -  ÉDITION CLASSIQUE 1949 (ANGLAIS)"
   },
@@ -310,7 +307,6 @@ export const boxImages={
     "source": "Istanbul Game — Toycra"
   },
   "survive": {
-    "image": "https://www.boardgamesindia.com/image/cache/catalog/product/bgg_3594-630x630w.jpg.webp",
     "url": "https://www.boardgamesindia.com/survive-escape-from-atlantis",
     "source": "Survive: Escape from Atlantis! | Board Games India"
   },
@@ -328,5 +324,324 @@ export const boxImages={
     "image": "https://i0.wp.com/www.geekadrome.com/wp-content/uploads/2022/11/Quacks-of-Quedlinburg.jpg?fit=1024%2C1024&ssl=1",
     "url": "https://www.geekadrome.com/product/quacks-of-quedlinburg/",
     "source": "QUACKS OF QUEDLINBURG – Geekadrome"
+  },
+  "blokus-trigon": {
+    "image": "https://www.lajouetterie.com/i/Blokus-trigon-La-Jouetterie-43564.jpg",
+    "url": "https://www.lajouetterie.com/fr/Produit-51486-Blokus-trigon",
+    "source": "Blokus trigon | La Jouetterie"
+  },
+  "princes-florence": {
+    "image": "https://www.boardgamebandit.ca/cdn/shop/files/the-princes-of-florence-strategy-game_1024x1024.jpg?v=1692888119",
+    "url": "https://www.boardgamebandit.ca/products/the-princes-of-florence-strategy-game",
+    "source": "The Princes of Florence Strategy Game | Board Game Bandit"
+  },
+  "santorini": {
+    "image": "https://img.joomcdn.net/ac9715904b50d4d445910db1d592e9760897d45c_original.jpeg",
+    "url": "https://www.joom.com/en/products/66b06080b1b01401c3e28808",
+    "source": "Buy Santorini, Popular Korean Board Game at affordable prices — free shipping, real reviews with photos — Joom"
+  },
+  "rumis": {
+    "url": "https://www.jateknet.hu/rumis-tarsasjatek-16420",
+    "source": "Rumis - társasjáték - JátékNet.hu",
+    "image": "https://netjatek.hu/images/common/products/large/01/64/16420-1-rumis-tarsasjatek-1613658911643669.webp"
+  },
+  "manhattan": {
+    "image": "https://www.mesaverse.ph/cdn/shop/files/ph-11134207-81ztq-meibo1ja7oxyfa.jpg?v=1757645386&width=1946",
+    "url": "https://www.mesaverse.ph/products/manhattan",
+    "source": "[Original] Manhattan Board Game – Mesaverse"
+  },
+  "catan-junior": {
+    "image": "https://item.elandrs.com/r/image/oa/2024-04-17/dae9be6d-e247-4a56-b8d9-6f0420c59bfb.jpg",
+    "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2404179150&lowerVendNo=LV24008924",
+    "source": "카탄 주니어 보드게임- KIDIKIDI"
+  },
+  "skull-king": {
+    "image": "https://image.coupangcdn.com/image/vendor_inventory/6fbc/ba93d8d5014216ecea8f12d0b7e6ca1fb63ef8588f8f64534e1978eefaaa.jpg",
+    "url": "https://www.coupang.com/vp/products/8339499562",
+    "source": "[팝콘게임즈] 스컬킹 신판 (확장 포함) / 정식 한글판 정품 파티 눈치 카드보드게임, 1개 - 기타보드게임 | 쿠팡"
+  },
+  "colt-express": {
+    "image": "https://www.deskovky.org/pic/sm/158899.jpg",
+    "url": "https://www.deskovky.org/hra/186/colt-express",
+    "source": "Colt Express | Desková hra | Databáze deskových her - Deskovky.org"
+  },
+  "potion-explosion": {
+    "image": "https://img.joomcdn.net/604141987e6c2459653b1b6aa3f139a47e1797aa_original.jpeg",
+    "url": "https://www.joom.com/en/products/6673e5e6669747016e35ecc4",
+    "source": "Buy Potion Explosion Korean Version, Korea Representative Board Game at affordable prices — free shipping, real reviews with photos — Joom"
+  },
+  "samurai": {
+    "image": "https://www.goldengoblingames.com/web/image/product.product/19875/image_1920?unique=1b982c3",
+    "url": "https://www.goldengoblingames.com/shop/samurai-thai-version-19875",
+    "source": "Samurai (Thai/English version) | Golden Goblin Games"
+  },
+  "builders-middle-ages": {
+    "image": "https://studiobombyx.com/assets/batisseur_3Dbox_left_US-1-600x600.png",
+    "url": "https://studiobombyx.com/en/jeu/the-builders/",
+    "source": "The Builders - Bombyx"
+  },
+  "cardline-globetrotter": {
+    "image": "https://legacytoys.com/cdn/shop/files/asmodee-cardline-globetrotter-legacy-toys.png?v=1762458684",
+    "url": "https://legacytoys.com/products/cardline-globetrotter",
+    "source": "Cardline Globetrotter"
+  },
+  "twin-it": {
+    "image": "https://gamewright.com/images/ten/box.jpg",
+    "url": "https://gamewright.com/product/twin-it",
+    "source": "Twin It! | | Gamewright"
+  },
+  "noah": {
+    "url": "https://lesamismonstres.fr/asmodee-noe-jeu-de-societe",
+    "source": "Noé : Jeu de défausse tactique - Bombyx - Asmodee"
+  },
+  "blitz": {
+    "image": "https://image.yes24.com/goods/121575031/XL",
+    "url": "https://www.yes24.com/product/goods/121575031",
+    "source": "블리츠 보드게임 | 프리스쿨토이즈 - 예스24"
+  },
+  "jaipur": {
+    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/04/23/14/1/cb3cb015-e445-401e-aaf3-bace85ac37ed.png",
+    "url": "https://fallcent.com/product/iHY2HCXN2afl5GgL09yYm6MAEZu47hVe/",
+    "source": "'코리아보드게임즈 자이푸르 보드게임, 혼합색상, 1개' 최저가 검색, 최저가 27,420원 - 할인 알림"
+  },
+  "ingenious": {
+    "image": "https://cf.geekdo-images.com/BvrIhVB1ljji8Tibb20MWqQsO9c%3D/fit-in/1200x630/pic1473656.jpg",
+    "url": "https://boardgamegeek.com/boardgame/9674/ingenious",
+    "source": "Ingenious | Board Game | BoardGameGeek"
+  },
+  "burgundy": {
+    "image": "https://paladinsgames.com.br/uploads/produto_fotos/20190116161400_imagem.jpg",
+    "url": "https://paladinsgames.com.br/produto/238446/the-castles-of-burgundy",
+    "source": "THE CASTLES OF BURGUNDY | Board Games Jogos de Tabuleiro | Paladins Games Store"
+  },
+  "carolus-magnus": {
+    "image": "https://www.studiogiochi.com/files/studiogiochi.com/giochi/61/Ed.%20italiana.jpg",
+    "url": "https://studiogiochi.com/pubblicazioni/carolus-magnus-it/",
+    "source": "Carolus Magnus - studiogiochi"
+  },
+  "grand-austria": {
+    "image": "https://i.ebayimg.com/images/g/ieMAAOSwDZBjWgmP/s-l500.jpg",
+    "url": "https://www.ebay.com/itm/285016750471",
+    "source": "Korea Board Games Grand Austria Hotel Korean | eBay"
+  },
+  "halli-galli-link": {
+    "image": "https://image.yes24.com/goods/8675743/XL",
+    "url": "https://www.yes24.com/product/goods/8675743",
+    "source": "[코리아보드게임즈] 할리갈리 링크 Halligalli Link | 보드게임 | 프리스쿨토이즈 - 예스24"
+  },
+  "augustus": {
+    "image": "https://www.thegamesteward.com/cdn/shop/products/rise-of-augustus-retail-edition-retail-board-game-hurrican-34732547637400.jpg?v=1634380422&width=1335",
+    "url": "https://www.thegamesteward.com/pl/products/rise-of-augustus-board-game",
+    "source": "Rise Of Augustus Retail Edition Game - The Game Steward"
+  },
+  "manila": {
+    "image": "https://sitem.ssgcdn.com/65/00/50/item/1000023500065_i1_750.jpg",
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000023500065",
+    "source": "마닐라/보드게임 - SSG.COM"
+  },
+  "fauna": {
+    "image": "https://i.ebayimg.com/images/g/oA4AAOSw4uVm9QRX/s-l1200.jpg",
+    "url": "https://www.ebay.com/itm/256654873912",
+    "source": "Korea Board Games Fauna Board Game, 1 piece Korean | eBay"
+  },
+  "drop-the-net": {
+    "image": "https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/small/20260820/352e168340ce1a2cb2fa3d700cc4f48e.jpg",
+    "url": "https://happybaobab.com/product/%EB%93%9C%EB%9E%8D-%EB%8D%94-%EB%84%A4%ED%8A%B8/308/category/60/display/1/",
+    "source": "행복한바오밥 공식 제품 페이지"
+  },
+  "ricochet-robots": {
+    "image": "https://gdimg.gmarket.co.kr/1919141969/still/400?ver=1639924334",
+    "url": "https://mg.gmarket.co.kr/Item?goodscode=1919141969",
+    "source": "Global Gmarket Mobile"
+  },
+  "magic-labyrinth": {
+    "image": "https://www.dreimagier.de/assets/images/s/40848_Das_magische_Labyrinth_Spiele_72ppi_Packshot-cbwgjrpj6hx3aw9.png",
+    "url": "https://dreimagier.de/",
+    "source": "Home - Drei Magier"
+  },
+  "keltis": {
+    "image": "https://shop.spiele-akademie.de/out/pictures/master/product/1/keltis.jpg",
+    "url": "https://shop.spiele-akademie.de/brettspiele/keltis.html",
+    "source": "Spiele-Akademie.de WebShop | Keltis | Wir bringen Spiele näher"
+  },
+  "sonar": {
+    "image": "https://i.ebayimg.com/images/g/-bQAAOSwXWhb9D4K/s-l1200.jpg",
+    "url": "https://www.ebay.com/itm/372508360514",
+    "source": "Sonar Submarine Table Top Game 2-4 Players Brand New Never Opened Unique And Fun | eBay"
+  },
+  "high-society": {
+    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/dfaa/5c07f9f26c33f14cf2af8b0f993fe73e1d22376b29b13a47923a3925270a.jpg",
+    "url": "https://www.coupang.com/vp/products/4932263225",
+    "source": "플레이트 게임올로지 하이소사이어티 카드경매 보드게임 - 학습카드게임 | 쿠팡"
+  },
+  "dixit-anniversary": {
+    "image": "https://bardsandcards.com/cdn/shop/products/dix11-3.jpg?v=1652824549&width=1024",
+    "url": "https://bardsandcards.com/products/dixit-anniversary-expansion?variant=42445539049639",
+    "source": "Dixit: Anniversary Expansion | Bards & Cards"
+  },
+  "zooloretto": {
+    "image": "https://i5.walmartimages.com/seo/Rio-Grande-Games-Zooloretto-2024-Edition-New_fad3e09f-c515-4d32-a553-d0abb912d9a8.e25ab3d45a84492272a886095945cba5.jpeg",
+    "url": "https://www.walmart.com/ip/Rio-Grande-Games-Zooloretto-2024-Edition-New/20576487",
+    "source": "Rio Grand Games: Zooloretto - Animal Set Collecting Card Game, Manage A Zoo & Animal Population, Planning & Strategy, Age 14+, 2-5 Players, 30-60 Mins - Walmart.com"
+  },
+  "circus-flohcati": {
+    "image": "https://www.m2store.co.kr/data/goods/1/2023/05/_temp_16846592036772view.jpg",
+    "url": "https://www.m2store.co.kr/goods/view?no=342",
+    "source": "[엠투월드] 벼룩서커스 신버전 (2인~5인용,파티게임) - 엠투월드 쇼핑몰"
+  },
+  "kayanak": {
+    "image": "https://www.planetongames.com/12378-medium_default/kayanak.jpg",
+    "url": "https://www.planetongames.com/es/kayanak-p-1821.html",
+    "source": "HABA - Kayanak"
+  },
+  "pipework": {
+    "image": "https://sitem.ssgcdn.com/75/34/92/item/1000025923475_i1_750.jpg",
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000025923475",
+    "source": "파이프워크 보드게임 - SSG.COM"
+  },
+  "get-packing": {
+    "image": "https://cdn.imweb.me/thumbnail/20241125/677f49030fa30.jpg",
+    "url": "https://www.gonggan27.com/32/?idx=1786",
+    "source": "겟패킹 보드게임 6세이상 2-4인 퍼즐 순발력 칠교놀이 : 공간27몰 | 유아동 보드게임·퍼즐"
+  },
+  "insider": {
+    "image": "https://www.le-passe-temps.com/44711-medium_default/insider-version-multilingue.jpg",
+    "url": "https://www.le-passe-temps.com/fourberies-roles-secrets-bluff/13733-insider-version-multilingue.html",
+    "source": "Acheter Insider - Oink Games - Jeux de société - Le Passe Temps"
+  },
+  "diamonds": {
+    "image": "https://i5.walmartimages.com/seo/Diamonds-New_7ad09a35-b059-46b4-8d40-19e6a5493b49.4ee6a202507375434245f375e7fed41d.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
+    "url": "https://www.walmart.com/ip/46270233",
+    "source": "Diamonds Board Game - Walmart.com"
+  },
+  "cat-mouse": {
+    "image": "https://sitem.ssgcdn.com/08/17/86/item/1000048861708_i1_1200.jpg",
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000048861708",
+    "source": "고양이와 쥐 보드게임 - SSG.COM"
+  },
+  "shapes-up": {
+    "image": "https://www.myschoolbus.com.hk/cdn/shop/files/EducationalInsightsShapesUpStrategyGame.webp?v=1708313973&width=1445",
+    "url": "https://www.myschoolbus.com.hk/products/educational-insights-shapes-up-strategy-game-%E5%BD%A2%E7%8B%80%E5%A1%91%E9%80%A0%E7%AD%96%E7%95%A5%E9%81%8A%E6%88%B2",
+    "source": "Educational Insights Shapes Up Strategy Game 形狀塑造策略遊戲 – MY SCHOOL BUS"
+  },
+  "qwixx": {
+    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2020/04/02/21/4/4e00d94a-b181-43c4-8a69-c15e2e3fdda4.jpg",
+    "url": "https://www.coupang.com/vp/products/1423481051",
+    "source": "팝콘에듀 큐윅스 보드게임, 혼합색상, 1개 - 전략/경영게임 | 쿠팡"
+  },
+  "enchanted-tower": {
+    "image": "https://pierrebelvedere.com/cdn/shop/files/88933.png?v=1751920782&width=1000",
+    "url": "https://pierrebelvedere.com/en/products/the-enchanted-tower-88933-4001504889333",
+    "source": "THE ENCHANTED TOWER – Pierre Belvédère"
+  },
+  "parade": {
+    "image": "https://www.boardgamebandit.ca/cdn/shop/products/parade-board-game-canada_1024x1024.jpg?v=1611861461",
+    "url": "https://www.boardgamebandit.ca/products/parade-board-game-canada",
+    "source": "Parade Board Game | Board Game Bandit Canada"
+  },
+  "citadels": {
+    "image": "https://image.yes24.com/goods/59307630/XL",
+    "url": "https://www.yes24.com/product/goods/59307630",
+    "source": "시타델 2018 /보드게임 | 보드게임 | 프리스쿨토이즈 - 예스24"
+  },
+  "ladybugs-costume": {
+    "image": "https://www.boardgamebliss.com/cdn/shop/products/71Lx5oXStfL._SX425.jpg?crop=center&height=1200&v=1578609565&width=1200",
+    "url": "https://www.boardgamebliss.com/products/ladybugs-costume-party-pegasus-edition",
+    "source": "Ladybug's Costume Party (Pegasus Edition) – Board Game Bliss"
+  },
+  "leaps-ledges": {
+    "image": "https://cdn.shopify.com/s/files/1/0282/3868/products/LL5212_Mindware_Leaps_and_Ledges_Game_1_1024x1024.jpg?v=1537448602",
+    "url": "https://kidzinc.com.au/products/mindware-leaps-and-ledges-game",
+    "source": "Mindware Leaps and Ledges Game | KidzInc Australia | Educational Toys"
+  },
+  "up-and-down": {
+    "url": "https://www.yes24.com/product/goods/66525509",
+    "source": "라벤스부르거 업앤다운 보드게임 / 기억력게임 | 보드게임 | 주식회사 에프비존 - 예스24",
+    "image": "https://image.yes24.com/goods/66525509/XL"
+  },
+  "rummikub-disney": {
+    "url": "https://www.koop.co.nz/products/disney-kids-edition-rummikub",
+    "source": "Pressman Disney Kids Edition Rummikub - Homeware & Gifts NZ | KOOP | — Koop",
+    "image": "https://www.koop.co.nz/cdn/shop/products/10002-119_600x600.jpeg?v=1491989444"
+  },
+  "minivilles": {
+    "image": "https://www.leclercjouetcarvin.fr/img/p/8/0/5/4/8054.jpg",
+    "url": "https://www.leclercjouetcarvin.fr/je-joue-je-gagne/356-minivilles-3558380023418.html",
+    "source": "Minivilles"
+  },
+  "pizza-bake-off": {
+    "image": "https://img.joomcdn.net/eb60b4b40f6da0c18f961dec07e3c4b7c80eea22_original.jpeg",
+    "url": "https://www.joom.com/en/products/6673e327d2a1c0011cf53e1a",
+    "source": "Buy Happy Baobab Semsem Pizza Shop Learning Board Game, Korea Representative Board Game at affordable prices — free shipping, real reviews with photos — Joom"
+  },
+  "abalone": {
+    "image": "https://media.cdn.kaufland.de/product-images/1024x1024/5467217284e0f44c565e40a56d4b3b2a.jpg",
+    "url": "https://www.kaufland.at/product/398739758/",
+    "source": "Abalone Klassisch REBEL Sonstige Kreativspielzeuge"
+  },
+  "drecksau": {
+    "image": "https://www.spar-toys.de/img/product/big/400/4002051740276/kosmos-740276-1.jpg",
+    "url": "https://www.spar-toys.de/kosmos-drecksau-kartenspiel-740276.html",
+    "source": "Kosmos Drecksau Kartenspiel 740276 - Spar Toys"
+  },
+  "chicken-cha-cha": {
+    "image": "https://image2.lotteimall.com/goods/70/03/33/1059330370_1.jpg",
+    "url": "https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=1059330370",
+    "source": "상품상세 - 롯데홈쇼핑"
+  },
+  "gofish-hanja-1": {
+    "image": "https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5c05be14859546bc3bced4e0496d85c4.jpg",
+    "url": "https://www.happybaobab.com/product/%EA%B3%A0%ED%94%BC%EC%89%AC-%ED%95%9C%EC%9E%90-7%EA%B8%89-1/435/category/52/display/1/",
+    "source": "행복한바오밥 · 고피쉬 한자 7급 1"
+  },
+  "traverse": {
+    "image": "https://www.planetongames.com/631-large_default/traverse.jpg",
+    "url": "https://www.planetongames.com/es/traverse-p-277.html",
+    "source": "Comprar Traverse - EDUCATIONAL INSIGHTS"
+  },
+  "uno-disney": {
+    "image": "https://media.entertainmentearth.com/assets/images/43188bcee5974fed8df111f8d436cd6elg.jpg",
+    "url": "https://www.entertainmentearth.com/product/mickey-mouse-clubhouse-my-first-uno-kingsize-card-game/mtn5831",
+    "source": "Mickey Mouse Clubhouse My First UNO King-Size Card Game"
+  },
+  "six-nimmt": {
+    "image": "https://img.danuri.io/catalog-image/302/792/099/85aee87ab61a46b8a470517e43334181.jpg?_v=20260414162054&shrink=360%3A360",
+    "url": "https://prod.danawa.com/info/?pcode=3417840",
+    "source": "코리아보드게임즈 ㅤ숲속의 음악대 : 다나와 가격비교"
+  },
+  "monopoly-deal": {
+    "image": "https://m.colorpencil.co.kr/web/product/big/20191206/19acc0d523d24f28d14f2dbd04b8dc97.jpg",
+    "url": "https://colorpencil.co.kr/product/%EB%AA%A8%EB%85%B8%ED%8F%B4%EB%A6%AC-%EB%94%9C-%EC%B9%B4%EB%93%9C%EA%B2%8C%EC%9E%84-e3113/702/",
+    "source": "모노폴리 딜 카드게임 (E3113) - 지구화학"
+  },
+  "phase-10": {
+    "image": "https://www.monsterdealz.de/app/uploads/2023/06/P10-1.jpg",
+    "url": "https://www.monsterdealz.de/hobby-freizeit/spielwaren/mattel-games-phase-10-kartenspiel-fuer-747e/1271080",
+    "source": "Mattel Games - Phase 10 Kartenspiel für 7,47€ | MonsterDealz.de"
+  },
+  "superfly": {
+    "image": "https://www.bcd-jeux.fr/17630-pdt_771/superfly-loki.jpg",
+    "url": "https://www.bcd-jeux.fr/jeux-de-societe/7171-superfly-loki-3760175516887.html",
+    "source": "Superfly - Un jeu Loki - Acheter sur la boutique BCD JEUX"
+  },
+  "magic-fold": {
+    "image": "https://trukmuchspot.fr/wp-content/uploads/2022/06/Magic-Fold-Boite-accueil.jpg",
+    "url": "https://trukmuchspot.fr/magic-fold/",
+    "source": "Magic Fold - Critique du jeu de société - Trukmuch's Spot"
+  },
+  "la-boca": {
+    "image": "https://www.boardgamebliss.com/cdn/shop/products/La_Boca.jpg?crop=center&height=1200&v=1578608842&width=1200",
+    "url": "https://www.boardgamebliss.com/products/la-boca",
+    "source": "La Boca – Board Game Bliss"
+  },
+  "magic-hill": {
+    "image": "https://img.ricardostatic.ch/images/d979d40f-ce25-41eb-8fa4-5b8ff187ad2b/t_1000x750/brettspiel-zauberberg",
+    "url": "https://www.ricardo.ch/de/a/brettspiel-%27zauberberg%27-1245633200/",
+    "source": "Zauberberg (Magic Hill) · Ravensburger"
+  },
+  "gofish-hanja-2": {
+    "image": "https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/dae01abebbb2c116f7f44489b4febcad.jpg",
+    "url": "https://www.happybaobab.com/product/%EA%B3%A0%ED%94%BC%EC%89%AC-%ED%95%9C%EC%9E%90-7%EA%B8%89-2/441/category/52/display/1/",
+    "source": "행복한바오밥 · 고피쉬 한자 7급 2"
   }
 };

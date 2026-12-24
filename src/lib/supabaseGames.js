@@ -41,6 +41,9 @@ export function createGameRepository(url,key){
   async create(game){await ensureSession();await result(client.from('zozo_games').insert({game_id:game.id,game,sort_order:Date.now()}).select('game').single());},
   async update(game){await ensureSession();await result(client.from('zozo_games').update({game}).eq('game_id',game.id).select('game').single());},
   async remove(id){await ensureSession();await result(client.from('zozo_games').delete().eq('game_id',id).select('game_id').single());},
+  // Match the original JSON as well as the ID to avoid overwriting concurrent edits.
+  async updateStock(before,after){await ensureSession();const rows=await result(client.from('zozo_games').update({game:after}).eq('game_id',before.id).eq('game',JSON.stringify(before)).select('game_id'));return rows.length===1;},
+  async removeStock(before){await ensureSession();const rows=await result(client.from('zozo_games').delete().eq('game_id',before.id).eq('game',JSON.stringify(before)).select('game_id'));return rows.length===1;},
   async replace(games){await ensureSession();await result(client.rpc('zozo_replace',{p_games:games}));}
  };
 }

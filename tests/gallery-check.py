@@ -29,8 +29,7 @@ with sync_playwright() as p:
     assert len(set(all_links))==132
     page.get_by_role('button',name='다음 폭').click()
     page.locator('.artwork-ready').wait_for()
-    assert page.locator('.future-box.blank').count()==22
-    assert page.locator('.future-box.blank').evaluate_all("els=>els.every(e=>!e.textContent.trim())")
+    assert page.locator('.future-box').count()==0
     assert page.get_by_role('button',name='다음 폭').is_disabled()
     check_fit(1440,900)
     check_fit(390,844)
@@ -43,7 +42,7 @@ with sync_playwright() as p:
     page.goto('http://127.0.0.1:5173/')
     page.get_by_role('button',name='제7폭 연화 청자').click()
     page.locator('.future-box.filled').wait_for()
-    assert page.locator('.future-box.blank').count()==21
+    assert page.locator('.future-box').count()==1
     page.get_by_role('link',name='제7폭 검증 게임 상세 보기').click()
     page.get_by_role('heading',name='제7폭 검증 게임',exact=True).wait_for()
     page.get_by_role('link',name='정보 수정').click()
@@ -56,8 +55,8 @@ with sync_playwright() as p:
     page.get_by_text('132 / 132종').wait_for()
     page.goto('http://127.0.0.1:5173/')
     page.get_by_role('button',name='제7폭 연화 청자').click()
-    page.locator('.future-box.blank').first.wait_for()
-    assert page.locator('.future-box.blank').count()==22
+    page.locator('.artwork-ready').wait_for()
+    assert page.locator('.future-box').count()==0
     page.get_by_role('button',name='제1폭 채색 화조').click()
     check_fit(1366,768)
     check_fit(390,844)
@@ -99,4 +98,4 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='페이지를 찾을 수 없습니다.').wait_for()
     assert not errors,errors
     browser.close()
-    print('PASS: seven panels, 132 unique links, blank box registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')
+    print('PASS: seven panels, 132 unique links, empty shelf registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')

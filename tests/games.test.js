@@ -99,3 +99,18 @@ test('제7폭 22개 빈 상자, 등록 위치 유지, 삭제 시 빈 상자 복�
  const big=[...games,...Array.from({length:23},(_,i)=>({...games[0],id:'overflow-'+i}))];
  const expanded=makePanels(big);assert.equal(expanded.length,8);assert.equal(expanded[6].games.filter(Boolean).length,22);assert.equal(expanded[7].games.length,1);
 });
+
+import {planCatalogCleanup} from '../src/lib/catalogCleanup.js';
+test('승인된 기본 목록 정리만 적용하고 고피쉬 두 판본을 보존한다',()=>{
+ const p=planCatalogCleanup(games,games);
+ assert.equal(p.games.length,130);
+ assert.deepEqual(p.remove.map(g=>g.id),['gofish-hanja-2','neofix']);
+ assert.equal(p.update.after.title,'고피쉬');
+ assert.match(p.update.after.description,/노란색.*분홍색/);
+ assert.equal(planCatalogCleanup(p.games,games).remove.length,0);
+ const edited=games.map(g=>g.id==='gofish-hanja-2'?{...g,description:'내 기록'}:g.id==='neofix'?{...g,title:'내 교구'}:g);
+ const preserved=planCatalogCleanup(edited,games);
+ assert.deepEqual(preserved.games,edited);
+ const deleted=games.filter(g=>g.id!=='gofish-hanja-1');
+ assert.ok(planCatalogCleanup(deleted,games).games.some(g=>g.id==='gofish-hanja-2'));
+});
