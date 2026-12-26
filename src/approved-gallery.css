@@ -38,3 +38,11 @@
 .draft-box[data-size=small] .compact-title-line{white-space:normal}
 .sprite-gallery-box[data-size=small] .sprite-box-title{font-size:clamp(3.3px,11cqw,20.9px)}
 .draft-box[data-size=small] .sprite-box-title{font-size:clamp(4.4px,calc(var(--study-title-size,7.8cqw) * 1.1),19.8px)}
+
+/* Trim only the seventh panel's cropped corners, preserving painted box art and placements. */
+.draft-box[data-panel="황갈빛 연화 청자"] .slim-art{clip-path:polygon(1% 22%,9% 3%,92% 3%,99% 22%,99% 95%,97% 99%,3% 99%,1% 95%)}
+.draft-box[data-panel="황갈빛 연화 청자"] .standing-art{clip-path:polygon(1% 14%,10% 2%,90% 2%,99% 14%,99% 97%,96% 99%,4% 99%,1% 97%)}
+.draft-box:is([data-game="candidate-136"],[data-game="heckmeck"]) .compact-title{font-size:calc(var(--compact-font) * 1.28)!important;width:min(82%,calc(var(--compact-width) * 1.23))!important}
+.draft-box[data-game="candidate-32"] .standing-title{width:84%;max-width:84%;font-size:clamp(4px,8.6cqw,14px);padding:2% 1%}
+.draft-box[data-game="candidate-32"] .compact-title-line{white-space:nowrap;word-break:keep-all}
+.draft-box[data-game="candidate-103"] .vessel-title.compact-title{font-size:19cqw!important;width:75%!important;white-space:nowrap!important}

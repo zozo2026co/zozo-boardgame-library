@@ -1,5 +1,18 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
+  "candidate-154": {"localImage":"images/products/ice-cream.webp","source":"사용자 제공 아이스크림 실물 사진"},
+  "candidate-102": {"localImage":"images/products/ruby-gloom.webp","source":"사용자 제공 루비 글룸 실물 사진"},
+  "candidate-147": {"localImage":"images/products/you-too-me-too.webp","source":"사용자 제공 너도? 나도! 실물 사진"},
+  "candidate-135": {"localImage":"images/products/world-travel.webp","source":"사용자 제공 방방곡곡 세계유랑 실물 사진"},
+  "candidate-116": {"localImage":"images/products/high-bohn-plus.webp","source":"사용자 제공 하이 본 플러스 실물 사진"},
+  "candidate-36": {"localImage":"images/products/twister.webp","source":"사용자 제공 트위스터 실물 사진"},
+  "candidate-14": {"localImage":"images/products/magnetic-chess.webp","source":"사용자 제공 자석 체스 실물 사진"},
+  "candidate-90": {"localImage":"images/products/king-of-fishermen.webp","source":"사용자 제공 낚시왕 실물 사진"},
+  "candidate-142": {"localImage":"images/products/help-me.webp","source":"사용자 제공 헬프 미 실물 사진"},
+  "candidate-150": {"localImage":"images/products/sketch.webp","source":"사용자 제공 내맘대로 스케치 실물 사진"},
+  "candidate-34": {"localImage":"images/products/rabbit-carrots.webp","source":"사용자 제공 토끼는 당근을 좋아해 실물 사진"},
+  "forbidden-city": {"localImage":"images/products/gugong.webp","source":"사용자 제공 자금성 실물 사진"},
+  "candidate-33": {"localImage":"images/products/tour-korea.webp","source":"사용자 제공 투어 코리아 실물 사진"},
   "candidate-155": {"localImage":"images/products/black-swan.webp","source":"사용자 제공 블랙 스완 실물 사진"},
   "thats-life": {
     "image": "https://www.dicetower.com/sites/default/files/styles/original_medium/public/bgg_images/pic108094.jpg?itok=q5gnGPM5",

@@ -38,3 +38,7 @@
 .game-series li{margin:6px 0}
 .game-series a{color:var(--green);text-decoration:underline;text-underline-offset:3px;word-break:keep-all}
 .game-series small{display:block;color:var(--muted);font-size:.78rem}
+
+.product-photo-link{display:block;width:100%}
+.product-photo:is([data-game="tweegles"],[data-game="haenyeo"]) .product-box-image{max-height:640px;padding:.25rem;min-height:clamp(220px,34vw,465px)}
+@media(min-width:850px){.detail:has(.product-photo:is([data-game="tweegles"],[data-game="haenyeo"])){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
