@@ -302,7 +302,7 @@ test('확장 제품 사진은 실제 추가 목록의 ID와 HTTPS 출처를 사�
  const expansion=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
  const ids=new Set(expansion.map(g=>g.id));
  for(const [id,photo] of Object.entries(expansionBoxImages)){assert.ok(ids.has(id));assert.ok(photo.image.startsWith('https://'));assert.ok(photo.url.startsWith('https://'));assert.ok(photo.source);}
- assert.equal(Object.keys(expansionBoxImages).length,77);
+ assert.equal(Object.keys(expansionBoxImages).length,81);
 });
 
 import {correctedStockTitle} from '../src/lib/catalogTitles.js';
@@ -331,4 +331,11 @@ test('본판과 보유 확장판 링크는 삭제된 소장 정보를 되살리�
  assert.equal(getOwnedBase('candidate-2',all).id,'terraforming-mars');
  assert.equal(getOwnedBase('candidate-2',all.filter(g=>g.id!=='terraforming-mars')),null);
  assert.equal(getOwnedExpansions('terraforming-mars',all.filter(g=>g.id!=='candidate-2')).length,2);
+});
+
+test('추가 명칭 정정과 사용자 블랙 스완 실물 사진',()=>{
+ assert.equal(correctedStockTitle({id:'candidate-48',title:'저츠',english:'Zertz'}).title,'제르츠');
+ assert.equal(correctedStockTitle({id:'forbidden-city',title:'자금성',english:'Forbidden City'}).english,'Gùgōng');
+ assert.equal(correctedStockTitle({id:'candidate-41',title:'플라잉 팬케이크',english:''}).english,'Yummy Yummy Pancake');
+ assert.ok(fs.existsSync(new URL('../public/images/products/black-swan.webp',import.meta.url)));
 });

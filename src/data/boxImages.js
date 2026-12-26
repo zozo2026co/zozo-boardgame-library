@@ -1,5 +1,6 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
+  "candidate-155": {"localImage":"images/products/black-swan.webp","source":"사용자 제공 블랙 스완 실물 사진"},
   "thats-life": {
     "image": "https://www.dicetower.com/sites/default/files/styles/original_medium/public/bgg_images/pic108094.jpg?itok=q5gnGPM5",
     "url": "https://www.dicetower.com/board-game/17240",

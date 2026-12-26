@@ -169,7 +169,7 @@
   },
   {
     "id": "candidate-48",
-    "title": "저츠",
+    "title": "제르츠",
     "english": "Zertz",
     "size": "large",
     "shape": "square",
@@ -758,7 +758,7 @@
   {
     "id": "candidate-41",
     "title": "플라잉 팬케이크",
-    "english": "",
+    "english": "Yummy Yummy Pancake",
     "size": "medium",
     "shape": "rectangle",
     "color": "#496e70",
@@ -974,7 +974,7 @@
   {
     "id": "forbidden-city",
     "title": "자금성",
-    "english": "Forbidden City",
+    "english": "Gùgōng",
     "size": "large",
     "shape": "rectangle",
     "color": "#ded0aa",

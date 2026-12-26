@@ -61,9 +61,9 @@ export const expansionBoxImages={
     "source": "Buy Terraforming Mars - Colonies - Board Game - Intrafin"
   },
   "candidate-48": {
-    "image": "https://files.rebel.pl/products/1065/5759/_2018124/zertz_01-2000x2000-k-ffffff.jpg",
-    "url": "https://www.rebel.pl/gry-planszowe/seria-gipf-zertz-edycja-miedzynarodowa-2018124.html",
-    "source": "Seria Gipf: Zertz (edycja międzynarodowa)"
+    "image": "https://i.ebayimg.com/images/g/WygAAOSweFpmeg8r/s-l1200.jpg",
+    "url": "https://www.ebay.com/itm/257008038239",
+    "source": "제르츠 ZÈRTZ - Schmidt/Rio Grande 구판 참고"
   },
   "candidate-88": {
     "image": "https://www.boardgamebandit.ca/cdn/shop/products/terraforming-mars-prelude-board-game_1024x1024.jpg?v=1611091385",
@@ -384,5 +384,25 @@ export const expansionBoxImages={
     "image": "https://www.mobius-games.co.jp/Zoch/Cherry_Picking-box.jpg",
     "url": "https://www.mobius-games.co.jp/Zoch/Cherry_Picking.html",
     "source": "Cherry Picking / Zoch / Jeroen Geenen — Mobius Games"
+  },
+  "candidate-42": {
+    "image": "https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20261126/f286d533dd130af82684784cd727d142.jpg",
+    "url": "https://www.happybaobab.com/product/%ED%99%95%EC%9E%A5%ED%8C%90-%ED%95%B4%EB%85%80-%EB%AF%B8%EB%8B%88-%ED%99%95%EC%9E%A5/276/",
+    "source": "행복한바오밥 공식 해녀 미니 확장"
+  },
+  "candidate-41": {
+    "image": "https://i.ebayimg.com/images/g/z0sAAOSwqMFkslXB/s-l1200.jpg",
+    "url": "https://www.ebay.com/itm/134654080098",
+    "source": "플라잉 팬케이크 한국어판 2017 제품 참고"
+  },
+  "forbidden-city": {
+    "image": "https://www.entrejuegos.cl/12306-large_default/gugong.jpg",
+    "url": "https://www.entrejuegos.cl/juegos-de-mesa/17176-gugong.html",
+    "source": "Gùgōng 자금성 - 해외판 제품 참고"
+  },
+  "candidate-150": {
+    "image": "https://robotscience.kr/data/goods/201503/13135333view.png",
+    "url": "https://robotscience.kr/goods/view?no=8400",
+    "source": "내 맘대로 스케치?! - 로봇사이언스몰"
   }
 };
