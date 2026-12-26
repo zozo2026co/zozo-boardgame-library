@@ -39,6 +39,12 @@ export function createGameRepository(url,key){
    return games;
   },
   async create(game){await ensureSession();await result(client.from('zozo_games').insert({game_id:game.id,game,sort_order:Date.now()}).select('game').single());},
+  async append(games){
+   const session=await ensureSession();
+   if(!games.length)return;
+   const start=Date.now();
+   await result(client.from('zozo_games').upsert(games.map((game,i)=>({owner_id:session.user.id,game_id:game.id,game,sort_order:start+i})),{onConflict:'owner_id,game_id',ignoreDuplicates:true}));
+  },
   async update(game){await ensureSession();await result(client.from('zozo_games').update({game}).eq('game_id',game.id).select('game').single());},
   async remove(id){await ensureSession();await result(client.from('zozo_games').delete().eq('game_id',id).select('game_id').single());},
   // Match the original JSON as well as the ID to avoid overwriting concurrent edits.

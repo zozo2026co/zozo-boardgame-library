@@ -230,3 +230,39 @@ test('제6폭 정리한 두 자리에는 등록된 대체 게임만 연결되고
  assert.ok(!after.flatMap(p=>p.games).some(g=>g?.id==='neofix'||g?.id==='gofish-hanja-2'));
  assert.equal(makePanels([...games,...replacements])[5].games.find(g=>g?.id==='neofix').id,'neofix');
 });
+
+import {makeExpandedPanels} from '../src/data/expandedGallery.js';
+import {missingExpansion} from '../src/lib/expansion.js';
+const extraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+test('승인한 추가 90종은 고피쉬 통합·네오픽스 제외 이후 220종, 제6폭 22종 및 제7~9폭 88종으로 배치',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ assert.equal(extraStock.length,90);assert.ok(isGameList(extraStock));
+ const all=[...clean,...missingExpansion(clean,extraStock)];
+ assert.equal(all.length,220);
+ const panels=makeExpandedPanels(all);
+ assert.deepEqual(panels.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,30,29]);
+ assert.equal(new Set(panels.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,220);
+ assert.equal(panels[8].games.find(g=>g.title==='200가지 게임 모음').id,'candidate-81');
+ assert.equal(missingExpansion(all,extraStock).length,0);
+ const changed=[{...extraStock[0],title:'내가 수정한 제목'},...all.filter(g=>g.id!==extraStock[0].id)];
+ assert.equal(missingExpansion(changed,extraStock).length,0);
+});
+test('추가 소장 목록에서 한글 제목만 있는 게임끼리 중복 처리하지 않음',()=>{
+ const a={...extraStock[0],id:'a',english:'',title:'사과'},b={...a,id:'b',title:'배'};
+ assert.deepEqual(missingExpansion([a],[b]),[b]);
+ assert.deepEqual(missingExpansion([{...a,title:' 배 '}],[b]),[]);
+});
+test('제10~13폭 예비 원본과 확장 시 등록 게임 보존',()=>{
+ const all=[...planCatalogCleanup(games,games).games,...extraStock];
+ const more=Array.from({length:150},(_,i)=>({...extraStock[0],id:'new-'+i,title:'신규 '+i,size:'large',shape:'square'}));
+ const p=makeExpandedPanels([...all,...more]);
+ assert.ok(p.length>=13);
+ assert.equal(new Set(p.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,370);
+ for(const panel of p.slice(9,13)){
+  assert.ok(panel.artwork.endsWith('-reserve.webp'));
+  for(const a of panel.placements){
+   assert.ok(a.x>=0&&a.y>=0&&a.x+a.w<=1536&&a.y+a.h<=1024);
+   for(const b of panel.placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.y+a.h<=b.y+.001||b.y+b.h<=a.y+.001);
+  }
+ }
+});

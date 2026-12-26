@@ -1,3 +1,4 @@
+import {fetchExpansion,missingExpansion} from '../lib/expansion.js';
 import {useCallback,useEffect,useState} from 'react';
 import {STORAGE_KEY,CATALOG_VERSION_KEY,CATALOG_VERSION,mergeNewSamples,isGameList,upsertGame,removeGame,validateGame} from '../lib/games.js';
 export function useGames(){
@@ -53,5 +54,13 @@ export function useGames(){
    restore(next);setStatus('ready');
   }catch(e){setError(e.message||'복구할 수 없습니다.');setStatus('error');}
  }
- return {games,status,error,retry:load,recover,save,remove,restore};
+ async function importExpansion(){
+  const extra=await fetchExpansion(import.meta.env.BASE_URL);
+  const saved=localStorage.getItem(STORAGE_KEY);
+  const current=saved===null?games:JSON.parse(saved);
+  if(!isGameList(current))throw new Error('소장 목록을 읽지 못했습니다.');
+  const missing=missingExpansion(current,extra);
+  persist([...current,...missing]);return missing.length;
+ }
+ return {games,status,error,retry:load,recover,save,remove,restore,importExpansion};
 }

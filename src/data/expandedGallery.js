@@ -1,0 +1,89 @@
+import {approvedPanels} from './approvedPanels.js';
+import {getBoxShape} from './boxProfiles.js';
+import {getBoxTemplate} from './boxArt.js';
+import {makePanels} from './paintedLayouts.js';
+
+// The exact approved artwork compositions are data, independent of the live collection.
+// Game IDs are never manufactured by the view. A deleted game is not a clickable box.
+const W=1536,H=1024;
+const curatedIds=new Set(approvedPanels.flatMap(p=>p.boxes.map(s=>s.id)));
+const curatedTitles=new Set(approvedPanels.flatMap(p=>p.boxes.map(s=>s.title.trim().replace(/\s+/g,'').toLowerCase())));
+const normalized=s=>s.trim().replace(/\s+/g,'').toLowerCase();
+const rectOf=art=>({x:parseFloat(art.style.left)*W/100,y:parseFloat(art.style.top)*H/100,w:parseFloat(art.style.width)*W/100,h:parseFloat(art.style.height)*H/100});
+const bounds=(x,y,right,bottom)=>({x,y,w:right-x,h:bottom-y});
+const reserve=[
+ {title:'쪽빛 동백',artwork:'minhwa-chaekgado-10-reserve.webp',rows:[bounds(65,92,1100,360),bounds(340,416,1460,640),bounds(65,690,1190,916)]},
+ {title:'연비취 붓꽃',artwork:'minhwa-chaekgado-11-reserve.webp',rows:[bounds(230,92,1460,360),bounds(65,416,1460,640),bounds(65,690,1250,916)]},
+ {title:'홍토빛 수국',artwork:'minhwa-chaekgado-12-reserve.webp',rows:[bounds(65,92,1260,360),bounds(65,416,1460,640),bounds(170,690,1460,916)]},
+ {title:'꿀빛 진달래',artwork:'minhwa-chaekgado-13-reserve.webp',rows:[bounds(65,92,1170,360),bounds(65,416,1460,640),bounds(245,690,1460,916)]}
+];
+const fit=(game,slot)=>{
+ const {rect}=getBoxTemplate(game),ratio=rect[2]/rect[3];
+ const width=Math.min(slot.w,slot.h*ratio);
+ return {x:slot.x+(slot.w-width)/2,y:slot.y+slot.h-width/ratio,w:width,h:width/ratio};
+};
+function dimensions(game){
+ const {rect}=getBoxTemplate(game),ratio=rect[2]/rect[3];
+ const height={large:220,medium:178,small:130}[game.size]||178;
+ const w=Math.min({large:350,medium:245,small:140}[game.size]||245,height*ratio);
+ return {w,h:w/ratio};
+}
+function packRows(rows,queue){
+ // A guillotine split leaves a supported area above a box and a new bay alongside it.
+ // Neither the image nor the box dimensions are stretched to satisfy a count.
+ const free=rows.map(r=>({...r}));
+ const placements=[],gap=6;
+ for(let i=0;i<queue.length;){
+  const game=queue[i],{w,h}=dimensions(game);
+  const k=free.findIndex(r=>w<=r.w&&h<=r.h);
+  if(k<0){i++;continue;}
+  const r=free.splice(k,1)[0],x=r.x,y=r.y+r.h-h;
+  placements.push({game,x,y,w,h});
+  if(r.w>w+gap)free.splice(k,0,{x:x+w+gap,y:r.y,w:r.w-w-gap,h:r.h});
+  if(r.h>h+gap)free.splice(k,0,{x,y:r.y,w:w,h:r.h-h-gap});
+  queue.splice(i,1);
+ }
+ return placements;
+}
+export function makeExpandedPanels(games){
+ const fixed=makePanels(games).slice(0,6);
+ const occupied=new Set(fixed.flatMap(p=>p.games.filter(Boolean).map(g=>g.id)));
+ const available=games.filter(g=>!occupied.has(g.id));
+ const panels=[...fixed];
+ for(const design of approvedPanels){
+  const placements=[];
+  for(const slot of design.boxes){
+   const i=available.findIndex(g=>g.id===slot.id||normalized(g.title)===normalized(slot.title));
+   if(i<0)continue;
+   if(available[i].size!==slot.size||getBoxShape(available[i])!==slot.shape)continue;
+   const game=available.splice(i,1)[0];
+   const geometry=rectOf(slot.art);
+   // Updated palette/template uses the user's selected art; exact approved crops otherwise.
+   const customized=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor&&game.boxColor!=='original');
+   placements.push({game,...(customized?fit(game,geometry):geometry),art:customized?null:slot.art});
+  }
+  // Fill the gaps left by the two known transfers or subsequent deletions only if a new box fits
+  // without shrinking its actual size or overlapping another approved slot.
+  const filled=new Set(placements.map(p=>p.game.id));
+  const empty=design.boxes.filter(s=>!placements.some(p=>p.art===s.art||p.game.id===s.id||normalized(p.game.title)===normalized(s.title)));
+  for(const slot of empty){
+   const geometry=rectOf(slot.art);
+   const i=available.findIndex(g=>{const d=dimensions(g);return !filled.has(g.id)&&!curatedIds.has(g.id)&&!curatedTitles.has(normalized(g.title))&&d.w<=geometry.w&&d.h<=geometry.h});
+   if(i<0)continue;
+   const game=available.splice(i,1)[0];
+   const d=dimensions(game);
+   placements.push({game,x:geometry.x+(geometry.w-d.w)/2,y:geometry.y+geometry.h-d.h,...d});
+  }
+  panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game)});
+ }
+ // Only reveal a future panel when its predecessor is occupied or it contains real games.
+ if(!available.length){const last=panels.findLastIndex(p=>p.games.some(Boolean));return panels.slice(0,Math.max(7,last+1));}
+ for(const design of reserve){
+  if(!available.length)break;
+  const placements=packRows(design.rows,available);
+  panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game),decorations:[]});
+ }
+ // A collection may grow beyond the approved thirteenth panel.
+ for(let i=0;i<available.length;i+=20)panels.push({title:'확장 진열',games:available.slice(i,i+20)});
+ return panels;
+}

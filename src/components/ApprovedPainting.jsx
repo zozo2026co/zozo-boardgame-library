@@ -1,0 +1,29 @@
+import {Link} from 'react-router-dom';
+import {BoxFace} from './BoxArtwork.jsx';
+
+const titles=['standing-title','slim-title','vessel-title','sprite-box-caption'];
+const imgUrl=name=>import.meta.env.BASE_URL+'images/'+name;
+const pct=(v,n)=>100*v/n+'%';
+// Reused for decorations and cropped artwork. Data is typed, not raw HTML.
+function ArtworkPiece({piece,game,originalTitle}){
+ if(typeof piece==='string')return piece;
+ const className=piece.className||'';
+ const titleNode=titles.some(t=>className.split(' ').includes(t));
+ const props={className,style:piece.style};
+ if(piece.tag==='img')return <img {...props} src={imgUrl(piece.image)} alt="" draggable={false}/>;
+ const children=game&&titleNode&&game.title!==originalTitle?game.title:piece.children?.map((child,i)=><ArtworkPiece key={i} piece={child} game={game} originalTitle={originalTitle}/>);
+ if(piece.tag==='div')return <div {...props}>{children}</div>;
+ return <span {...props} data-template={piece.template} data-color={piece.color}>{children}</span>;
+}
+export default function ApprovedPainting({panel}){
+ return <>
+  {panel.decorations?.map((piece,index)=><ArtworkPiece key={index} piece={piece}/>)}
+  {panel.placements.map(p=>{
+   const style={left:pct(p.x,1536),top:pct(p.y,1024),width:pct(p.w,1536),height:pct(p.h,1024),...p.art?.style};
+   const originalTitle=panel.boxes?.find(s=>s.art===p.art)?.title;
+   return <Link key={p.game.id} className="future-box sprite-gallery-box filled draft-box" style={style} to={'/games/'+p.game.id} aria-label={p.game.title+' 상세 보기'}>
+    {p.art?p.art.children.map((child,i)=><ArtworkPiece key={i} piece={child} game={p.game} originalTitle={originalTitle}/>):<BoxFace game={p.game}/>}
+   </Link>
+  })}
+ </>;
+}

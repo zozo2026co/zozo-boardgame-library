@@ -1,0 +1,32 @@
+.aux-shelf{position:absolute;z-index:1;filter:drop-shadow(0 .12cqw .09cqw #3d241e99)}
+.shelf-face{inset:0}
+.standing-art{display:block;position:relative;width:100%;height:100%;overflow:hidden;container-type:inline-size;clip-path:polygon(0 12%,9% 0,90% 0,100% 10%,100% 98%,96% 100%,3% 100%,0 98%);filter:drop-shadow(.18cqw .18cqw .13cqw #3e251eca)}
+.standing-art img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill!important}
+.standing-title{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);max-width:83%;padding:2% 4%;color:#51351d;background:#f5dfb7ee;border:.6px solid #ad8445;border-radius:4px;font:650 clamp(5px,10cqw,15px)/1.15 "Noto Serif KR",Batang,serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 1px 1px #6d4c2790}
+.compact-title-line{display:block;white-space:nowrap;line-height:1.15}
+.vessel-title.compact-title{padding:0!important;background:transparent;border:0}
+.compact-title-overflow{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all}
+.draft-box{position:absolute;z-index:2}
+.draft-divider{position:absolute;z-index:1;overflow:visible;filter:drop-shadow(.18cqw .14cqw .1cqw #091a17a0)}
+.wood-crop{display:block;position:absolute;overflow:hidden}
+.wood-crop img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill!important}
+.slim-art{display:block;position:relative;width:100%;height:100%;overflow:hidden;container-type:inline-size;clip-path:polygon(0 21%,7% 0,96% 0,100% 12%,100% 95%,98% 100%,2% 100%,0 94%);filter:drop-shadow(.18cqw .1cqw .1cqw #132d24aa)}
+.slim-art img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill!important}
+.slim-title{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);max-width:75%;white-space:nowrap;padding:.6% 2%;color:#51351d;background:#f5dfb7e6;border:.5px solid #ad8445;border-radius:5px;font:600 clamp(5px,5cqw,18px)/1.1 "Noto Serif KR",Batang,serif;box-shadow:0 1px 1px #6d4c2790}
+.vessel{position:absolute;inset:7% 3% 0;border-radius:20% 20% 14% 14%/8% 8% 6% 6%;background:linear-gradient(90deg,#592d50,#c984a1 25%,#e1aabd 52%,#995173 87%,#57364e);border:1px solid #53384b;box-shadow:2px 3px 4px #30201888;container-type:inline-size}
+.vessel::before{content:"";position:absolute;left:-2%;right:-2%;top:-7%;height:15%;border-radius:50% 50% 14% 14%/35% 35% 18% 18%;background:linear-gradient(90deg,#462e60,#8874a7,#4b365d);border:1px solid #513d62}
+.vessel.bottle{inset:30% 8% 0;border-radius:27% 27% 15% 15%;background:linear-gradient(90deg,#292828,#66504b 40%,#292828);border-color:#302c27}
+.vessel.bottle::before{top:-40%;left:18%;right:18%;height:38%;background:repeating-linear-gradient(90deg,#2e292b 0 2px,#48413f 2px 4px);border-radius:10%;border-color:#302c27}
+.vessel-band{position:absolute;inset:28% 4%;background:#e9d0a8;border:1px solid #9e7450;border-radius:10%}
+.vessel-title{position:absolute;left:8%;right:8%;top:48%;transform:translateY(-50%);font:650 12cqw/1.2 "Noto Serif KR",Batang,serif;text-align:center;word-break:keep-all;color:#463126}
+.vessel-ornament{position:absolute;inset:4% 3%;overflow:hidden;border-radius:12%;opacity:.86;mix-blend-mode:screen}
+.vessel-texture{inset:0}
+.vessel-band{inset:36% 4% 31%;box-shadow:0 1px 2px #49321d70}
+.vessel-title{top:52%;font-size:11cqw}
+.scenic-grain{inset:0}
+.scenic-patch {mask-image:linear-gradient(to right,transparent 0%,#000 1.5%,#000 98.5%,transparent 100%);pointer-events:none}
+.compact-title{box-sizing:border-box;max-width:none!important;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all;text-align:center;padding:.7% 1.9%!important;font-size:var(--compact-font)!important;line-height:1.15!important}
+.sprite-box-caption.compact-title{display:block;font-family:"Noto Serif KR",Batang,serif;font-weight:750}
+.draft-box .sprite-box-title{font-size:clamp(4px,var(--study-title-size,7.8cqw),18px);line-height:1.15}
+.draft-box .slim-title{font-size:clamp(5px,6cqw,16px);max-width:88%}
+.finishing-ornament{pointer-events:none}

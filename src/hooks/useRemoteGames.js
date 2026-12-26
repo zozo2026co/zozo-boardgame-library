@@ -1,4 +1,5 @@
 import {useCallback,useEffect,useState} from 'react';
+import {fetchExpansion,missingExpansion} from '../lib/expansion.js';
 import {planCatalogCleanup} from '../lib/catalogCleanup.js';
 import {createGameRepository} from '../lib/supabaseGames.js';
 import {isGameList,validateGame,upsertGame,removeGame} from '../lib/games.js';
@@ -24,7 +25,9 @@ export function useRemoteGames(){
   try{
    const repo=getRepository();
    const stock=await defaults();
-   await repo.initialize(planCatalogCleanup(stock,stock).games);
+   const extra=await fetchExpansion(import.meta.env.BASE_URL);
+   const initial=planCatalogCleanup(stock,stock).games;
+   await repo.initialize([...initial,...missingExpansion(initial,extra)]);
    const current=await repo.list();
    if(ignore())return;
    const plan=planCatalogCleanup(current,stock);
@@ -57,6 +60,15 @@ export function useRemoteGames(){
   if(!isGameList(next))throw new Error('게임 목록 형식이 잘못되었습니다.');
   await getRepository().replace(next);setGames(next);
  }
+ async function importExpansion(){
+  const repo=getRepository();
+  const extra=await fetchExpansion(import.meta.env.BASE_URL);
+  const current=await repo.list();
+  const missing=missingExpansion(current,extra);
+  await repo.append(missing);
+  setGames(await repo.list());
+  return missing.length;
+ }
  // No reset of an unreadable remote collection: retry without destructive operations.
- return {games,status,error,retry:load,save,remove,restore,mode:'remote'};
+ return {games,status,error,retry:load,save,remove,restore,importExpansion,mode:'remote'};
 }

@@ -144,6 +144,34 @@ with sync_playwright() as p:
     page.get_by_role('button',name='제8폭 모란 청화').click()
     page.locator('.artwork-ready').wait_for()
     assert page.locator('.sprite-gallery-box').count()==1
+    # Approved expansion uses actual independent collection records; no remote writes.
+    candidates=json.loads((Path(__file__).resolve().parents[1]/'public/expansion-games.json').read_text())
+    clean=[g for g in seed if g['id'] not in ('neofix','gofish-hanja-2')]
+    page.evaluate("(games)=>{localStorage.setItem('zozo-games-v1',JSON.stringify(games))}",clean+candidates)
+    page.reload()
+    page.get_by_role('button',name='제6폭 비취 매화').click()
+    page.locator('.artwork-ready').wait_for()
+    assert page.locator('.painted-game').count()==22
+    assert page.locator('.painted-vacancy').count()==0
+    assert page.get_by_role('link',name='픽셔너리 패밀리 상세 보기').count()==1
+    for number,title,n in [(7,'황갈빛 연화 청자',29),(8,'모란 청화',30),(9,'매화 문방',29)]:
+        page.get_by_role('button',name=f'제{number}폭 {title}').click()
+        page.locator('.artwork-ready').wait_for()
+        assert page.locator('.future-box').count()==n
+        page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
+        check_fit(1440,900)
+        check_fit(390,844)
+        page.set_viewport_size({'width':1440,'height':900})
+    page.get_by_role('link',name='200가지 게임 모음 상세 보기').click()
+    page.get_by_role('heading',name='200가지 게임 모음',exact=True).wait_for()
+    more=[dict(seed[0],id='reserve-test-'+str(i),title='예비 '+str(i),english='',shape='square',size='large') for i in range(65)]
+    page.evaluate("(games)=>{localStorage.setItem('zozo-games-v1',JSON.stringify(games))}",clean+candidates+more)
+    page.goto('http://127.0.0.1:5173/')
+    page.get_by_role('button',name='제10폭 쪽빛 동백').click()
+    page.locator('.artwork-ready').wait_for()
+    assert page.locator('.future-box').count()>0
+    page.wait_for_function("document.querySelector('.painting-image').naturalWidth>0")
+    check_fit(390,844)
     assert not errors,errors
     browser.close()
     print('PASS: seven panels, 132 unique links, empty shelf registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')

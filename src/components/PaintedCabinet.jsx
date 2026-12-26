@@ -1,9 +1,12 @@
 import {Link} from 'react-router-dom';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,useMemo} from 'react';
 import GameSpine from './GameSpine.jsx';
 import {makePanels,retiredSlots} from '../data/paintedLayouts.js';
 import {getBoxShape} from '../data/boxProfiles.js';
 import {BoxFace} from './BoxArtwork.jsx';
+import ApprovedPainting from './ApprovedPainting.jsx';
+import {makeExpandedPanels} from '../data/expandedGallery.js';
+import '../approved-gallery.css';
 import {futurePlacements} from '../data/futureLayout.js';
 const pct=(v,n)=>100*v/n+'%';
 const imageUrl=artwork=>import.meta.env.BASE_URL+'images/'+artwork;
@@ -32,7 +35,8 @@ function Painting({panel,zoom,onNavigate}){
     <img key={retry} className="painting-image" src={imageUrl(panel.artwork)} alt={panel.title+' 전통 민화 책가도'} onLoad={()=>setStatus('ready')} onError={()=>setStatus('error')} draggable={false} />
     {status==='loading'&&<div className="artwork-status" role="status"><span className="spinner"/>작품을 불러오는 중입니다.</div>}
     {status==='error'&&<div className="artwork-status" role="alert">작품을 불러오지 못했습니다.<button className="button secondary" onClick={()=>{setStatus('loading');setRetry(v=>v+1)}}>다시 시도</button></div>}
-    {status==='ready'&&panel.future&&futurePlacements(panel).map(({slot,game,...placement})=><FutureBox key={slot.id} placement={placement} game={game}/>)}
+    {status==='ready'&&panel.future&&!panel.expanded&&futurePlacements(panel).map(({slot,game,...placement})=><FutureBox key={slot.id} placement={placement} game={game}/>)}
+    {status==='ready'&&panel.expanded&&<ApprovedPainting panel={panel}/>}
     {status==='ready'&&!panel.future&&panel.slots.map(([id,x,y,w,h,tx,ty,tw],i)=>{
       const game=panel.games[i];
       const style={left:pct(x,1536),top:pct(y,1024),width:pct(w,1536),height:pct(h,1024),'--label-x':tx+'%','--label-y':ty+'%','--label-w':tw+'%'};
@@ -52,7 +56,7 @@ function ExpansionShelf({games,green}){
 export default function PaintedCabinet({games}){
  const [page,setPage]=useState(0);
  const [zoom,setZoom]=useState(false);
- const panels=makePanels(games);
+ const panels=useMemo(()=>games.some(g=>g.id.startsWith('candidate-')||['forbidden-city','gravitrax','heckmeck'].includes(g.id))?makeExpandedPanels(games):makePanels(games),[games]);
  const count=panels.length;
  const current=Math.min(page,Math.max(0,count-1));
  const panel=panels[current];
