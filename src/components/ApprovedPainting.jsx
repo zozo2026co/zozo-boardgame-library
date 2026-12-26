@@ -9,7 +9,13 @@ function ArtworkPiece({piece,game,originalTitle}){
  if(typeof piece==='string')return piece;
  const className=piece.className||'';
  const titleNode=titles.some(t=>className.split(' ').includes(t));
- const props={className,style:piece.style};
+ const labelAdjustments={
+  'candidate-136':{'--compact-font':'13.4cqw','--compact-width':'64%'},
+  'heckmeck':{'--compact-font':'13.4cqw','--compact-width':'61%'},
+  'candidate-103':{'--compact-font':'17.3cqw','--compact-width':'68%'}
+ };
+ const adjustment=titleNode&&className.includes('compact-title')?labelAdjustments[game?.id]:null;
+ const props={className,style:adjustment?{...piece.style,...adjustment,width:adjustment['--compact-width']}:piece.style};
  if(piece.tag==='img')return <img {...props} src={imgUrl(piece.image)} alt="" draggable={false}/>;
  const children=game?.id==='candidate-32'&&titleNode&&game.title==='닥터 마이크로브'?<><span className="compact-title-line">닥터</span><span className="compact-title-line">마이크로브</span></>:game&&titleNode&&game.title!==originalTitle?game.title:piece.children?.map((child,i)=><ArtworkPiece key={i} piece={child} game={game} originalTitle={originalTitle}/>);
  if(piece.tag==='div')return <div {...props}>{children}</div>;
