@@ -4,6 +4,7 @@ export function missingExpansion(current,expansion){
  const seen=[...current];
  const added=[];
  for(const game of expansion){
+  if(game.id==='candidate-118'&&seen.some(g=>g.id==='six-nimmt'&&g.title==='젝스님트'))continue;
   const english=normalize(game.english);
   if(seen.some(g=>g.id===game.id||normalize(g.title)===normalize(game.title)||(english&&english===normalize(g.english))))continue;
   added.push(game);seen.push(game);

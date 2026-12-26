@@ -1,7 +1,7 @@
 import {getGameDetails} from '../data/gameDetails.js';
-export default function RuleSummary({id}){
+export default function RuleSummary({id,game}){
  const data=getGameDetails(id);
- if(!data)return <section className="rule-summary" aria-label="게임 기본 정보"><h2>게임 정보와 간단한 룰</h2><p className="rule-note">아직 확인된 정보가 없습니다.</p></section>;
+ if(!data)return <section className="rule-summary" aria-label="게임 기본 정보"><h2>게임 정보와 간단한 룰</h2><p className="rule-note">해당 판본의 인원·연령·시간 및 룰은 아직 확인 중입니다.</p></section>;
  return <section className="rule-summary" aria-label="게임 기본 정보와 간단한 룰">
    <dl className="game-facts">
     <div><dt>인원</dt><dd>{data.players}</dd></div>

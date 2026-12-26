@@ -1,5 +1,6 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
+  "trans-europa":{"localImage":"images/products/trans-europa.webp","url":"https://www.ravensburger.org/cz/produkte/hry/spole%C4%8Densk%C3%A9-hry/trans-europa-26027/index.html","source":"사용자 제공 라벤스부르거 Trans Europa (2018) 실물 사진 · Trans Amerika 포함"},
   "ticket-ride-10th": {"image":"https://www.ludonauta.es/files/ludico/juegos-mesas/juego-mesa-ticket-to-ride-10th-anniversary-1860531305.jpg","url":"https://www.ludonauta.es/juegos-mesas/ticket-to-ride-10th-anniversary-2014","source":"Ludonauta · Ticket to Ride 10th Anniversary (2014) 제품 참고 사진"},
   "streams-metro": {"image":"https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5246f45b672cfa162047381bd69cf1cd.jpg","url":"https://www.happybaobab.com/product/%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%8A%A4-%EB%A9%94%ED%8A%B8%EB%A1%9C/297/","source":"행복한바오밥 공식 스트림스 메트로"},
   "candidate-127": {"localImage":"images/products/buffalo-chess.webp","source":"사용자 제공 버펄로 체스 실물 사진 · Alex Randolph"},
@@ -167,9 +168,9 @@ export const boxImages={
     "source": "쿼클 보드게임 6세이상 2-4인 타일 전략 : 공간27몰 | 유아동 보드게임·퍼즐"
   },
   "catan": {
-    "image": "https://i.ebayimg.com/images/g/znUAAOSwneBlLBNr/s-l1600.jpg",
-    "url": "https://www.ebay.com/itm/276101947291",
-    "source": "1997 The Settlers of Catan by Klaus Teuber by Mayfair Games 483 COMPLETE 9781569050910| eBay"
+    "image": "https://cdn.011st.com/11dims/resize/600x600/quality/75/11src/cat/25/2/2/5/0/1/3/mxzoc/469225013_1.jpg",
+    "url": "https://catalog.11st.co.kr/pc/469225013",
+    "source": "코리아보드게임즈 카탄 한국어 기본판 제품 참고 사진"
   },
   "dekalko": {
     "image": "https://www.gaminglib.com/cdn/shop/products/dekalko-320138.jpg?v=1753955114&width=500",

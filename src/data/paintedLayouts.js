@@ -764,6 +764,7 @@ export function reserveGallerySlot(games,item){
 // These two positions were vacated by the explicitly approved catalog cleanup.
  // Use real, compatible registered games from the approved extension, never resurrect the removed records.
 export const retiredSlots={
+ 'metro':{title:'트렌스 유로파',shape:'square',size:'large'},
  'neofix':{title:'픽셔너리 패밀리',shape:'rectangle',size:'large'},
  'gofish-hanja-2':{title:'방방곡곡 세계유랑',shape:'rectangle',size:'small'}
 };

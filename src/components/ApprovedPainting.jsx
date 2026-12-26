@@ -28,7 +28,7 @@ export default function ApprovedPainting({panel}){
    const style={left:pct(p.x,1536),top:pct(p.y,1024),width:pct(p.w,1536),height:pct(p.h,1024),...p.art?.style};
    const originalTitle=panel.boxes?.find(s=>s.id===p.game.id||s.art===p.art)?.title;
    return <Link key={p.game.id} className="future-box sprite-gallery-box filled draft-box" data-size={p.game.size} data-game={p.game.id} data-panel={panel.title} style={style} to={'/games/'+p.game.id} aria-label={p.game.title+' 상세 보기'}>
-    {p.art?p.art.children.map((child,i)=><ArtworkPiece key={i} piece={child} game={p.game} originalTitle={originalTitle}/>):<BoxFace game={p.game}/>}
+    {p.art?p.art.children.map((child,i)=><ArtworkPiece key={i} piece={child} game={p.game} originalTitle={originalTitle}/>):<BoxFace game={p.visualGame||p.game}/>}
    </Link>
   })}
  </>;

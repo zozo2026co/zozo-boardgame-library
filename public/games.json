@@ -476,15 +476,15 @@
     "image": ""
   },
   {
-    "id": "metro",
-    "title": "메트로",
-    "english": "Metro",
+    "id": "trans-europa",
+    "title": "트렌스 유로파",
+    "english": "Trans Europa",
     "category": "가족 전략",
     "difficulty": "쉬움",
     "size": "large",
     "shape": "square",
     "color": "#386b63",
-    "description": "파리 지하철의 철도 노선을 연결하는 타일 게임.",
+    "description": "라벤스부르거 2018년판. 유럽과 미국 양면 지도를 이용해 목표 도시 다섯 곳을 철도로 연결하는 공동망 건설 경쟁 게임.",
     "image": ""
   },
   {

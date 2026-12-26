@@ -1,3 +1,4 @@
+import {applyCatalogRevisions,planCatalogRevisions} from '../lib/catalogRevisions.js';
 import {useCallback,useEffect,useState} from 'react';
 import {fetchExpansion,missingExpansion,applyExpansionOnce,expansionMarkerKey} from '../lib/expansion.js';
 import {planCatalogCleanup} from '../lib/catalogCleanup.js';
@@ -28,7 +29,7 @@ export function useRemoteGames(){
    const stock=await defaults();
    const extra=await fetchExpansion(import.meta.env.BASE_URL);
    const initial=planCatalogCleanup(stock,stock).games;
-   await repo.initialize([...initial,...missingExpansion(initial,extra)]);
+   await repo.initialize(planCatalogRevisions([...initial,...missingExpansion(initial,extra)]).games);
    const current=await repo.list();
    if(ignore())return;
    const plan=planCatalogCleanup(current,stock);
@@ -55,6 +56,7 @@ export function useRemoteGames(){
      catch(e){console.warn('기본 게임 제목 갱신 실패',e.message);}
     }
    }
+   try{next=await applyCatalogRevisions(repo,next);}catch(e){console.warn('기본 카탈로그 정리 실패',e.message);}
    if(!ignore()){setGames(next);setStatus('ready');}
   }catch(e){if(!ignore()){setError(e.message||'원격 요청에 실패했습니다.');setStatus('error');}}
  },[]);
@@ -80,7 +82,7 @@ export function useRemoteGames(){
   const repo=getRepository();
   const extra=await fetchExpansion(import.meta.env.BASE_URL);
   const current=await repo.list();
-  const missing=missingExpansion(current,extra);
+  const missing=missingExpansion(current,extra).filter(g=>g.id!=='candidate-118'||!current.some(x=>x.id==='six-nimmt'&&x.title==='젝스님트'));
   await repo.append(missing);
   try{localStorage.setItem(expansionMarkerKey(await repo.ownerId()),'1');}catch{}
   setGames(await repo.list());

@@ -1,3 +1,4 @@
+import {expansionDetails} from './expansionDetails.js';
 // Reference catalog: separate from editable personal collection data.
 // Sources are publisher materials where available; rules are original Korean summaries.
 const info=(players,age,duration,rules,sources,note='')=>({players,age,duration,rules,sources,note});
@@ -150,4 +151,4 @@ export const gameDetails={
 "wizard":{"players": "3~6명", "age": "10세 이상", "duration": "약 45분", "rules": ["카드를 받은 뒤 이번 라운드에 이길 트릭 수를 예측합니다.", "카드의 숫자와 색, 마법사와 광대의 특수 규칙으로 트릭을 겨룹니다.", "정확한 예측에 점수를 받고 여러 라운드의 합계로 승자를 정합니다."], "sources": [{"label": "U.S. Games 공식 룰북", "url": "https://www.usgamesinc.com/files/attachments/850/2025_Wizard%20rules.pdf#page=2"}, {"label": "# Fantasy Wizard® Card Game", "url": "https://www.usgamesinc.com/files/attachments/1078/FWZ60_rules.pdf#page=1"}], "note": "플레이 시간은 참고값입니다."},
 "quacks":{"players": "2~4명", "age": "10세 이상", "duration": "약 45분", "rules": ["주머니에서 재료 칩을 하나씩 뽑아 냄비에 넣습니다.", "폭발 위험을 감안해 적절한 순간에 멈추고 보상을 받습니다.", "새 재료를 구매해 주머니를 강화하며 아홉 라운드의 점수를 겨룹니다."], "sources": [{"label": "Details - Schmidt Spiele", "url": "https://www.schmidtspiele.de/detail/product/the-quacks-of-quedlinburg.html"}, {"label": "Schmidt 공식 룰북", "url": "https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88220_Quack_rules_english_2024.pdf"}], "note": "참고판 기준."}
 };
-export function getGameDetails(id){return gameDetails[id]??null;}
+export function getGameDetails(id){return expansionDetails[id]??gameDetails[id]??null;}

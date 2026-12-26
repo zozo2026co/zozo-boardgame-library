@@ -14,7 +14,7 @@ with sync_playwright() as p:
  assert page.locator('.game-box').count()==22
  assert 'minhwa-chaekgado-2-v18.png' in page.locator('.painting-image').get_attribute('src')
  page.screenshot(path='second-preview.png',full_page=True)
- for name in ['해녀','메트로']:
+ for name in ['해녀','트렌스 유로파']:
   page.get_by_role('link',name=name+' 상세 보기').click()
   page.get_by_role('heading',name=name,exact=True).wait_for()
   page.go_back()

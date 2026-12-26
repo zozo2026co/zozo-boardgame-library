@@ -1,3 +1,4 @@
+import {planCatalogRevisions} from '../lib/catalogRevisions.js';
 import {correctedStockTitle} from '../lib/catalogTitles.js';
 import {fetchExpansion,missingExpansion} from '../lib/expansion.js';
 import {useCallback,useEffect,useState} from 'react';
@@ -36,8 +37,8 @@ export function useGames(){
     data=await response.json();
    }
    if(!isGameList(data)) throw new Error('저장한 데이터 형식이 올바르지 않습니다.');
-   const corrected=data.map(correctedStockTitle);
-   if(!ignore()&&corrected.some((g,i)=>g!==data[i])){localStorage.setItem(STORAGE_KEY,JSON.stringify(corrected));data=corrected;}
+   const corrected=planCatalogRevisions(data.map(correctedStockTitle)).games;
+   if(!ignore()&&(corrected.length!==data.length||corrected.some((g,i)=>g!==data[i]))){localStorage.setItem(STORAGE_KEY,JSON.stringify(corrected));data=corrected;}
    if(!ignore()){if(saved===null){try{localStorage.setItem(CATALOG_VERSION_KEY,CATALOG_VERSION)}catch{}}setGames(data);setStatus('ready');}
   }catch(e){if(!ignore()){setError(e.message||'게임 목록을 불러오지 못했습니다.');setStatus('error');}}
  },[]);
@@ -63,7 +64,7 @@ export function useGames(){
   const current=saved===null?games:JSON.parse(saved);
   if(!isGameList(current))throw new Error('소장 목록을 읽지 못했습니다.');
   const missing=missingExpansion(current,extra);
-  persist([...current,...missing]);return missing.length;
+  const next=planCatalogRevisions([...current,...missing]).games;persist(next);return next.length-current.length;
  }
  return {games,status,error,retry:load,recover,save,remove,restore,importExpansion};
 }

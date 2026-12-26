@@ -1,6 +1,7 @@
 import {approvedPanels} from './approvedPanels.js';
 import {getBoxShape} from './boxProfiles.js';
 import {getBoxTemplate} from './boxArt.js';
+import {balancePalette} from './expandedPalette.js';
 import {makePanels} from './paintedLayouts.js';
 
 // The exact approved artwork compositions are data, independent of the live collection.
@@ -45,6 +46,9 @@ function packRows(rows,queue){
  }
  return placements;
 }
+// Anniversary edition is recognized by title as well as its stock ID (manual registration).
+const isAnniversary=g=>g.id==='ticket-ride-10th'||[g.title,g.english].some(t=>['티켓투라이드10주년기념판','티켓투라이드10주년기념','티켓투라이드10주년','tickettoride10thanniversaryedition','tickettoride10thanniversary'].includes(String(t||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'')));
+const anniversaryPatch={tag:'span',className:'scenic-patch',style:{position:'absolute',left:'4.7%',top:'8.2%',width:'22%',height:'29.2%',zIndex:'0'},children:[{tag:'span',className:'wood-crop scenic-grain',children:[{tag:'img',image:'minhwa-chaekgado-9.webp',style:{width:'454.54545%',height:'342.46575%',left:'-220%',top:'-28.08219%'}}]}]};
 export function makeExpandedPanels(games){
  const fixed=makePanels(games).slice(0,6);
  const occupied=new Set(fixed.flatMap(p=>p.games.filter(Boolean).map(g=>g.id)));
@@ -82,7 +86,21 @@ export function makeExpandedPanels(games){
    const d=dimensions(game);
    placements.push({game,x:geometry.x+(geometry.w-d.w)/2,y:geometry.y+geometry.h-d.h,...d});
   }
-  panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game)});
+  let decorations=design.decorations;
+  if(design===approvedPanels[2]){
+   const i=available.findIndex(isAnniversary);
+   if(i>=0){
+    const game=available.splice(i,1)[0];
+    // The former large vase bay holds the anniversary square box without shrinking
+    // or displacing any existing game. The original painting remains untouched.
+    const geometry={x:96,y:104,w:278,h:276};
+    const visualGame={...game,size:'large',shape:'square'};
+    placements.push({game,visualGame,...fit(visualGame,geometry)});
+    decorations=[...decorations,anniversaryPatch];
+   }
+  }
+  const balanced=balancePalette(placements);
+  panels.push({...design,decorations,future:true,expanded:true,placements:balanced,games:balanced.map(p=>p.game)});
  }
  // Only reveal a future panel when its predecessor is occupied or it contains real games.
  if(!available.length){const last=panels.findLastIndex(p=>p.games.some(Boolean));return panels.slice(0,Math.max(7,last+1));}
