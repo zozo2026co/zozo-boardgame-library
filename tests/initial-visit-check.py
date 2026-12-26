@@ -23,9 +23,15 @@ with sync_playwright() as p:
         assert page.locator(selector).count()==n
         assert page.locator('.painted-vacancy').count()==0
         if 7<=number<=9:
+            expected_dividers={7:5,8:7,9:5}[number]
+            posts=page.locator('.draft-divider .wood-post')
+            assert posts.count()==expected_dividers
+            assert all(r['w']>0 and r['h']>0 for r in posts.evaluate_all("els=>els.map(e=>({w:e.offsetWidth,h:e.offsetHeight}))"))
+            assert all(r['w']>0 and r['h']>0 for r in page.locator('.draft-divider .wood-cap').evaluate_all("els=>els.map(e=>({w:e.offsetWidth,h:e.offsetHeight}))"))
+            print(f'PASS: panel {number}, {expected_dividers} restored vertical dividers.')
             stats=page.locator('.draft-box[data-size=small] .compact-title').evaluate_all("""els=>els.map(e=>{
               const s=getComputedStyle(e), parent=e.closest('.standing-art,.slim-art,.sprite-box-face,.vessel');
-              return {actual:parseFloat(s.fontSize),expected:parseFloat(s.getPropertyValue('--compact-font'))*1.1*parent.clientWidth/100,width:e.getBoundingClientRect().width/parent.getBoundingClientRect().width};
+              return {actual:parseFloat(s.fontSize),expected:parseFloat(s.getPropertyValue('--compact-font'))*1.18*parent.clientWidth/100,width:e.getBoundingClientRect().width/parent.getBoundingClientRect().width};
             })""")
             assert stats and all(abs(s['actual']-s['expected'])<1.1 and s['width']<=.83 for s in stats),stats
 
@@ -67,6 +73,10 @@ with sync_playwright() as p:
     page.goto('http://127.0.0.1:4173/#/games/candidate-60')
     expect(page.get_by_role('heading',name='진년',exact=True)).to_be_visible(timeout=60000)
     expect(page.locator('.detail-english')).to_have_text('In the Year of the Dragon')
+    page.goto('http://127.0.0.1:4173/#/games/candidate-127')
+    expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/buffalo-chess\.webp$'),timeout=60000)
+    page.wait_for_function("document.querySelector('.product-box-image').naturalWidth === 1229")
+    print('PASS: owner-provided Buffalo Chess photo is rendered.')
     print('PASS: corrected Korean titles and owned expansion links.')
     context.close()
     browser.close()
