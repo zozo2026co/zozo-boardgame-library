@@ -25,6 +25,7 @@ export function createGameRepository(url,key){
   return data;
  }
  return {
+  async ownerId(){return (await ensureSession()).user.id;},
   async initialize(defaults){await ensureSession();await result(client.rpc('zozo_initialize',{p_games:defaults}));},
   async list(){
    await ensureSession();

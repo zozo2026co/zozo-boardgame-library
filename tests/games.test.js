@@ -266,3 +266,33 @@ test('제10~13폭 예비 원본과 확장 시 등록 게임 보존',()=>{
   }
  }
 });
+
+import {automaticExpansion,applyExpansionOnce,expansionMarkerKey} from '../src/lib/expansion.js';
+test('기존 방문자의 원래 130종은 추가 90종을 자동 병합하되 기존 수정·삭제와 수동 추가 항목 보존',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const arosa=extraStock.find(g=>g.title==='아로사의 살인사건');
+ const old=[...clean.slice(1).map((g,i)=>i===0?{...g,description:'개인 기록'}:g),{...arosa,id:'my-arosa'}];
+ const pending=automaticExpansion(old,clean,extraStock,false);
+ assert.equal(pending.length,89);
+ assert.ok(!pending.some(g=>g.title===arosa.title));
+ assert.ok(!pending.some(g=>g.id===clean[0].id));
+ assert.equal(automaticExpansion([],clean,extraStock,false).length,0);
+ assert.equal(automaticExpansion([...old,extraStock[0]],clean,extraStock,false).length,0);
+ assert.equal(automaticExpansion(old,clean,extraStock,true).length,0);
+});
+test('자동 확장 저장은 소장자별 1회, 실패 시 재시도, 이후 삭제 후 재접속해도 재등록하지 않는다',async()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ let db=[...clean],calls=0,fail=true;
+ const map=new Map(),storage={getItem:key=>map.get(key),setItem:(key,v)=>map.set(key,v)};
+ const repository={append:async rows=>{calls++;if(fail)throw Error('network');db.push(...rows)},list:async()=>[...db]};
+ const options={repository,ownerId:'guest-a',initial:clean,extra:extraStock,storage};
+ await assert.rejects(()=>applyExpansionOnce({...options,current:db}));
+ assert.notEqual(map.get(expansionMarkerKey('guest-a')),'1');
+ fail=false;
+ assert.equal((await applyExpansionOnce({...options,current:db})).length,220);
+ assert.equal(map.get(expansionMarkerKey('guest-a')),'1');
+ db=db.filter(g=>!extraStock.some(a=>a.id===g.id));
+ assert.equal((await applyExpansionOnce({...options,current:db})).length,130);
+ assert.equal(calls,2);
+ assert.equal(map.get(expansionMarkerKey('guest-b')),undefined);
+});

@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useState} from 'react';
-import {fetchExpansion,missingExpansion} from '../lib/expansion.js';
+import {fetchExpansion,missingExpansion,applyExpansionOnce,expansionMarkerKey} from '../lib/expansion.js';
 import {planCatalogCleanup} from '../lib/catalogCleanup.js';
 import {createGameRepository} from '../lib/supabaseGames.js';
 import {isGameList,validateGame,upsertGame,removeGame} from '../lib/games.js';
@@ -42,6 +42,10 @@ export function useRemoteGames(){
     }catch(e){console.warn('선택적 기본 목록 정리를 완료하지 못했습니다.',e.message);}
     next=await repo.list();
    }
+   try{
+    const ownerId=await repo.ownerId();
+    next=await applyExpansionOnce({repository:repo,ownerId,current:next,initial,extra,storage:localStorage});
+   }catch(e){console.warn('추가 소장 목록 자동 반영 실패; 목록에서 다시 가져올 수 있습니다.',e.message);}
    if(!ignore()){setGames(next);setStatus('ready');}
   }catch(e){if(!ignore()){setError(e.message||'원격 요청에 실패했습니다.');setStatus('error');}}
  },[]);
@@ -58,7 +62,10 @@ export function useRemoteGames(){
  async function remove(id){await getRepository().remove(id);setGames(current=>removeGame(current,id));}
  async function restore(next){
   if(!isGameList(next))throw new Error('게임 목록 형식이 잘못되었습니다.');
-  await getRepository().replace(next);setGames(next);
+  const repo=getRepository();
+  await repo.replace(next);
+  try{localStorage.setItem(expansionMarkerKey(await repo.ownerId()),'1');}catch{}
+  setGames(next);
  }
  async function importExpansion(){
   const repo=getRepository();
@@ -66,6 +73,7 @@ export function useRemoteGames(){
   const current=await repo.list();
   const missing=missingExpansion(current,extra);
   await repo.append(missing);
+  try{localStorage.setItem(expansionMarkerKey(await repo.ownerId()),'1');}catch{}
   setGames(await repo.list());
   return missing.length;
  }

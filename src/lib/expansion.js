@@ -17,3 +17,31 @@ export async function fetchExpansion(base){
  if(!isGameList(data))throw new Error('추가 소장 목록 형식이 올바르지 않습니다.');
  return data;
 }
+
+// The version marker belongs to an anonymous owner, not to the browser globally.
+export const expansionMarkerKey=ownerId=>'zozo-expansion-2026-12-26:'+ownerId;
+export function automaticExpansion(current,initial,extra,alreadyApplied){
+ if(alreadyApplied)return [];
+ const expansionIds=new Set(extra.map(g=>g.id));
+ // An already expanded collection may contain intentionally deleted games.
+ if(current.some(g=>expansionIds.has(g.id)))return [];
+ const stockIds=new Set(initial.map(g=>g.id));
+ // Upgrade old complete/nearly complete collections, but do not fill an intentionally empty
+ // or heavily customized collection. Missing old entries are never added.
+ const retained=current.filter(g=>stockIds.has(g.id)).length;
+ if(retained<Math.ceil(initial.length*.8))return [];
+ return missingExpansion(current,extra);
+}
+export async function applyExpansionOnce({repository,ownerId,current,initial,extra,storage}){
+ const key=expansionMarkerKey(ownerId);
+ // Without durable client storage do not perform an automatic write.
+ let applied;
+ try {applied=storage.getItem(key)==='1';storage.setItem(key,applied?'1':'0');}
+ catch {return current;}
+ if(applied)return current;
+ const pending=automaticExpansion(current,initial,extra,false);
+ if(pending.length)await repository.append(pending);
+ // Only mark a successful append; subsequent loads never re-add deletions.
+ storage.setItem(key,'1');
+ return pending.length?repository.list():current;
+}
