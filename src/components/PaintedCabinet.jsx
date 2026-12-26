@@ -13,7 +13,7 @@ const imageUrl=artwork=>import.meta.env.BASE_URL+'images/'+artwork;
 
 function FutureBox({placement,game}){
  const style={left:pct(placement.x,1536),top:pct(placement.y,1024),width:pct(placement.w,1536),height:pct(placement.h,1024)};
- return <Link className="future-box sprite-gallery-box filled" style={style} to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}><BoxFace game={game}/></Link>
+ return <Link className="future-box sprite-gallery-box filled" data-size={game.size} style={style} to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}><BoxFace game={game}/></Link>
 }
 function Painting({panel,zoom,onNavigate}){
  const [status,setStatus]=useState('loading');

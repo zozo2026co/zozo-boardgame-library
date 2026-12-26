@@ -296,3 +296,11 @@ test('자동 확장 저장은 소장자별 1회, 실패 시 재시도, 이후 �
  assert.equal(calls,2);
  assert.equal(map.get(expansionMarkerKey('guest-b')),undefined);
 });
+
+import {expansionBoxImages} from '../src/data/expansionBoxImages.js';
+test('확장 제품 사진은 실제 추가 목록의 ID와 HTTPS 출처를 사용한다',()=>{
+ const expansion=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+ const ids=new Set(expansion.map(g=>g.id));
+ for(const [id,photo] of Object.entries(expansionBoxImages)){assert.ok(ids.has(id));assert.ok(photo.image.startsWith('https://'));assert.ok(photo.url.startsWith('https://'));assert.ok(photo.source);}
+ assert.equal(Object.keys(expansionBoxImages).length,77);
+});

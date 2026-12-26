@@ -30,3 +30,11 @@
 .draft-box .sprite-box-title{font-size:clamp(4px,var(--study-title-size,7.8cqw),18px);line-height:1.15}
 .draft-box .slim-title{font-size:clamp(5px,6cqw,16px);max-width:88%}
 .finishing-ornament{pointer-events:none}
+
+/* Only expansion small boxes: 10% larger lettering, unchanged weight.
+   Compact labels scale only to the text's needs and never exceed 82% of the face. */
+.draft-box[data-size=small] .compact-title{font-size:calc(var(--compact-font) * 1.1)!important;width:min(82%,calc(var(--compact-width) * 1.1))!important;padding:.5% 1.2%!important}
+.draft-box[data-size=small] .vessel-title.compact-title{padding:0!important}
+.draft-box[data-size=small] .compact-title-line{white-space:normal}
+.sprite-gallery-box[data-size=small] .sprite-box-title{font-size:clamp(3.3px,11cqw,20.9px)}
+.draft-box[data-size=small] .sprite-box-title{font-size:clamp(4.4px,calc(var(--study-title-size,7.8cqw) * 1.1),19.8px)}

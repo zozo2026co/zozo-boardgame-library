@@ -172,6 +172,19 @@ with sync_playwright() as p:
     assert page.locator('.future-box').count()>0
     page.wait_for_function("document.querySelector('.painting-image').naturalWidth>0")
     check_fit(390,844)
+    # Product references are shared by list/detail, with explicit fallback.
+    ref_url='https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN_Azul2_3d_box-1024x1024.jpg'
+    photo_fixture=Path(__file__).resolve().parents[1]/'public/images/products/portrayal.webp'
+    page.route(ref_url,lambda route:route.fulfill(path=str(photo_fixture),content_type='image/webp'))
+    page.goto('http://127.0.0.1:5173/#/games')
+    card=page.locator('.game-card').filter(has=page.get_by_role('heading',name='아줄 신트라의 스테인드글라스',exact=True))
+    card.locator('img').scroll_into_view_if_needed()
+    page.wait_for_function("(url)=>Array.from(document.querySelectorAll('.mini-cover img')).some(img=>img.src===url&&img.complete&&img.naturalWidth>0)",arg=ref_url)
+    assert card.locator('img').get_attribute('src')==ref_url
+    card.click()
+    page.locator('.product-box-image').wait_for()
+    assert page.locator('.product-box-image').get_attribute('src')==ref_url
+    assert page.get_by_role('link',name='이미지 출처').is_visible()
     assert not errors,errors
     browser.close()
     print('PASS: seven panels, 132 unique links, empty shelf registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')

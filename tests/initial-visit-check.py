@@ -22,6 +22,13 @@ with sync_playwright() as p:
         selector='.painted-game' if number<=6 else '.future-box'
         assert page.locator(selector).count()==n
         assert page.locator('.painted-vacancy').count()==0
+        if number>=7:
+            stats=page.locator('.draft-box[data-size=small] .compact-title').evaluate_all("""els=>els.map(e=>{
+              const s=getComputedStyle(e), parent=e.closest('.standing-art,.slim-art,.sprite-box-face,.vessel');
+              return {actual:parseFloat(s.fontSize),expected:parseFloat(s.getPropertyValue('--compact-font'))*1.1*parent.clientWidth/100,width:e.getBoundingClientRect().width/parent.getBoundingClientRect().width};
+            })""")
+            assert stats and all(abs(s['actual']-s['expected'])<1.1 and s['width']<=.83 for s in stats),stats
+
         page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
     page.reload()
     try:
@@ -33,6 +40,19 @@ with sync_playwright() as p:
         print("Footer:", page.locator('footer').all_text_contents())
         raise
     page.get_by_role('button',name='제9폭 매화 문방').wait_for()
+    # Record the live external image availability separately from core CRUD.
+    # A temporary reference-host outage must not prevent the SPA from deploying.
+    page.goto('http://127.0.0.1:4173/#/games')
+    page.get_by_text('220 / 220종',exact=True).wait_for(timeout=60000)
+    print('PHOTO AUDIT:',page.evaluate("""async () => {
+      const cards = [...document.querySelectorAll('.game-card')].filter(c=>c.getAttribute('href')?.includes('candidate-')||['#/games/gravitrax','#/games/forbidden-city','#/games/heckmeck'].includes(c.getAttribute('href')));
+      const entries=cards.map(c=>({title:c.querySelector('h2')?.textContent,src:c.querySelector('img')?.src}));
+      let loaded=[],unavailable=[],missing=[];
+      for(let i=0;i<entries.length;i+=15){
+        await Promise.all(entries.slice(i,i+15).map(e=>{if(!e.src){missing.push(e.title);return;}return new Promise(resolve=>{const img=new Image();img.referrerPolicy='no-referrer';let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);(ok?loaded:unavailable).push(e.title);resolve();};const timer=setTimeout(()=>finish(false),7000);img.onload=()=>finish(img.naturalWidth>0);img.onerror=()=>finish(false);img.src=e.src;});}));
+      }
+      return {checked:entries.length,loaded:loaded.length,unavailable,missing};
+    }"""))
     context.close()
     browser.close()
     print('PASS: fresh real Supabase guest automatically sees 220 games and panels 1–9; reload preserves the collection.')
