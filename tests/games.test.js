@@ -210,3 +210,23 @@ test('민화 6종 각각 원래 색·먹빛·추가 색을 지원하고 백업�
  }
  assert.ok(validateGame({...games[0],boxColor:'invalid'}).boxColor);
 });
+
+test('제6폭 정리한 두 자리에는 등록된 대체 게임만 연결되고 기존 위치는 보존된다',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const replacements=[
+  {...games[0],id:'candidate-39',title:'픽셔너리 패밀리',english:'Pictionary Family',size:'large',shape:'rectangle'},
+  {...games[0],id:'candidate-135',title:'방방곡곡 세계유랑',english:'',size:'small',shape:'rectangle'}
+ ];
+ const before=makePanels(clean)[5];
+ const after=makePanels([...clean,...replacements]);
+ for(const [retired,index] of [['neofix',0],['gofish-hanja-2',1]]){
+  const position=before.slots.findIndex(s=>s[0]===retired);
+  assert.equal(before.games[position],null);
+  assert.equal(after[5].games[position].id,replacements[index].id);
+ }
+ assert.equal(after.flatMap(p=>p.games.filter(Boolean)).length,132);
+ assert.equal(new Set(after.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,132);
+ assert.equal(after[5].games.find(g=>g?.id==='gofish-hanja-1').title,'고피쉬');
+ assert.ok(!after.flatMap(p=>p.games).some(g=>g?.id==='neofix'||g?.id==='gofish-hanja-2'));
+ assert.equal(makePanels([...games,...replacements])[5].games.find(g=>g?.id==='neofix').id,'neofix');
+});

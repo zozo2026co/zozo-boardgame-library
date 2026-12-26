@@ -1,7 +1,7 @@
 import {Link} from 'react-router-dom';
 import {useEffect,useRef,useState} from 'react';
 import GameSpine from './GameSpine.jsx';
-import {makePanels} from '../data/paintedLayouts.js';
+import {makePanels,retiredSlots} from '../data/paintedLayouts.js';
 import {getBoxShape} from '../data/boxProfiles.js';
 import {BoxFace} from './BoxArtwork.jsx';
 import {futurePlacements} from '../data/futureLayout.js';
@@ -36,6 +36,8 @@ function Painting({panel,zoom,onNavigate}){
     {status==='ready'&&!panel.future&&panel.slots.map(([id,x,y,w,h,tx,ty,tw],i)=>{
       const game=panel.games[i];
       const style={left:pct(x,1536),top:pct(y,1024),width:pct(w,1536),height:pct(h,1024),'--label-x':tx+'%','--label-y':ty+'%','--label-w':tw+'%'};
+      // Preserve the original painted art without a misleading vacancy label after an approved removal.
+      if(!game&&retiredSlots[id]&&!panel.games.some(g=>g?.id===id))return null;
       const label=<span className="painted-label"><span className="painted-title">{game?.title??'비어 있음'}</span>{game&&<span className="painted-english">{game.english}</span>}</span>;
       return game?<Link key={game.id} className="game-box painted-game" style={style} data-shape={getBoxShape(game)} data-size={game.size} to={'/games/'+game.id} aria-label={game.title+' 상세 보기'}>{label}</Link>:<div key={id} className="painted-vacancy" style={style}>{label}</div>
     })}

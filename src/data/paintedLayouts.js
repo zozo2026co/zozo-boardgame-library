@@ -761,10 +761,26 @@ export function reserveGallerySlot(games,item){
  const {assigned}=allocateFutureGames([...games.filter(g=>g.id!==item.id&&!fitsOriginal(g)),item]);
  return [...assigned].find(([,game])=>game.id===item.id)?.[0];
 }
+// These two positions were vacated by the explicitly approved catalog cleanup.
+ // Use real, compatible registered games from the approved extension, never resurrect the removed records.
+export const retiredSlots={
+ 'neofix':{title:'픽셔너리 패밀리',shape:'rectangle',size:'large'},
+ 'gofish-hanja-2':{title:'방방곡곡 세계유랑',shape:'rectangle',size:'small'}
+};
+const normalizedTitle=title=>title.trim().replace(/\s+/g,'');
 export function makePanels(games){
  const byId=new Map(games.filter(fitsOriginal).map(g=>[g.id,g]));
- const panels=paintedLayouts.map(p=>({...p,games:p.slots.map(s=>byId.get(s[0])??null)}));
- const {assigned,overflow}=allocateFutureGames(games.filter(g=>!fitsOriginal(g)));
+ const occupied=new Set(byId.keys());
+ const panels=paintedLayouts.map(p=>({...p,games:p.slots.map(([id])=>{
+  if(byId.has(id))return byId.get(id);
+  const retired=retiredSlots[id];
+  // A user-edited original is not a retired record; keep its original policy.
+  if(!retired||games.some(g=>g.id===id))return null;
+  const replacement=games.find(g=>!occupied.has(g.id)&&normalizedTitle(g.title)===normalizedTitle(retired.title)&&g.size===retired.size&&getBoxShape(g)===retired.shape);
+  if(replacement)occupied.add(replacement.id);
+  return replacement??null;
+ })}));
+ const {assigned,overflow}=allocateFutureGames(games.filter(g=>!occupied.has(g.id)));
  const last=Math.max(0,futureLayouts.findLastIndex(p=>p.slots.some(s=>assigned.has(s.id))));
  for(const p of futureLayouts.slice(0,last+1))panels.push({...p,games:p.slots.map(s=>assigned.get(s.id)??null)});
  for(let i=0;i<overflow.length;i+=20)panels.push({title:'확장 진열',games:overflow.slice(i,i+20)});
