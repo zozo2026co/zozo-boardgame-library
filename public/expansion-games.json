@@ -1102,5 +1102,17 @@
     "difficulty": "보통",
     "image": "",
     "description": "행복한바오밥의 스트림스 메트로. 기존 스트림스와 메트로와는 별개의 소장 게임입니다."
+  },
+  {
+    "id": "ticket-ride-10th",
+    "title": "티켓 투 라이드 10주년 기념판",
+    "english": "Ticket to Ride: 10th Anniversary Edition",
+    "size": "large",
+    "shape": "square",
+    "color": "#704139",
+    "category": "가족 전략",
+    "difficulty": "보통",
+    "image": "",
+    "description": "2014년 출시된 티켓 투 라이드 10주년 기념 독립판입니다. 북미 지도에서 같은 색의 기차 카드를 모아 노선을 연결하고 목적지 티켓을 완성합니다. 대형 지도와 개별 철제 틴케이스에 담긴 특별 디자인 기차가 포함됩니다. 기본판 없이 즐길 수 있습니다."
   }
 ]

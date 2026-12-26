@@ -234,7 +234,7 @@ test('제6폭 정리한 두 자리에는 등록된 대체 게임만 연결되고
 import {makeExpandedPanels} from '../src/data/expandedGallery.js';
 import {missingExpansion} from '../src/lib/expansion.js';
 const allExtraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
-const extraStock=allExtraStock.filter(g=>!['terraforming-mars-amazonis','streams-metro'].includes(g.id));
+const extraStock=allExtraStock.filter(g=>!['terraforming-mars-amazonis','streams-metro','ticket-ride-10th'].includes(g.id));
 test('승인한 추가 90종은 고피쉬 통합·네오픽스 제외 이후 220종, 제6폭 22종 및 제7~9폭 88종으로 배치',()=>{
  const clean=planCatalogCleanup(games,games).games;
  assert.equal(extraStock.length,90);assert.ok(isGameList(extraStock));
@@ -345,16 +345,26 @@ test('신규 지도 확장 및 기존 220종, 사진과 중복 방지 보존',()
  const clean=planCatalogCleanup(games,games).games;
  const original=[...clean,...missingExpansion(clean,extraStock)];
  const added=missingExpansion(original,allExtraStock);
- assert.equal(added.length,2);
- assert.deepEqual(added.map(g=>g.id),['terraforming-mars-amazonis','streams-metro']);
+ assert.equal(added.length,3);
+ assert.deepEqual(added.map(g=>g.id),['terraforming-mars-amazonis','streams-metro','ticket-ride-10th']);
  assert.ok(isGameList(allExtraStock));
  const all=[...original,...added];
  const panels=makeExpandedPanels(all);
- assert.equal(all.length,222);
- assert.equal(new Set(panels.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,222);
+ assert.equal(all.length,223);
+ assert.equal(new Set(panels.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,223);
  assert.equal(getOwnedExpansions('terraforming-mars',all).length,4);
  assert.equal(getOwnedBase(added[0].id,all).id,'terraforming-mars');
  assert.equal(all.filter(g=>g.id==='metro'||g.id==='streams').length,2);
  assert.equal(missingExpansion(all,allExtraStock).length,0);
  for(const name of ['200-games','chameleon'])assert.ok(fs.existsSync(new URL('../public/images/products/'+name+'.webp',import.meta.url)));
+});
+
+test('티켓 투 라이드 10주년 독립판은 기본판과 유럽판을 보존하며 제10폭에 대형 상자로 배치',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const all=[...clean,...missingExpansion(clean,allExtraStock)];
+ const anniversary=all.find(g=>g.id==='ticket-ride-10th');
+ assert.equal(anniversary.size,'large');assert.equal(anniversary.shape,'square');
+ assert.ok(all.some(g=>g.id==='ticket-ride'));assert.ok(all.some(g=>g.id==='ticket-europe'));
+ const panels=makeExpandedPanels(all);assert.equal(panels[9].games.some(g=>g.id===anniversary.id),true);
+ assert.deepEqual(panels.slice(0,9).map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,30,29]);
 });
