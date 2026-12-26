@@ -2,6 +2,7 @@
 export const boxImages={
   "ticket-ride-10th": {"image":"https://www.ludonauta.es/files/ludico/juegos-mesas/juego-mesa-ticket-to-ride-10th-anniversary-1860531305.jpg","url":"https://www.ludonauta.es/juegos-mesas/ticket-to-ride-10th-anniversary-2014","source":"Ludonauta · Ticket to Ride 10th Anniversary (2014) 제품 참고 사진"},
   "streams-metro": {"image":"https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5246f45b672cfa162047381bd69cf1cd.jpg","url":"https://www.happybaobab.com/product/%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%8A%A4-%EB%A9%94%ED%8A%B8%EB%A1%9C/297/","source":"행복한바오밥 공식 스트림스 메트로"},
+  "candidate-127": {"localImage":"images/products/buffalo-chess.webp","source":"사용자 제공 버펄로 체스 실물 사진 · Alex Randolph"},
   "candidate-81": {"localImage":"images/products/200-games.webp","source":"사용자 제공 200가지 게임 모음 실물 사진 · Schmidt Spiele"},
   "candidate-76": {"localImage":"images/products/chameleon.webp","source":"사용자 제공 카멜레온 실물 사진 · Educational Insights"},
   "candidate-3": {"image":"https://cdnfile.koreaboardgames.com/upload/thumb_20240421/%ED%85%8C%EB%9D%BC%ED%8F%AC%EB%B0%8D_%EB%A7%88%EC%8A%A4_%ED%99%95%EC%9E%A5___%EA%B0%9C%EC%B2%99%EA%B8%B0%EC%A7%80.jpg","url":"https://www.koreaboardgames.com/product/detail?prdCd=PD20240016672Z7M","source":"코리아보드게임즈 공식 한국어판 개척기지"},

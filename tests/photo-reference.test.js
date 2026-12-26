@@ -10,9 +10,10 @@ test('manual 10th anniversary entry uses the right edition, not the base game',(
  assert.equal(photo({id:'uuid',title:'티켓 투 라이드: 유럽 15주년'}),undefined);
 });
 test('four missing expansion references point to confirmed product sources',()=>{
- for(const id of ['candidate-138','candidate-32','candidate-153','candidate-127']){
+ for(const id of ['candidate-138','candidate-32','candidate-153']){
   const ref=photo({id});assert.ok(ref?.image?.startsWith('https://'));assert.ok(ref?.url?.startsWith('https://'));
  }
  assert.match(photo({id:'candidate-138'}).image,/image\.yes24\.com/);
  assert.match(photo({id:'candidate-32'}).image,/blueorangegames\.com/);
+ assert.equal(photo({id:'candidate-127'}).localImage,'images/products/buffalo-chess.webp');
 });
