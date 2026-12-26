@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {findBoxPhotoReference} from '../src/data/photoReference.js';
+import {boxImages} from '../src/data/boxImages.js';
+import {expansionBoxImages} from '../src/data/expansionBoxImages.js';
+const photo=game=>findBoxPhotoReference(game,boxImages,expansionBoxImages);
+test('manual 10th anniversary entry uses the right edition, not the base game',()=>{
+ assert.equal(photo({id:'uuid',title:'티켓 투 라이드 10주년 기념판'}),boxImages['ticket-ride-10th']);
+ assert.equal(photo({id:'uuid',title:'티켓투라이드',english:'Ticket to Ride'}),undefined);
+ assert.equal(photo({id:'uuid',title:'티켓 투 라이드: 유럽 15주년'}),undefined);
+});
+test('four missing expansion references point to confirmed product sources',()=>{
+ for(const id of ['candidate-138','candidate-32','candidate-153','candidate-127']){
+  const ref=photo({id});assert.ok(ref?.image?.startsWith('https://'));assert.ok(ref?.url?.startsWith('https://'));
+ }
+ assert.match(photo({id:'candidate-138'}).image,/image\.yes24\.com/);
+ assert.match(photo({id:'candidate-32'}).image,/blueorangegames\.com/);
+});

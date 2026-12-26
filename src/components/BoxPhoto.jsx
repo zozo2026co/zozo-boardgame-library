@@ -2,11 +2,12 @@ import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {boxImages} from '../data/boxImages.js';
 import {expansionBoxImages} from '../data/expansionBoxImages.js';
+import {findBoxPhotoReference} from '../data/photoReference.js';
 
 // Personal photo always wins; references stay in code so existing remote records
 // receive images without migrations or overwriting a user's photo.
 function useBoxPhoto(game){
- const reference=boxImages[game.id]||expansionBoxImages[game.id];
+ const reference=findBoxPhotoReference(game,boxImages,expansionBoxImages);
  const referenceUrl=reference?.localImage ? import.meta.env.BASE_URL+reference.localImage : reference?.image;
  const [failed,setFailed]=useState([]);
  const url=[game.image,referenceUrl].find(src=>src&&!failed.includes(src));

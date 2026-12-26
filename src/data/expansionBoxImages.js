@@ -181,9 +181,9 @@ export const expansionBoxImages={
     "source": "젬블로 보드게임- KIDIKIDI"
   },
   "candidate-32": {
-    "image": "https://shop.dkoutlet.com/media/catalog/product/cache/2/image/9df78eab33525d08d6e5fb8d27136e95/B/O/BOG03301_L.jpg",
-    "url": "https://www.dkclassroomoutlet.com/dr-microbe",
-    "source": "Dr Microbe - BOG03301 | Blue Orange Usa"
+    "image": "https://www.blueorangegames.com/webroot/img/games/slogan/5c78c97fb7a794a831bd50fafe46436c-Microbe-MainPic-364x384.jpg",
+    "url": "https://www.blueorangegames.com/games/dr-microbe",
+    "source": "Blue Orange Games 공식 제품 참고 이미지 (해외판)"
   },
   "candidate-107": {
     "image": "https://www.radartoys.com/cdn/shop/products/Dungeon_Busters_Card_Game_d8858718-02fc-4b1f-9923-e6055cd4a545.jpg?v=1546887387",
@@ -201,9 +201,9 @@ export const expansionBoxImages={
     "source": "Acheter Rythme and Boulet - Cocktail Games - Jeux de société - Le Passe Temps"
   },
   "candidate-153": {
-    "image": "https://cdn1.philibertnet.com/605936-thickbox_default/speech.jpg",
-    "url": "https://www.philibertnet.com/en/cocktail-games/10882-speech-3760052143823.html",
-    "source": "Buy Speech - Board Game - Cocktail games"
+    "image": "https://www.jeuxdenim.be/images/articles/606_1_large.jpg",
+    "url": "https://www.jeuxdenim.be/jeu-Speech",
+    "source": "Jeux de NIM · Cocktail Games 스피치 틴케이스 및 카드 (해외판)"
   },
   "candidate-75": {
     "image": "https://down-br.img.susercontent.com/file/bfd84793644e1c25fa138b01f07d8a12",
@@ -316,9 +316,9 @@ export const expansionBoxImages={
     "source": "Dead Man's Draw Card Game | Board Game Bandit"
   },
   "candidate-138": {
-    "image": "https://monopoliswonder.com/sites/default/files/Coyote.png",
-    "url": "https://monopoliswonder.com/kids-games/coyote-board-game",
-    "source": "Coyote Board Game | Monopolis - Toko Board Games"
+    "image": "https://image.yes24.com/momo/TopCate67/MidCate02/6614759.jpg",
+    "url": "https://www.yes24.com/Product/Goods/1412046",
+    "source": "YES24 · 코리아보드게임즈 코요테 구판 제품 이미지"
   },
   "candidate-126": {
     "image": "https://store.czechgames.com/cdn/shop/files/frankszoo.webp?v=1753196888&width=1445",
@@ -371,9 +371,9 @@ export const expansionBoxImages={
     "source": "Penguin | The Dice Tower"
   },
   "candidate-127": {
-    "image": "https://cdn1.philibertnet.com/713269-thickbox_default/buffalo-chess.jpg",
-    "url": "https://www.philibertnet.com/fr/playte/150950-buffalo-chess-8809493620687.html",
-    "source": "Acheter Buffalo Chess - Playte - Jeux de société"
+    "image": "https://popcontr2632.cdn-nhncommerce.com/data/goods/19/03/19/64752/64752_detail_039.jpg",
+    "url": "https://popcone.co.kr/goods/goods_view.php?goodsNo=64752",
+    "source": "팝콘에듀 · 버펄로 체스 엘보드 주황 판본 참고"
   },
   "candidate-76": {
     "image": "https://kubekings.fr/46807-large_default/recent-toys-chameleon-jeu-de-societe.jpg",
