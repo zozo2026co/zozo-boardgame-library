@@ -233,7 +233,8 @@ test('제6폭 정리한 두 자리에는 등록된 대체 게임만 연결되고
 
 import {makeExpandedPanels} from '../src/data/expandedGallery.js';
 import {missingExpansion} from '../src/lib/expansion.js';
-const extraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+const allExtraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+const extraStock=allExtraStock.filter(g=>!['terraforming-mars-amazonis','streams-metro'].includes(g.id));
 test('승인한 추가 90종은 고피쉬 통합·네오픽스 제외 이후 220종, 제6폭 22종 및 제7~9폭 88종으로 배치',()=>{
  const clean=planCatalogCleanup(games,games).games;
  assert.equal(extraStock.length,90);assert.ok(isGameList(extraStock));
@@ -338,4 +339,22 @@ test('추가 명칭 정정과 사용자 블랙 스완 실물 사진',()=>{
  assert.equal(correctedStockTitle({id:'forbidden-city',title:'자금성',english:'Forbidden City'}).english,'Gùgōng');
  assert.equal(correctedStockTitle({id:'candidate-41',title:'플라잉 팬케이크',english:''}).english,'Yummy Yummy Pancake');
  assert.ok(fs.existsSync(new URL('../public/images/products/black-swan.webp',import.meta.url)));
+});
+
+test('신규 지도 확장 및 기존 220종, 사진과 중복 방지 보존',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const original=[...clean,...missingExpansion(clean,extraStock)];
+ const added=missingExpansion(original,allExtraStock);
+ assert.equal(added.length,2);
+ assert.deepEqual(added.map(g=>g.id),['terraforming-mars-amazonis','streams-metro']);
+ assert.ok(isGameList(allExtraStock));
+ const all=[...original,...added];
+ const panels=makeExpandedPanels(all);
+ assert.equal(all.length,222);
+ assert.equal(new Set(panels.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,222);
+ assert.equal(getOwnedExpansions('terraforming-mars',all).length,4);
+ assert.equal(getOwnedBase(added[0].id,all).id,'terraforming-mars');
+ assert.equal(all.filter(g=>g.id==='metro'||g.id==='streams').length,2);
+ assert.equal(missingExpansion(all,allExtraStock).length,0);
+ for(const name of ['200-games','chameleon'])assert.ok(fs.existsSync(new URL('../public/images/products/'+name+'.webp',import.meta.url)));
 });

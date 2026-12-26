@@ -1078,5 +1078,29 @@
     "difficulty": "보통",
     "image": "",
     "description": "소장 목록 추가 항목입니다. 분류와 난이도는 임시 분류이며, 상세 규칙 및 실물 사진은 확인 후 보완합니다."
+  },
+  {
+    "id": "terraforming-mars-amazonis",
+    "title": "테라포밍 마스: 아마조니스 & 보레알리스",
+    "english": "Terraforming Mars: Amazonis & Vastitas",
+    "size": "medium",
+    "shape": "rectangle",
+    "color": "#a4453d",
+    "category": "심화 전략",
+    "difficulty": "어려움",
+    "image": "",
+    "description": "테라포밍 마스 본판에 사용하는 양면 지도 확장입니다. 대형 아마조니스 지도와 보레알리스 지도 중 하나를 골라 새로운 배치 보너스와 업적·기업상으로 플레이합니다. 본판이 필요합니다."
+  },
+  {
+    "id": "streams-metro",
+    "title": "스트림스 메트로",
+    "english": "Streams Metro",
+    "size": "medium",
+    "shape": "rectangle",
+    "color": "#517d83",
+    "category": "가족 전략",
+    "difficulty": "보통",
+    "image": "",
+    "description": "행복한바오밥의 스트림스 메트로. 기존 스트림스와 메트로와는 별개의 소장 게임입니다."
   }
 ]

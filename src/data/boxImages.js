@@ -1,5 +1,10 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
+  "streams-metro": {"image":"https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5246f45b672cfa162047381bd69cf1cd.jpg","url":"https://www.happybaobab.com/product/%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%8A%A4-%EB%A9%94%ED%8A%B8%EB%A1%9C/297/","source":"행복한바오밥 공식 스트림스 메트로"},
+  "candidate-81": {"localImage":"images/products/200-games.webp","source":"사용자 제공 200가지 게임 모음 실물 사진 · Schmidt Spiele"},
+  "candidate-76": {"localImage":"images/products/chameleon.webp","source":"사용자 제공 카멜레온 실물 사진 · Educational Insights"},
+  "candidate-3": {"image":"https://cdnfile.koreaboardgames.com/upload/thumb_20240421/%ED%85%8C%EB%9D%BC%ED%8F%AC%EB%B0%8D_%EB%A7%88%EC%8A%A4_%ED%99%95%EC%9E%A5___%EA%B0%9C%EC%B2%99%EA%B8%B0%EC%A7%80.jpg","url":"https://www.koreaboardgames.com/product/detail?prdCd=PD20240016672Z7M","source":"코리아보드게임즈 공식 한국어판 개척기지"},
+  "terraforming-mars-amazonis": {"image":"https://cdnfile.koreaboardgames.com/upload/2024-10-16/IEDDSSFOsL99a6cROfDV.webp","url":"https://www.koreaboardgames.com/product/detail?prdCd=PD2024002822THWG","source":"코리아보드게임즈 공식 한국어판 아마조니스 & 보레알리스"},
   "candidate-154": {"localImage":"images/products/ice-cream.webp","source":"사용자 제공 아이스크림 실물 사진"},
   "candidate-102": {"localImage":"images/products/ruby-gloom.webp","source":"사용자 제공 루비 글룸 실물 사진"},
   "candidate-147": {"localImage":"images/products/you-too-me-too.webp","source":"사용자 제공 너도? 나도! 실물 사진"},
