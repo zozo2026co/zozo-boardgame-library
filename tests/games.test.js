@@ -304,3 +304,31 @@ test('확장 제품 사진은 실제 추가 목록의 ID와 HTTPS 출처를 사�
  for(const [id,photo] of Object.entries(expansionBoxImages)){assert.ok(ids.has(id));assert.ok(photo.image.startsWith('https://'));assert.ok(photo.url.startsWith('https://'));assert.ok(photo.source);}
  assert.equal(Object.keys(expansionBoxImages).length,77);
 });
+
+import {correctedStockTitle} from '../src/lib/catalogTitles.js';
+import {getOwnedExpansions,getOwnedBase} from '../src/data/gameSeries.js';
+test('기존 원격 제목만 정정하고 개인 수정/사진은 보존',()=>{
+ for(const [id,old,title] of [['candidate-51','헌터 앤 개더러','사냥꾼과 채집가'],['candidate-60','인 더 이어 오브 더 드래곤','진년']]){
+  const item={...extraStock.find(g=>g.id===id),title:old,image:'my-photo',description:'내 기록'};
+  assert.deepEqual(correctedStockTitle(item),{...item,title});
+  const custom={...item,title:'나의 판본'};
+  assert.equal(correctedStockTitle(custom),custom);
+ }
+});
+test('격동 상자는 투어 코리아 위에 지지되고 220종의 배치를 유지',()=>{
+ const all=[...planCatalogCleanup(games,games).games,...extraStock];
+ const panels=makeExpandedPanels(all);
+ const placements=panels[6].placements;
+ const top=placements.find(p=>p.game.id==='candidate-2'),bottom=placements.find(p=>p.game.id==='candidate-33');
+ assert.ok(Math.abs(top.y+top.h-bottom.y)<=1.01);
+ assert.ok(top.x>=bottom.x&&top.x+top.w<=bottom.x+bottom.w);
+ assert.equal(panels.flatMap(p=>p.games.filter(Boolean)).length,220);
+});
+test('본판과 보유 확장판 링크는 삭제된 소장 정보를 되살리지 않음',()=>{
+ const all=[...games,...extraStock];
+ assert.deepEqual(getOwnedExpansions('haenyeo',all).map(g=>g.id),['candidate-42']);
+ assert.deepEqual(getOwnedExpansions('terraforming-mars',all).map(g=>g.id),['candidate-88','candidate-3','candidate-2']);
+ assert.equal(getOwnedBase('candidate-2',all).id,'terraforming-mars');
+ assert.equal(getOwnedBase('candidate-2',all.filter(g=>g.id!=='terraforming-mars')),null);
+ assert.equal(getOwnedExpansions('terraforming-mars',all.filter(g=>g.id!=='candidate-2')).length,2);
+});

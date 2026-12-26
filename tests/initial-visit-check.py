@@ -53,6 +53,21 @@ with sync_playwright() as p:
       }
       return {checked:entries.length,loaded:loaded.length,unavailable,missing};
     }"""))
+    # Verify series navigation and corrected title actually render in the SPA.
+    page.goto('http://127.0.0.1:4173/#/games/terraforming-mars')
+    expect(page.get_by_role('heading',name='보유 확장판 (3)')).to_be_visible(timeout=60000)
+    page.get_by_role('link',name='테라포밍 마스: 격동',exact=True).click()
+    expect(page.get_by_role('heading',name='테라포밍 마스: 격동',exact=True)).to_be_visible()
+    expect(page.locator('.game-series').get_by_role('link',name='테라포밍 마스',exact=True)).to_be_visible()
+    page.goto('http://127.0.0.1:4173/#/games/haenyeo')
+    expect(page.get_by_role('heading',name='보유 확장판 (1)')).to_be_visible(timeout=60000)
+    page.goto('http://127.0.0.1:4173/#/games/candidate-51')
+    expect(page.get_by_role('heading',name='사냥꾼과 채집가',exact=True)).to_be_visible(timeout=60000)
+    expect(page.locator('.detail-english')).to_have_text('Jäger und Sammler')
+    page.goto('http://127.0.0.1:4173/#/games/candidate-60')
+    expect(page.get_by_role('heading',name='진년',exact=True)).to_be_visible(timeout=60000)
+    expect(page.locator('.detail-english')).to_have_text('In the Year of the Dragon')
+    print('PASS: corrected Korean titles and owned expansion links.')
     context.close()
     browser.close()
     print('PASS: fresh real Supabase guest automatically sees 220 games and panels 1–9; reload preserves the collection.')

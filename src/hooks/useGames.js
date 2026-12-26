@@ -1,3 +1,4 @@
+import {correctedStockTitle} from '../lib/catalogTitles.js';
 import {fetchExpansion,missingExpansion} from '../lib/expansion.js';
 import {useCallback,useEffect,useState} from 'react';
 import {STORAGE_KEY,CATALOG_VERSION_KEY,CATALOG_VERSION,mergeNewSamples,isGameList,upsertGame,removeGame,validateGame} from '../lib/games.js';
@@ -35,6 +36,8 @@ export function useGames(){
     data=await response.json();
    }
    if(!isGameList(data)) throw new Error('저장한 데이터 형식이 올바르지 않습니다.');
+   const corrected=data.map(correctedStockTitle);
+   if(!ignore()&&corrected.some((g,i)=>g!==data[i])){localStorage.setItem(STORAGE_KEY,JSON.stringify(corrected));data=corrected;}
    if(!ignore()){if(saved===null){try{localStorage.setItem(CATALOG_VERSION_KEY,CATALOG_VERSION)}catch{}}setGames(data);setStatus('ready');}
   }catch(e){if(!ignore()){setError(e.message||'게임 목록을 불러오지 못했습니다.');setStatus('error');}}
  },[]);

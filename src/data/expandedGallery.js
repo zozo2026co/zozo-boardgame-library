@@ -57,10 +57,18 @@ export function makeExpandedPanels(games){
    if(i<0)continue;
    if(available[i].size!==slot.size||getBoxShape(available[i])!==slot.shape)continue;
    const game=available.splice(i,1)[0];
-   const geometry=rectOf(slot.art);
+   let art=slot.art;
+   const geometry=rectOf(art);
+   // Pictionary was transferred to the fixed sixth panel. Rest Turmoil on the
+   // Tour Korea box instead of preserving its now unsupported original position.
+   if(slot.id==='candidate-2'&&!placements.some(p=>p.game.id==='candidate-39')){
+    const support=placements.find(p=>p.game.id==='candidate-33');
+    geometry.y=(support?.y??37.109375*H/100)-geometry.h+1;
+    art={...art,style:{...art.style,top:geometry.y/H*100+'%'}};
+   }
    // Updated palette/template uses the user's selected art; exact approved crops otherwise.
    const customized=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor&&game.boxColor!=='original');
-   placements.push({game,...(customized?fit(game,geometry):geometry),art:customized?null:slot.art});
+   placements.push({game,...(customized?fit(game,geometry):geometry),art:customized?null:art});
   }
   // Fill the gaps left by the two known transfers or subsequent deletions only if a new box fits
   // without shrinking its actual size or overlapping another approved slot.
@@ -68,7 +76,7 @@ export function makeExpandedPanels(games){
   const empty=design.boxes.filter(s=>!placements.some(p=>p.art===s.art||p.game.id===s.id||normalized(p.game.title)===normalized(s.title)));
   for(const slot of empty){
    const geometry=rectOf(slot.art);
-   const i=available.findIndex(g=>{const d=dimensions(g);return !filled.has(g.id)&&!curatedIds.has(g.id)&&!curatedTitles.has(normalized(g.title))&&d.w<=geometry.w&&d.h<=geometry.h});
+   const i=available.findIndex(g=>{const d=dimensions(g);return !filled.has(g.id)&&!curatedIds.has(g.id)&&!curatedTitles.has(normalized(g.title))&&d.w<=geometry.w&&d.h<=geometry.h&&!placements.some(p=>p.x<geometry.x+geometry.w&&p.x+p.w>geometry.x&&p.y<geometry.y+geometry.h&&p.y+p.h>geometry.y)});
    if(i<0)continue;
    const game=available.splice(i,1)[0];
    const d=dimensions(game);

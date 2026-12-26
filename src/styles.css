@@ -31,3 +31,10 @@
 .mini-cover:has(img){background:#fff}
 .mini-cover img{object-fit:contain}
 .mini-cover .photo-placeholder{font-size:.65rem;color:inherit;text-align:center;line-height:1.3;padding:3px}
+
+.game-series{margin-top:20px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.game-series h2{font-size:1.03rem;margin-bottom:9px}
+.game-series ul{padding-left:1.25rem;margin:0}
+.game-series li{margin:6px 0}
+.game-series a{color:var(--green);text-decoration:underline;text-underline-offset:3px;word-break:keep-all}
+.game-series small{display:block;color:var(--muted);font-size:.78rem}

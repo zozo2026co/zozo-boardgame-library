@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useState} from 'react';
 import {fetchExpansion,missingExpansion,applyExpansionOnce,expansionMarkerKey} from '../lib/expansion.js';
 import {planCatalogCleanup} from '../lib/catalogCleanup.js';
+import {correctedStockTitle} from '../lib/catalogTitles.js';
 import {createGameRepository} from '../lib/supabaseGames.js';
 import {isGameList,validateGame,upsertGame,removeGame} from '../lib/games.js';
 
@@ -46,6 +47,14 @@ export function useRemoteGames(){
     const ownerId=await repo.ownerId();
     next=await applyExpansionOnce({repository:repo,ownerId,current:next,initial,extra,storage:localStorage});
    }catch(e){console.warn('추가 소장 목록 자동 반영 실패; 목록에서 다시 가져올 수 있습니다.',e.message);}
+   // Match exact stock title and remote JSON; do not overwrite user edits.
+   for(const game of next){
+    const corrected=correctedStockTitle(game);
+    if(corrected!==game){
+     try{if(await repo.updateStock(game,corrected))next=next.map(g=>g.id===game.id?corrected:g);}
+     catch(e){console.warn('기본 게임 제목 갱신 실패',e.message);}
+    }
+   }
    if(!ignore()){setGames(next);setStatus('ready');}
   }catch(e){if(!ignore()){setError(e.message||'원격 요청에 실패했습니다.');setStatus('error');}}
  },[]);
