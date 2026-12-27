@@ -79,7 +79,8 @@ export const additionalDetails={
  "candidate-81":{"players":"게임별 상이","age":"게임별 상이","duration":"게임별 상이","rules":["체스·주사위·도미노 등 수록된 놀이 중 한 가지를 선택합니다.","선택한 놀이에 맞춰 게임판과 말, 카드 또는 주사위를 준비합니다.","해당 놀이의 개별 규칙 및 종료 조건으로 승자를 결정합니다."],"sources":[{"label":"규칙·제품 정보 출처","url":"https://www.schmidtspiele.de/details/produkt/spiele-klassiker.html"}],"note":"사용자 실물 사진의 200가지 게임 모음이며, 제조사 최신 모음집 안내는 참고용입니다. 수록된 개별 게임 설명서는 소장판 기준으로 확인이 필요합니다."},
  "candidate-102":{"players":"2~5명","age":"판본 확인","duration":"약 30분","rules":["각자 카드를 여섯 장씩 놓고 낮은 숫자의 합을 만들도록 준비합니다.","카드를 뽑고 기존 카드를 교환하거나 교체하며 자신의 배열을 개선합니다.","라운드가 끝나면 여섯 장의 합을 비교하여 가장 낮은 점수를 겨룹니다."],"sources":[{"label":"규칙·제품 정보 출처","url":"https://boardgamegeek.com/boardgame/39534"},{"label":"규칙·제품 정보 출처","url":"https://boardgamegeek.com/boardgameversion/255766/english-edition"}],"note":"루비 글룸은 Paper Safari의 최초 출시판으로 확인했습니다. 판본별 세부 규칙은 소장 설명서를 확인하세요."},
  "candidate-155":{"players":"2~4명","age":"판본 확인","duration":"판본 확인","rules":["카드를 받은 뒤 차례마다 한 장 또는 규칙에 맞는 같은 숫자 등의 카드 조합을 냅니다.","중앙에 카드가 일곱 장이 되면 마지막 카드를 낸 사람이 그 카드들을 모두 가져갑니다.","4인 게임은 마주 앉은 플레이어끼리 팀을 이루며 가져간 카드와 특수 카드의 점수를 계산합니다."],"sources":[{"label":"규칙·제품 정보 출처","url":"https://www.rulespal.com/black-swan-2012/rulebook"},{"label":"규칙·제품 정보 출처","url":"https://boardgamegeek.com/boardgame/132598/black-swan"}],"note":"2012년 Gary Kim 판의 룰북 참고."},
- "candidate-156":{"players":"판본 확인","age":"판본 확인","duration":"판본 확인","rules":["선물 카드를 마련하고 차례에 선물을 주고받습니다.","상대가 좋은 선물을 줄지 나쁜 선물을 줄지 추측하며 선택합니다.","게임이 끝나면 받은 선물의 점수를 계산해 가장 높은 점수를 얻은 사람이 이깁니다."],"sources":[{"label":"규칙·제품 정보 출처","url":"https://www.kbmaeil.com/article/202003230274386"},{"label":"규칙·제품 정보 출처","url":"https://www.yes24.com/product/goods/12771635"}],"note":"보약게임 '선물입니다' 소개에 따른 요약이며 구체적인 카드 처리 규칙은 소장 설명서 확인이 필요합니다."}
+ "candidate-156":{"players":"판본 확인","age":"판본 확인","duration":"판본 확인","rules":["선물 카드를 마련하고 차례에 선물을 주고받습니다.","상대가 좋은 선물을 줄지 나쁜 선물을 줄지 추측하며 선택합니다.","게임이 끝나면 받은 선물의 점수를 계산해 가장 높은 점수를 얻은 사람이 이깁니다."],"sources":[{"label":"규칙·제품 정보 출처","url":"https://www.kbmaeil.com/article/202003230274386"},{"label":"규칙·제품 정보 출처","url":"https://www.yes24.com/product/goods/12771635"}],"note":"보약게임 '선물입니다' 소개에 따른 요약이며 구체적인 카드 처리 규칙은 소장 설명서 확인이 필요합니다."},
+ "candidate-33":{"players":"2~5명","age":"6세 이상","duration":"30분","rules":["시계·신발·김밥·돈을 각각 3개씩 받아 서울에서 출발합니다. 주사위를 굴려 이동하며 관광지 카드를 모으고 이벤트를 해결합니다.","아이템을 지불할 수 없으면 현재 단계의 첫 휴게소로 돌아가 아이템을 초기화합니다. 마지막 미션에서 주사위 대결 3회를 모두 이기면 제주도에 도착합니다(도전자는 동점도 승리).","누군가 제주도에 도착하면 종료됩니다. 순위별 40·30·20·10·0점, 관광지 카드 1장당 4점(같은 종류 5장 이상 또는 5종류 보유 시 보너스 10점), 아이템 5개당 1점을 합산합니다. 최고점 승리, 동점이면 관광지 카드 수, 그다음 아이템 수를 비교합니다."],"sources":[{"label":"2006년 출시 소개","url":"https://game.donga.com/29387/"}],"note":"사용자 제공 2006년 소장판 실물 설명서 및 상자 기준. 플레이오프 제작, 문화관광부 2005 게임공모전 대상. 관광지 카드 40장·이벤트 카드 30장."}
 };
 // Verified metadata only; no invented rules.
 export const pendingDetails={
@@ -94,24 +95,6 @@ export const pendingDetails={
       {
         "label": "제품 정보 출처",
         "url": "https://www.khan.co.kr/article/200512221504081"
-      }
-    ]
-  },
-  "candidate-33": {
-    "players": "확인 중",
-    "age": "6세 이상",
-    "duration": "20~40분",
-    "note": "주사위를 굴려 서울에서 제주까지 관광지를 여행하는 게임입니다. 현대판 소장 설명서에서 승리 조건을 확인해야 합니다.",
-    "rules": [],
-    "pending": true,
-    "sources": [
-      {
-        "label": "제품 정보 출처",
-        "url": "https://game.donga.com/29387/"
-      },
-      {
-        "label": "제품 정보 출처",
-        "url": "https://www.kocca.kr/knowledge/research/__icsFiles/afieldfile/2010/05/02/69842.pdf#page=219"
       }
     ]
   },
@@ -133,7 +116,7 @@ export const pendingDetails={
     "players": "2~4명",
     "age": "7세 이상",
     "duration": "15~30분",
-    "note": "사용자 제공 미니글 낚시왕 블랙버전 상자에 표시된 사양입니다. 2005년판 공개 자료와 인원·연령이 달라 소장판 룰북이 필요합니다.",
+    "note": "사용자 제공 2009년 7월 제조 미니글 낚시왕 상자 기준(나무하나 제작, Kano Kim 디자인). 그물로 물고기를 잡아 시장에 팔고 가장 많은 점수를 얻는 사람이 승리합니다. 한 사람이 판매할 수 있는 물고기는 3종류뿐이며 다른 종류는 감점 대상입니다. 그물 사용 및 판매 순서와 정확한 점수 계산은 설명서 확인이 필요합니다.",
     "rules": [],
     "pending": true,
     "sources": [
