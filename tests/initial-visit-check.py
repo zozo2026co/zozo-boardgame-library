@@ -38,6 +38,12 @@ with sync_playwright() as p:
         page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
     page.get_by_role('button',name='제9폭 매화 문방').click()
     expect(page.locator('[data-game="ticket-ride-10th"]')).to_be_visible()
+    for width,height in [(1440,900),(390,844)]:
+        page.set_viewport_size({'width':width,'height':height})
+        label=page.locator('[data-game="candidate-76"] .standing-title')
+        expect(label).to_have_text('카멜레온')
+        assert label.evaluate("e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1 && e.scrollWidth<=e.clientWidth+1}")
+    page.set_viewport_size({'width':1440,'height':900})
     page.reload()
     try:
         expect(page.locator('.gallery-title span')).to_have_text(re.compile(r"222\s*종의 소장품"), timeout=60000)

@@ -47,3 +47,6 @@
 .draft-box[data-panel="황갈빛 연화 청자"] .standing-art{clip-path:polygon(1% 14%,10% 2%,90% 2%,99% 14%,99% 97%,96% 99%,4% 99%,1% 97%)}
 .draft-box[data-game="candidate-32"] .standing-title{width:84%;max-width:84%;font-size:clamp(4.3px,9.2cqw,15px);padding:2% 1%}
 .draft-box[data-game="candidate-32"] .compact-title-line{white-space:nowrap;word-break:keep-all}
+
+/* Four-syllable title: keep the word together without hiding the painted motif. */
+.draft-box[data-game="candidate-76"] .standing-title{width:max-content;max-width:80%;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;padding:2% 3%}
