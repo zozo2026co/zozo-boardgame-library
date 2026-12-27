@@ -168,9 +168,8 @@ export const boxImages={
     "source": "쿼클 보드게임 6세이상 2-4인 타일 전략 : 공간27몰 | 유아동 보드게임·퍼즐"
   },
   "catan": {
-    "image": "https://cdn.011st.com/11dims/resize/600x600/quality/75/11src/cat/25/2/2/5/0/1/3/mxzoc/469225013_1.jpg",
-    "url": "https://catalog.11st.co.kr/pc/469225013",
-    "source": "코리아보드게임즈 카탄 한국어 기본판 제품 참고 사진"
+    "localImage": "images/products/catan.webp",
+    "source": "사용자 제공 카탄 실물 사진 · The Settlers of Catan 영문 구판 (Mayfair Games, 483)"
   },
   "dekalko": {
     "image": "https://www.gaminglib.com/cdn/shop/products/dekalko-320138.jpg?v=1753955114&width=500",

@@ -17,3 +17,9 @@ test('four missing expansion references point to confirmed product sources',()=>
  assert.match(photo({id:'candidate-32'}).image,/blueorangegames\.com/);
  assert.equal(photo({id:'candidate-127'}).localImage,'images/products/buffalo-chess.webp');
 });
+
+test('Catan uses the owner-provided English edition photo, not the Korean edition',()=>{
+ assert.equal(photo({id:'catan'}).localImage,'images/products/catan.webp');
+ assert.match(photo({id:'catan'}).source,/The Settlers of Catan/);
+ assert.notEqual(photo({id:'catan-junior'}).localImage,'images/products/catan.webp');
+});

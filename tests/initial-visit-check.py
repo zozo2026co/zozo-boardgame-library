@@ -67,6 +67,10 @@ with sync_playwright() as p:
       }
       return {checked:entries.length,loaded:loaded.length,unavailable,missing};
     }"""))
+    page.goto('http://127.0.0.1:4173/#/games/catan')
+    expect(page.get_by_role('heading',name='카탄',exact=True)).to_be_visible(timeout=60000)
+    expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/catan\.webp$'))
+    page.wait_for_function("document.querySelector('.product-box-image').naturalWidth === 1536")
     page.goto('http://127.0.0.1:4173/#/games/trans-europa')
     expect(page.get_by_role('heading',name='트렌스 유로파',exact=True)).to_be_visible(timeout=60000)
     expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/trans-europa\.webp$'))
