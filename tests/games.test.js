@@ -55,7 +55,7 @@ test('v1.6~1.7의 기존 수정·삭제를 유지하며 이후 88종 추가',()=
 
 test('v1.8 저장 데이터에서 66종만 추가하고 기존 편집·삭제를 유지',()=>{const saved=games.slice(1,66).map(g=>({...g,title:g.title+' 보유판'}));const merged=mergeNewSamples(saved,games,'4');assert.equal(merged.length,131);assert.equal(merged[0].title,saved[0].title);assert.equal(mergeNewSamples(merged,games,'5').length,131);assert.ok(!merged.some(g=>g.id===games[0].id));assert.ok(merged.some(g=>g.id==='gofish-hanja-1'));assert.ok(merged.some(g=>g.id==='gofish-hanja-2'));});
 test('딕싯과 기념일 확장은 인접 배치되고 첫 폭 매직 폴드와 중복되지 않는다',()=>{const p=makePanels(games);assert.ok(p[0].games.some(g=>g.id==='magic-fold'));const i=p[4].games.findIndex(g=>g.id==='dixit');assert.equal(p[4].games[i+1].id,'dixit-anniversary');assert.equal(p.flatMap(x=>x.games).filter(g=>g?.id==='dixit').length,1);});
-test('추가 기본 목록 상세는 3개 요약 규칙과 출처를 가지며 미확인 판본은 구분한다',()=>{for(const g of games.slice(66)){const info=getGameDetails(g.id);if(!info)continue;assert.equal(info.rules.length,3);assert.ok(info.sources.every(s=>s.url.startsWith('https://')));}assert.equal(getGameDetails('up-and-down'),null);assert.equal(getPendingDetails('akkilantis').pending,true);});
+test('추가 기본 목록 상세는 3개 요약 규칙과 출처를 가지며 미확인 판본은 구분한다',()=>{for(const g of games.slice(66)){const info=getGameDetails(g.id);if(!info)continue;assert.equal(info.rules.length,3);assert.ok(info.sources.every(s=>s.url.startsWith('https://')));}assert.equal(getGameDetails('up-and-down').rules.length,3);assert.equal(getPendingDetails('up-and-down'),null);assert.equal(getPendingDetails('akkilantis').pending,true);});
 
 import {makeBackup,parseBackup,mergeBackup,summarizeBackup} from '../src/lib/backup.js';
 test('백업 JSON 왕복 시 등록 데이터와 사진을 보존한다',()=>{
@@ -399,7 +399,7 @@ test('222종: 제9폭 티켓 10주년판, 인접 동일 색상 없음, 원본 6�
  assert.equal(makeExpandedPanels(manual)[8].placements.find(p=>p.game.id==='manual-anniversary').visualGame.shape,'square');
 });
 
-test('전체 기본 소장 자료 229종 중 219종에 규칙 요약이 있으며 나머지 10종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;assert.equal(all.length,229);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,10);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','up-and-down','rummikub-disney','candidate-42','candidate-90','candidate-59','candidate-150','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
+test('전체 기본 소장 자료 229종 중 221종에 규칙 요약이 있으며 나머지 8종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;assert.equal(all.length,229);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,8);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','candidate-42','candidate-90','candidate-59','candidate-150','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
 
 test('투어 코리아 소장판의 정확한 인원·시간·채점 조건',()=>{const d=getGameDetails('candidate-33');assert.equal(d.players,'2~5명');assert.equal(d.duration,'30분');assert.equal(d.age,'6세 이상');assert.equal(getPendingDetails('candidate-33'),null);assert.match(d.rules[2],/40·30·20·10·0점/);});
 
@@ -426,4 +426,50 @@ test('기존 컬렉션에 누락 7종만 한번 추가하고 삭제·사용자 �
  assert.equal(result.length,228);assert.equal(result.find(g=>g.id===manual.id).description,'내 기록');assert.ok(!result.some(g=>g.id===initial[0].id));
  assert.equal(store.get(recoveredCatalogMarkerKey('test')),'1');
  db=db.filter(g=>g.id!=='notre-dame');assert.equal((await applyRecoveredCatalogOnce({...options,current:db})).length,227);
+});
+
+
+import {phaseOneIntroductions,phaseOneDetailUpdates,getGameIntroduction,getReferenceEnglish} from '../src/data/phaseOneCatalog.js';
+
+test('제1~6폭 132종 전체의 소개, 사진 참조, 규칙 및 기본 사양을 점검한다',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;
+ const panels=makeExpandedPanels(all).slice(0,6);
+ const first=panels.flatMap(p=>p.games.filter(Boolean));
+ assert.deepEqual(panels.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22]);
+ assert.equal(new Set(first.map(g=>g.id)).size,132);
+ assert.deepEqual(panels.map(p=>p.games.filter(g=>g&&getGameIntroduction(g)!==g.description).length),[1,0,0,22,21,21]);
+ assert.equal(Object.keys(phaseOneIntroductions).length,65);
+ for(const g of first){
+  assert.ok(getGameIntroduction(g));
+  assert.doesNotMatch(getGameIntroduction(g),/소장 목록 (추가 항목|에 등록된 게임)/);
+  assert.ok(getReferenceEnglish(g),g.id);
+  const photo=boxImages[g.id]||expansionBoxImages[g.id];
+  assert.ok(photo||g.image,g.id);
+  if(photo?.localImage)assert.ok(fs.existsSync(new URL('../public/'+photo.localImage,import.meta.url)));
+  const detail=getGameDetails(g.id,g)||getPendingDetails(g.id);
+  assert.ok(detail?.players&&detail?.age&&detail?.duration&&detail.sources.length,g.id);
+  assert.ok(detail.sources.every(s=>s.url.startsWith('https://')));
+ }
+ const pending=first.filter(g=>!getGameDetails(g.id,g));
+ assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis']);
+ assert.ok(pending.every(g=>getPendingDetails(g.id).pending&&getPendingDetails(g.id).rules.length===0));
+ assert.equal(Object.keys(phaseOneDetailUpdates).length,24);
+ for(const id of Object.keys(phaseOneDetailUpdates)){
+  assert.ok(first.some(g=>g.id===id),id);
+  const d=getGameDetails(id);
+  for(const k of ['players','age','duration'])assert.match(d[k],/\d/,id+' '+k);
+ }
+ const travel=first.find(g=>g.id==='candidate-135');
+ assert.equal(getReferenceEnglish(travel),'Itchy Feet: The Travel Game');
+ assert.equal(filterGames(first,{query:'Itchy Feet'})[0].id,travel.id);
+ assert.equal(getGameIntroduction({...travel,description:'나의 소장 메모'}),'나의 소장 메모');
+ assert.equal(getReferenceEnglish({...travel,english:'My edition title'}),'My edition title');
+ assert.equal(getGameDetails('burgundy').players,'1~4명');
+ assert.equal(getGameDetails('up-and-down').publisher,'Ravensburger');
+ const disney=getGameDetails('rummikub-disney');
+ assert.equal(disney.players,'2~4명');assert.equal(disney.age,'4세 이상');
+ assert.match(disney.rules[0],/두 장씩/);assert.match(disney.rules[1],/조커/);assert.match(disney.rules[2],/세 장 이상/);
+ assert.ok(fs.existsSync(new URL('../public/'+disney.evidenceImage,import.meta.url)));
+ assert.equal(getPendingDetails('rummikub-disney'),null);
 });

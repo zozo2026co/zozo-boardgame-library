@@ -96,6 +96,20 @@ with sync_playwright() as p:
     expect(page.get_by_text('약 30분',exact=True)).to_be_visible()
     page.goto('http://127.0.0.1:4173/#/games/candidate-25')
     expect(page.get_by_role('heading',name='간단한 룰')).to_be_visible(timeout=60000)
+    # Phase 1: approved reference text must also appear for existing stock records.
+    for gid, intro in [('magic-fold','마법 양탄자'),('princes-florence','르네상스'),('candidate-135','여권과 물건 카드'),('up-and-down','두더지'),('rummikub-disney','디즈니 캐릭터')]:
+        page.goto('http://127.0.0.1:4173/#/games/'+gid)
+        expect(page.locator('.description')).to_contain_text(intro,timeout=60000)
+        expect(page.locator('.rule-steps li')).to_have_count(3)
+    page.goto('http://127.0.0.1:4173/#/games/candidate-135')
+    expect(page.locator('.detail-english')).to_have_text('Itchy Feet: The Travel Game')
+    page.goto('http://127.0.0.1:4173/#/games/akkilantis')
+    expect(page.get_by_text('소장판 설명서 확인 후 작성할 예정입니다.',exact=True)).to_be_visible(timeout=60000)
+    expect(page.locator('.rule-steps li')).to_have_count(0)
+    page.goto('http://127.0.0.1:4173/#/games/rummikub-disney')
+    expect(page.locator('.rule-steps li')).to_have_count(3)
+    expect(page.get_by_role('link',name=re.compile('소장판 상자 뒷면'))).to_be_visible()
+    print('PASS: phase one detail descriptions, rules, original title and pending label.')
     # Verify series navigation and corrected title actually render in the SPA.
     page.goto('http://127.0.0.1:4173/#/games/terraforming-mars')
     expect(page.get_by_role('heading',name='보유 확장판 (4)')).to_be_visible(timeout=60000)

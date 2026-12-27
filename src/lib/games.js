@@ -1,3 +1,4 @@
+import {getReferenceEnglish} from '../data/phaseOneCatalog.js';
 import {motifLabels,boxTemplateIds,boxColorIds} from '../data/boxArt.js';
 import {reserveGallerySlot} from "../data/paintedLayouts.js";
 export const categories=['가족 전략','심화 전략','두뇌·퍼즐','순발력·관찰','언어·표현','협동·카드'];
@@ -6,7 +7,7 @@ export const sizes=['small','medium','large'];
 export const STORAGE_KEY='zozo-games-v1';
 export function filterGames(games,{query='',category='',difficulty=''}={}){
  const q=query.trim().toLocaleLowerCase().replace(/\s+/g,'');
- return games.filter(g=>(!q||[g.title,g.english].some(t=>t.toLocaleLowerCase().replace(/\s+/g,'').includes(q)))&&(!category||g.category===category)&&(!difficulty||g.difficulty===difficulty));
+ return games.filter(g=>(!q||[g.title,getReferenceEnglish(g)].some(t=>t.toLocaleLowerCase().replace(/\s+/g,'').includes(q)))&&(!category||g.category===category)&&(!difficulty||g.difficulty===difficulty));
 }
 export function validateGame(game, games=[], id){
  const errors={};

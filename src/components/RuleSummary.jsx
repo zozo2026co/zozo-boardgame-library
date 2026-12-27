@@ -8,10 +8,12 @@ export default function RuleSummary({id,game}){
     <div><dt>권장 연령</dt><dd>{data.age}</dd></div>
     <div><dt>플레이 시간</dt><dd>{data.duration}</dd></div>
    </dl>
+   {(data.publisher||data.year)&&<p className="rule-note">{[data.publisher,data.year].filter(Boolean).join(" · ")} (참고 제품 정보)</p>}
    <h2>간단한 룰</h2>
    {data.pending?<p className="rule-note">소장판 설명서 확인 후 작성할 예정입니다.</p>:<ol className="rule-steps">{data.rules.map((rule,i)=><li key={i}>{rule}</li>)}</ol>}
    {!data.pending&&<p className="rule-note">기본 진행 흐름을 요약한 내용입니다. 세부 규칙은 해당 판본의 설명서를 확인하세요.</p>}
    {data.note&&<p className="rule-note">{data.note}</p>}
+   {data.evidenceImage&&<p className="rule-note"><a href={import.meta.env.BASE_URL+data.evidenceImage} target="_blank" rel="noreferrer">소장판 상자 뒷면 · 구성품 및 규칙 사진 보기 ↗</a></p>}
    {data.sources.length>0&&<div className="rule-sources"><span>참고 자료</span>{data.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}</div>}
  </section>
 }

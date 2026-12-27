@@ -1,3 +1,4 @@
+import {getGameIntroduction,getReferenceEnglish} from '../data/phaseOneCatalog.js';
 import {useState} from 'react';
 import {Link,useNavigate,useParams} from 'react-router-dom';
 import {categories,levels,validateGame} from '../lib/games.js';
@@ -7,7 +8,7 @@ import FormField from '../components/FormField.jsx';
 import {BoxPreview} from '../components/BoxArtwork.jsx';
 import {boxTemplates,getBoxColorOptions,getBoxTemplate} from '../data/boxArt.js';
 const initial={title:'',english:'',category:categories[0],difficulty:levels[0],size:'medium',shape:'rectangle',color:'#b85d50',boxTemplate:'auto',boxColor:'original',description:'',image:''};
-export default function GameForm({games,save,edit=false}){const {id}=useParams();const game=games.find(g=>g.id===id);const [form,setForm]=useState(()=>edit&&game?{...game,shape:getBoxShape(game),boxTemplate:game.boxTemplate||'auto',boxColor:game.boxColor||'original'}:initial);const [errors,setErrors]=useState({});const [saving,setSaving]=useState(false);const [reading,setReading]=useState(false);const navigate=useNavigate();
+export default function GameForm({games,save,edit=false}){const {id}=useParams();const game=games.find(g=>g.id===id);const [form,setForm]=useState(()=>edit&&game?{...game,description:getGameIntroduction(game),english:getReferenceEnglish(game),shape:getBoxShape(game),boxTemplate:game.boxTemplate||'auto',boxColor:game.boxColor||'original'}:initial);const [errors,setErrors]=useState({});const [saving,setSaving]=useState(false);const [reading,setReading]=useState(false);const navigate=useNavigate();
  if(edit&&!game)return <Empty title="수정할 게임이 없습니다."><Link className="button" to="/games">소장 목록</Link></Empty>;
  function update(key,value){setForm(f=>{
   const next={...f,[key]:value,...(key==='shape'?{boxTemplate:'auto'}:{})};
