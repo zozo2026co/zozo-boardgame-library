@@ -1114,5 +1114,89 @@
     "difficulty": "보통",
     "image": "",
     "description": "2014년 출시된 티켓 투 라이드 10주년 기념 독립판입니다. 북미 지도에서 같은 색의 기차 카드를 모아 노선을 연결하고 목적지 티켓을 완성합니다. 대형 지도와 개별 철제 틴케이스에 담긴 특별 디자인 기차가 포함됩니다. 기본판 없이 즐길 수 있습니다."
+  },
+  {
+    "id": "puerto-rico",
+    "title": "푸에르토리코",
+    "english": "Puerto Rico",
+    "size": "large",
+    "shape": "rectangle",
+    "color": "#c3a06a",
+    "category": "심화 전략",
+    "difficulty": "어려움",
+    "image": "",
+    "description": "역할을 선택하여 농장을 개발하고 생산·거래·건설·수출로 승점을 모으는 전략 게임. alea 한국어 구판."
+  },
+  {
+    "id": "bruxelles-1893",
+    "title": "브뤼셀 1893",
+    "english": "Bruxelles 1893",
+    "size": "large",
+    "shape": "rectangle",
+    "color": "#68463a",
+    "category": "심화 전략",
+    "difficulty": "어려움",
+    "image": "",
+    "description": "19세기 브뤼셀에서 아르누보 건축가가 되어 작업자를 배치하고 건축물과 예술 작품을 완성하는 전략 게임. Z-Man Games 구판."
+  },
+  {
+    "id": "sushi-wasabi",
+    "title": "스시",
+    "english": "Sushi!",
+    "size": "large",
+    "shape": "rectangle",
+    "color": "#354b3e",
+    "category": "가족 전략",
+    "difficulty": "보통",
+    "image": "",
+    "description": "재료 타일을 배치하여 초밥 조리법을 완성하는 게임. Wasabi! 계열 Sushi! 판본."
+  },
+  {
+    "id": "notre-dame",
+    "title": "노트르담 10주년 기념판",
+    "english": "Notre Dame: 10th Anniversary",
+    "size": "large",
+    "shape": "rectangle",
+    "color": "#3e6282",
+    "category": "심화 전략",
+    "difficulty": "어려움",
+    "image": "",
+    "description": "파리의 한 구역을 경영하고 영향력과 명성을 키우며 쥐의 피해를 억제하는 카드 선택 전략 게임. 2017년 10주년 기념판(확장 포함)."
+  },
+  {
+    "id": "om-nom-nom",
+    "title": "옴 놈 놈",
+    "english": "Om Nom Nom",
+    "size": "medium",
+    "shape": "rectangle",
+    "color": "#52663d",
+    "category": "가족 전략",
+    "difficulty": "쉬움",
+    "image": "",
+    "description": "주사위가 나타내는 먹이를 두고 동물 카드를 동시에 선택해 포식자를 피하고 먹이를 모으는 게임. Brain Games 소장판."
+  },
+  {
+    "id": "speicherstadt",
+    "title": "슈파이허슈타트",
+    "english": "The Speicherstadt",
+    "size": "large",
+    "shape": "rectangle",
+    "color": "#465e77",
+    "category": "심화 전략",
+    "difficulty": "보통",
+    "image": "",
+    "description": "함부르크 창고 지구에서 무역 카드를 경매하고 계약을 완성하며 화재에 대비하는 게임. 2010년 Eggertspiele 판."
+  },
+  {
+    "id": "ciub",
+    "title": "치우브",
+    "english": "Ciúb",
+    "size": "medium",
+    "shape": "rectangle",
+    "color": "#3d404c",
+    "category": "가족 전략",
+    "difficulty": "보통",
+    "image": "",
+    "description": "마법 주사위 조합으로 주문 카드를 완성하는 Tom Lehmann의 게임. 2014년 AMIGO 판."
   }
 ]

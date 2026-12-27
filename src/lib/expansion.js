@@ -46,3 +46,20 @@ export async function applyExpansionOnce({repository,ownerId,current,initial,ext
  storage.setItem(key,'1');
  return pending.length?repository.list():current;
 }
+
+
+// Only the newly verified omitted titles are eligible for this one-time upgrade.
+export const recoveredCatalogIds=['puerto-rico','bruxelles-1893','sushi-wasabi','notre-dame','om-nom-nom','speicherstadt','ciub'];
+export const recoveredCatalogMarkerKey=ownerId=>'zozo-recovered-2026-12-27:'+ownerId;
+export async function applyRecoveredCatalogOnce({repository,ownerId,current,initial,extra,storage}){
+ const key=recoveredCatalogMarkerKey(ownerId);
+ try{if(storage.getItem(key)==='1')return current;storage.setItem(key,'0');}
+ catch{return current;}
+ const initialIds=new Set(initial.map(g=>g.id));
+ const retained=current.filter(g=>initialIds.has(g.id)).length;
+ const recovered=extra.filter(g=>recoveredCatalogIds.includes(g.id));
+ const pending=retained>=Math.ceil(initial.length*.8)?missingExpansion(current,recovered):[];
+ if(pending.length)await repository.append(pending);
+ storage.setItem(key,'1');
+ return pending.length?repository.list():current;
+}

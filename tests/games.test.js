@@ -232,8 +232,10 @@ test('제6폭 정리한 두 자리에는 등록된 대체 게임만 연결되고
 });
 
 import {makeExpandedPanels} from '../src/data/expandedGallery.js';
-import {missingExpansion} from '../src/lib/expansion.js';
-const allExtraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+import {missingExpansion,recoveredCatalogIds,applyRecoveredCatalogOnce,recoveredCatalogMarkerKey} from '../src/lib/expansion.js';
+const currentExtraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+// Historical regression cases use the exact catalog version they were written against.
+const allExtraStock=currentExtraStock.filter(g=>!recoveredCatalogIds.includes(g.id));
 const extraStock=allExtraStock.filter(g=>!['terraforming-mars-amazonis','streams-metro','ticket-ride-10th'].includes(g.id));
 test('승인 추가 목록에서 고피쉬·호르녹센 통합 및 네오픽스 제외 이후 219종 배치',()=>{
  const clean=planCatalogCleanup(games,games).games;
@@ -397,6 +399,31 @@ test('222종: 제9폭 티켓 10주년판, 인접 동일 색상 없음, 원본 6�
  assert.equal(makeExpandedPanels(manual)[8].placements.find(p=>p.game.id==='manual-anniversary').visualGame.shape,'square');
 });
 
-test('전체 기본 소장 자료 222종 중 212종에 규칙 요약이 있으며 나머지 10종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,allExtraStock)]).games;assert.equal(all.length,222);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,10);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','up-and-down','rummikub-disney','candidate-42','candidate-90','candidate-59','candidate-150','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
+test('전체 기본 소장 자료 229종 중 219종에 규칙 요약이 있으며 나머지 10종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;assert.equal(all.length,229);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,10);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','up-and-down','rummikub-disney','candidate-42','candidate-90','candidate-59','candidate-150','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
 
 test('투어 코리아 소장판의 정확한 인원·시간·채점 조건',()=>{const d=getGameDetails('candidate-33');assert.equal(d.players,'2~5명');assert.equal(d.duration,'30분');assert.equal(d.age,'6세 이상');assert.equal(getPendingDetails('candidate-33'),null);assert.match(d.rules[2],/40·30·20·10·0점/);});
+
+test('누락 7종은 제10폭에만 추가되며 앞선 9폭의 원본과 배치를 유지한다',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const old=planCatalogRevisions([...clean,...missingExpansion(clean,allExtraStock)]).games;
+ const next=[...old,...missingExpansion(old,currentExtraStock)];
+ assert.equal(next.length,229);assert.ok(isGameList(next));
+ const before=makeExpandedPanels(old),after=makeExpandedPanels(next);
+ assert.deepEqual(after.slice(0,9),before.slice(0,9));
+ assert.deepEqual(after[9].games.slice(2).map(g=>g.id),recoveredCatalogIds);
+ for(const p of after[9].placements)for(const q of after[9].placements.filter(q=>q!==p))assert.ok(p.x+p.w<=q.x+.001||q.x+q.w<=p.x+.001||p.y+p.h<=q.y+.001||q.y+q.h<=p.y+.001);
+ for(const id of recoveredCatalogIds){assert.equal(getGameDetails(id).rules.length,3);assert.ok(fs.existsSync(new URL('../public/'+boxImages[id].localImage,import.meta.url)));}
+});
+test('기존 컬렉션에 누락 7종만 한번 추가하고 삭제·사용자 기록을 보존한다',async()=>{
+ const initial=planCatalogCleanup(games,games).games;
+ const old=planCatalogRevisions([...initial,...missingExpansion(initial,allExtraStock)]).games;
+ let db=old.slice(1).map((g,i)=>i===0?{...g,description:'개인 기록'}:g);
+ const manual={...currentExtraStock.find(g=>g.id==='puerto-rico'),id:'my-puerto-rico',description:'내 기록'};db.push(manual);
+ const store=new Map();const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ const repository={append:async rows=>db.push(...rows),list:async()=>db};
+ const options={repository,ownerId:'test',initial,extra:currentExtraStock,storage};
+ const result=await applyRecoveredCatalogOnce({...options,current:db});
+ assert.equal(result.length,228);assert.equal(result.find(g=>g.id===manual.id).description,'내 기록');assert.ok(!result.some(g=>g.id===initial[0].id));
+ assert.equal(store.get(recoveredCatalogMarkerKey('test')),'1');
+ db=db.filter(g=>g.id!=='notre-dame');assert.equal((await applyRecoveredCatalogOnce({...options,current:db})).length,227);
+});

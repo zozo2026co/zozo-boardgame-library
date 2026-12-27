@@ -1,5 +1,13 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
+  "ciub": {"localImage":"images/products/ciub.webp","source":"사용자 제공 실물 소장 사진"},
+  "speicherstadt": {"localImage":"images/products/speicherstadt.webp","source":"사용자 제공 실물 소장 사진","displayRotation":-90},
+  "om-nom-nom": {"localImage":"images/products/om-nom-nom.webp","source":"사용자 제공 실물 소장 사진","displayRotation":90},
+  "puerto-rico": {"localImage":"images/products/puerto-rico.webp","source":"사용자 제공 실물 소장 사진"},
+  "bruxelles-1893": {"localImage":"images/products/bruxelles-1893.webp","source":"사용자 제공 실물 소장 사진","displayRotation":90},
+  "sushi-wasabi": {"localImage":"images/products/sushi-wasabi.webp","source":"사용자 제공 실물 소장 사진"},
+  "notre-dame": {"localImage":"images/products/notre-dame.webp","source":"사용자 제공 실물 소장 사진"},
+
   "trans-europa":{"localImage":"images/products/trans-europa.webp","url":"https://www.ravensburger.org/cz/produkte/hry/spole%C4%8Densk%C3%A9-hry/trans-europa-26027/index.html","source":"사용자 제공 라벤스부르거 Trans Europa (2018) 실물 사진 · Trans Amerika 포함"},
   "ticket-ride-10th": {"localImage":"images/products/ticket-ride-10th.jpg","url":"https://www.ludonauta.es/juegos-mesas/ticket-to-ride-10th-anniversary-2014","source":"Ludonauta · Ticket to Ride 10th Anniversary (2014) 제품 참고 사진"},
   "streams-metro": {"image":"https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5246f45b672cfa162047381bd69cf1cd.jpg","url":"https://www.happybaobab.com/product/%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%8A%A4-%EB%A9%94%ED%8A%B8%EB%A1%9C/297/","source":"행복한바오밥 공식 스트림스 메트로"},
@@ -427,11 +435,7 @@ export const boxImages={
     "url": "https://boardgamegeek.com/boardgame/9674/ingenious",
     "source": "Ingenious | Board Game | BoardGameGeek"
   },
-  "burgundy": {
-    "image": "https://paladinsgames.com.br/uploads/produto_fotos/20190116161400_imagem.jpg",
-    "url": "https://paladinsgames.com.br/produto/238446/the-castles-of-burgundy",
-    "source": "THE CASTLES OF BURGUNDY | Board Games Jogos de Tabuleiro | Paladins Games Store"
-  },
+  "burgundy": {"localImage":"images/products/burgundy-2019.webp","source":"사용자 제공 실물 소장 사진"},
   "carolus-magnus": {
     "image": "https://www.studiogiochi.com/files/studiogiochi.com/giochi/61/Ed.%20italiana.jpg",
     "url": "https://studiogiochi.com/pubblicazioni/carolus-magnus-it/",
