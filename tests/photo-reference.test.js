@@ -23,3 +23,12 @@ test('Catan uses the owner-provided English edition photo, not the Korean editio
  assert.match(photo({id:'catan'}).source,/The Settlers of Catan/);
  assert.notEqual(photo({id:'catan-junior'}).localImage,'images/products/catan.webp');
 });
+
+import fs from 'node:fs';
+import {getGameDetails} from '../src/data/gameDetails.js';
+test('anniversary, Florence and Tweegles images are local and available',()=>{
+ for(const id of ['ticket-ride-10th','princes-florence','tweegles']){const p=photo({id});assert.ok(p.localImage);assert.ok(fs.statSync(new URL('../public/'+p.localImage,import.meta.url)).size>10000);}
+ assert.equal(photo({id:'tweegles'}).displayZoom,2.65);
+ assert.equal(getGameDetails('manual-id',{title:'티켓 투 라이드 10주년 기념판'}),getGameDetails('ticket-ride-10th'));
+ assert.equal(getGameDetails('manual-id',{title:'티켓 투 라이드'}),null);
+});

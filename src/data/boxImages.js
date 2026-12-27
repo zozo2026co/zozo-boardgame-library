@@ -1,7 +1,7 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
   "trans-europa":{"localImage":"images/products/trans-europa.webp","url":"https://www.ravensburger.org/cz/produkte/hry/spole%C4%8Densk%C3%A9-hry/trans-europa-26027/index.html","source":"사용자 제공 라벤스부르거 Trans Europa (2018) 실물 사진 · Trans Amerika 포함"},
-  "ticket-ride-10th": {"image":"https://www.ludonauta.es/files/ludico/juegos-mesas/juego-mesa-ticket-to-ride-10th-anniversary-1860531305.jpg","url":"https://www.ludonauta.es/juegos-mesas/ticket-to-ride-10th-anniversary-2014","source":"Ludonauta · Ticket to Ride 10th Anniversary (2014) 제품 참고 사진"},
+  "ticket-ride-10th": {"localImage":"images/products/ticket-ride-10th.jpg","url":"https://www.ludonauta.es/juegos-mesas/ticket-to-ride-10th-anniversary-2014","source":"Ludonauta · Ticket to Ride 10th Anniversary (2014) 제품 참고 사진"},
   "streams-metro": {"image":"https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5246f45b672cfa162047381bd69cf1cd.jpg","url":"https://www.happybaobab.com/product/%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%8A%A4-%EB%A9%94%ED%8A%B8%EB%A1%9C/297/","source":"행복한바오밥 공식 스트림스 메트로"},
   "candidate-127": {"localImage":"images/products/buffalo-chess.webp","source":"사용자 제공 버펄로 체스 실물 사진 · Alex Randolph"},
   "candidate-81": {"localImage":"images/products/200-games.webp","source":"사용자 제공 200가지 게임 모음 실물 사진 · Schmidt Spiele"},
@@ -68,7 +68,8 @@ export const boxImages={
     "source": "Halli Galli | Smyths Toys Schweiz"
   },
   "tweegles": {
-    "image": "https://www.planetongames.com/7905-large_default/tweegles.jpg",
+    "localImage": "images/products/tweegles.png",
+    "displayZoom": 2.65,
     "url": "https://www.planetongames.com/es/tweegles-p-3963.html",
     "source": "ASMODEE IBERICA - Tweegles"
   },
@@ -351,11 +352,7 @@ export const boxImages={
     "url": "https://www.lajouetterie.com/fr/Produit-51486-Blokus-trigon",
     "source": "Blokus trigon | La Jouetterie"
   },
-  "princes-florence": {
-    "image": "https://www.boardgamebandit.ca/cdn/shop/files/the-princes-of-florence-strategy-game_1024x1024.jpg?v=1692888119",
-    "url": "https://www.boardgamebandit.ca/products/the-princes-of-florence-strategy-game",
-    "source": "The Princes of Florence Strategy Game | Board Game Bandit"
-  },
+  "princes-florence": {"localImage":"images/products/princes-florence.webp","source":"사용자 제공 Rio Grande Games 영문판 실물 사진"},
   "santorini": {
     "image": "https://img.joomcdn.net/ac9715904b50d4d445910db1d592e9760897d45c_original.jpeg",
     "url": "https://www.joom.com/en/products/66b06080b1b01401c3e28808",

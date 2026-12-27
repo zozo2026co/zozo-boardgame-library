@@ -10,7 +10,7 @@ test('필수 항목, 중복 제목, 색상 검증',()=>{assert.ok(validateGame({
 test('신규 등록, 수정, 삭제',()=>{const item={...games[0],title:'새 게임',english:'New Game'};const added=upsertGame(games,item);assert.equal(added.length,133);const id=added.at(-1).id;const edited=upsertGame(added,{...item,title:'수정된 게임'},id);assert.equal(edited.at(-1).title,'수정된 게임');assert.equal(edited.at(-1).id,id);assert.equal(removeGame(edited,id).length,132);assert.equal(games.length,132)});
 test('잘못된 저장 데이터 및 중복 ID 거부',()=>{assert.equal(isGameList(null),false);assert.equal(isGameList([games[0],games[0]]),false);assert.equal(isGameList([{id:'bad'}]),false);assert.equal(isGameList([]),true)});
 
-import {getGameDetails} from '../src/data/gameDetails.js';
+import {getGameDetails,getPendingDetails} from '../src/data/gameDetails.js';
 test('기본 66종의 읽기 전용 기본 정보와 규칙',()=>{
  for(const g of games.slice(0,66)){const info=getGameDetails(g.id);assert.ok(info);assert.ok(info.players&&info.age&&info.duration);assert.equal(info.rules.length,3);assert.ok(info.sources.every(s=>s.url.startsWith('https://')))}
  assert.equal(getGameDetails('new-game'),null);
@@ -55,7 +55,7 @@ test('v1.6~1.7의 기존 수정·삭제를 유지하며 이후 88종 추가',()=
 
 test('v1.8 저장 데이터에서 66종만 추가하고 기존 편집·삭제를 유지',()=>{const saved=games.slice(1,66).map(g=>({...g,title:g.title+' 보유판'}));const merged=mergeNewSamples(saved,games,'4');assert.equal(merged.length,131);assert.equal(merged[0].title,saved[0].title);assert.equal(mergeNewSamples(merged,games,'5').length,131);assert.ok(!merged.some(g=>g.id===games[0].id));assert.ok(merged.some(g=>g.id==='gofish-hanja-1'));assert.ok(merged.some(g=>g.id==='gofish-hanja-2'));});
 test('딕싯과 기념일 확장은 인접 배치되고 첫 폭 매직 폴드와 중복되지 않는다',()=>{const p=makePanels(games);assert.ok(p[0].games.some(g=>g.id==='magic-fold'));const i=p[4].games.findIndex(g=>g.id==='dixit');assert.equal(p[4].games[i+1].id,'dixit-anniversary');assert.equal(p.flatMap(x=>x.games).filter(g=>g?.id==='dixit').length,1);});
-test('추가 66종 상세 미검증 데이터는 기존 검증 정보와 구분',()=>{for(const g of games.slice(66).filter(g=>g.id!=='six-nimmt'))assert.equal(getGameDetails(g.id),null);});
+test('추가 기본 목록 상세는 3개 요약 규칙과 출처를 가지며 미확인 판본은 구분한다',()=>{for(const g of games.slice(66)){const info=getGameDetails(g.id);if(!info)continue;assert.equal(info.rules.length,3);assert.ok(info.sources.every(s=>s.url.startsWith('https://')));}assert.equal(getGameDetails('up-and-down'),null);assert.equal(getPendingDetails('akkilantis').pending,true);});
 
 import {makeBackup,parseBackup,mergeBackup,summarizeBackup} from '../src/lib/backup.js';
 test('백업 JSON 왕복 시 등록 데이터와 사진을 보존한다',()=>{
@@ -396,3 +396,5 @@ test('222종: 제9폭 티켓 10주년판, 인접 동일 색상 없음, 원본 6�
  const manual=all.map(g=>g.id==='ticket-ride-10th'?{...g,id:'manual-anniversary',title:'티켓 투 라이드 10주년',size:'medium',shape:'rectangle'}:g);
  assert.equal(makeExpandedPanels(manual)[8].placements.find(p=>p.game.id==='manual-anniversary').visualGame.shape,'square');
 });
+
+test('전체 기본 소장 자료 222종 중 211종에 규칙 요약이 있으며 나머지 11종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,allExtraStock)]).games;assert.equal(all.length,222);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,11);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','up-and-down','rummikub-disney','candidate-33','candidate-42','candidate-90','candidate-59','candidate-150','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
