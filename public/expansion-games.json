@@ -936,18 +936,6 @@
     "description": "소장 목록 추가 항목입니다. 분류와 난이도는 임시 분류이며, 상세 규칙 및 실물 사진은 확인 후 보완합니다."
   },
   {
-    "id": "candidate-138",
-    "title": "코요테",
-    "english": "Coyote",
-    "size": "small",
-    "shape": "rectangle",
-    "color": "#b85d50",
-    "category": "협동·카드",
-    "difficulty": "보통",
-    "image": "",
-    "description": "소장 목록 추가 항목입니다. 분류와 난이도는 임시 분류이며, 상세 규칙 및 실물 사진은 확인 후 보완합니다."
-  },
-  {
     "id": "candidate-126",
     "title": "프랭크의 동물원",
     "english": "Frank's Zoo",
