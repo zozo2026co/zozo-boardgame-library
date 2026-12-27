@@ -72,6 +72,9 @@ with sync_playwright() as p:
         expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible(timeout=60000)
         expect(page.locator('.rule-steps li')).to_have_count(3)
         page.wait_for_function("document.querySelector('.product-box-image')?.naturalWidth > 0",timeout=12000)
+        if gid in ['om-nom-nom','speicherstadt']:
+            expect(page.get_by_role('link',name=re.compile('소장판 상자 뒷면'))).to_be_visible()
+            expect(page.locator('.game-facts')).to_contain_text('6세 이상' if gid=='om-nom-nom' else '8세 이상')
         print('RECOVERED PHOTO:',gid,'local image loaded')
     page.goto('http://127.0.0.1:4173/#/games/catan')
     expect(page.get_by_role('heading',name='카탄',exact=True)).to_be_visible(timeout=60000)

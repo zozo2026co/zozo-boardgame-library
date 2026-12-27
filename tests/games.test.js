@@ -473,3 +473,17 @@ test('제1~6폭 132종 전체의 소개, 사진 참조, 규칙 및 기본 사양
  assert.ok(fs.existsSync(new URL('../public/'+disney.evidenceImage,import.meta.url)));
  assert.equal(getPendingDetails('rummikub-disney'),null);
 });
+
+
+test('옴 놈 놈과 슈파이허슈타트의 실물 판본 사양 및 뒷면 증거 사진',()=>{
+ const om=getGameDetails('om-nom-nom'),sp=getGameDetails('speicherstadt');
+ assert.equal(om.age,'6세 이상');assert.equal(om.players,'1~6명');assert.equal(om.duration,'20분');
+ assert.match(om.note,/동물 카드 36장/);assert.match(om.note,/가상의 상대/);
+ assert.equal(sp.age,'8세 이상');assert.equal(sp.players,'2~5명');assert.equal(sp.duration,'약 45분');
+ assert.match(sp.note,/카드 59장/);assert.match(sp.note,/상품 큐브 45개/);
+ for(const d of [om,sp]){
+  assert.ok(d.publisher&&d.year&&d.evidenceImage);
+  assert.equal(d.rules.length,3);
+  assert.ok(fs.existsSync(new URL('../public/'+d.evidenceImage,import.meta.url)));
+ }
+});
