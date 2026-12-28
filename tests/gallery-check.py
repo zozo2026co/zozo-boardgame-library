@@ -170,7 +170,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='제10폭 쪽빛 동백').click()
     page.locator('.artwork-ready').wait_for()
     assert page.locator('.future-box').count()>0
-    expect(page.locator('[data-game="ticket-ride-10th"]')).to_be_visible()
+    page.locator('[data-game="ticket-ride-10th"]').wait_for(state='visible')
     assert page.locator('.future-box .sprite-box-english:visible').count()==0
     page.wait_for_function("document.querySelector('.painting-image').naturalWidth>0")
     check_fit(390,844)
