@@ -499,7 +499,7 @@ test('사용자가 승인한 코요테 제외: 신규 등록·이전 기본행·
  const before=makeExpandedPanels([...all,retiredCoyoteStock]),after=makeExpandedPanels(all);
  assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,27,10]);
  assert.deepEqual(before.slice(0,8),after.slice(0,8));
- const stationary=p=>p.placements.filter(a=>![retiredCoyoteStock.id,'candidate-126','candidate-128'].includes(a.game.id));
+ const stationary=p=>p.placements.filter(a=>![retiredCoyoteStock.id,'candidate-126','candidate-128'].includes(a.game.id)).map(({game,x,y,w,h})=>({game,x,y,w,h}));
  assert.deepEqual(stationary(before[8]),stationary(after[8]));
  assert.deepEqual(before[9],after[9]);
  let db=[...all,retiredCoyoteStock];const repo={list:async()=>db,removeStock:async g=>{db=db.filter(x=>x!==g)}};

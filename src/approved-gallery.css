@@ -53,4 +53,4 @@
 
 /* Match the Korean nameplates of the approved ninth painting on all later shelves. */
 .gallery-korean-only .sprite-box-english,.gallery-korean-only .painted-english,.gallery-korean-only .box-english{display:none!important}
-.gallery-korean-only .sprite-box-title,.gallery-korean-only .standing-title,.gallery-korean-only .slim-title,.gallery-korean-only .vessel-title,.gallery-korean-only .sprite-box-caption,.gallery-korean-only .box-title,.gallery-korean-only .photo-title{font-weight:500}
+.gallery-light-labels .sprite-box-title,.gallery-light-labels .standing-title,.gallery-light-labels .slim-title,.gallery-light-labels .vessel-title,.gallery-light-labels .sprite-box-caption,.gallery-light-labels .box-title,.gallery-light-labels .photo-title{font-weight:500}
