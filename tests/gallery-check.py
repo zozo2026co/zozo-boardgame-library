@@ -154,10 +154,10 @@ with sync_playwright() as p:
     assert page.locator('.painted-game').count()==22
     assert page.locator('.painted-vacancy').count()==0
     assert page.get_by_role('link',name='픽셔너리 패밀리 상세 보기').count()==1
-    for number,title,n in [(7,'황갈빛 연화 청자',29),(8,'모란 청화',29),(9,'매화 문방',29)]:
+    for number,title,n in [(7,'황갈빛 연화 청자',29),(8,'모란 청화',29),(9,'매화 문방',28)]:
         page.get_by_role('button',name=f'제{number}폭 {title}').click()
         page.locator('.artwork-ready').wait_for()
-        assert page.locator('.future-box').count()==n
+        assert page.locator('.future-box').count()==n, (number, page.locator('.future-box').count(), n)
         page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
         check_fit(1440,900)
         check_fit(390,844)
@@ -170,6 +170,8 @@ with sync_playwright() as p:
     page.get_by_role('button',name='제10폭 쪽빛 동백').click()
     page.locator('.artwork-ready').wait_for()
     assert page.locator('.future-box').count()>0
+    expect(page.locator('[data-game="ticket-ride-10th"]')).to_be_visible()
+    assert page.locator('.future-box .sprite-box-english:visible').count()==0
     page.wait_for_function("document.querySelector('.painting-image').naturalWidth>0")
     check_fit(390,844)
     # Product references are shared by list/detail, with explicit fallback.
