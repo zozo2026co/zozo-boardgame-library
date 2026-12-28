@@ -7,7 +7,7 @@ import {makePanels} from './paintedLayouts.js';
 // The exact approved artwork compositions are data, independent of the live collection.
 // Game IDs are never manufactured by the view. A deleted game is not a clickable box.
 const W=1536,H=1024;
-const curatedIds=new Set(approvedPanels.flatMap(p=>p.boxes.map(s=>s.id)));
+const curatedIds=new Set([...approvedPanels.flatMap(p=>p.boxes.map(s=>s.id)),'lectio-classic']);
 const curatedTitles=new Set(approvedPanels.flatMap(p=>p.boxes.map(s=>s.title.trim().replace(/\s+/g,'').toLowerCase())));
 const normalized=s=>s.trim().replace(/\s+/g,'').toLowerCase();
 const rectOf=art=>({x:parseFloat(art.style.left)*W/100,y:parseFloat(art.style.top)*H/100,w:parseFloat(art.style.width)*W/100,h:parseFloat(art.style.height)*H/100});
@@ -57,11 +57,17 @@ export function makeExpandedPanels(games){
  for(const design of approvedPanels){
   const placements=[];
   for(const slot of design.boxes){
-   const i=available.findIndex(g=>g.id===slot.id||normalized(g.title)===normalized(slot.title));
+   const lec=slot.id==='candidate-138'?available.findIndex(g=>g.id==='lectio-classic'&&g.size===slot.size&&getBoxShape(g)===slot.shape):-1;
+   const i=lec>=0?lec:available.findIndex(g=>g.id===slot.id||normalized(g.title)===normalized(slot.title));
    if(i<0)continue;
    if(available[i].size!==slot.size||getBoxShape(available[i])!==slot.shape)continue;
    const game=available.splice(i,1)[0];
    let art=slot.art;
+   if(game.id==='lectio-classic'&&slot.id==='candidate-138'){
+    // Preserve the exact approved slim-box artwork and geometry; only change its title.
+    art=JSON.parse(JSON.stringify(art));
+    art.children[0].children[1].children[0].children=['렉시오'];
+   }
    const geometry=rectOf(art);
    // Pictionary was transferred to the fixed sixth panel. Rest Turmoil on the
    // Tour Korea box instead of preserving its now unsupported original position.
@@ -80,7 +86,7 @@ export function makeExpandedPanels(games){
   const empty=design.boxes.filter(s=>!placements.some(p=>p.art===s.art||p.game.id===s.id||normalized(p.game.title)===normalized(s.title)));
   for(const slot of empty){
    // Leave the removed Penguin's bay empty; do not relocate a reserve game.
-   if(slot.id==='candidate-59')continue;
+   if(slot.id==='candidate-59'||slot.id==='candidate-138')continue;
    const geometry=rectOf(slot.art);
    const i=available.findIndex(g=>{const d=dimensions(g);return !filled.has(g.id)&&!curatedIds.has(g.id)&&!curatedTitles.has(normalized(g.title))&&d.w<=geometry.w&&d.h<=geometry.h&&!placements.some(p=>p.x<geometry.x+geometry.w&&p.x+p.w>geometry.x&&p.y<geometry.y+geometry.h&&p.y+p.h>geometry.y)});
    if(i<0)continue;

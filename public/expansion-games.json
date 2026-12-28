@@ -1174,5 +1174,17 @@
     "difficulty": "보통",
     "image": "",
     "description": "마법 주사위 조합으로 주문 카드를 완성하는 Tom Lehmann의 게임. 2014년 AMIGO 판."
+  },
+  {
+    "id": "lectio-classic",
+    "title": "렉시오",
+    "english": "Lectio Classic",
+    "size": "small",
+    "shape": "rectangle",
+    "color": "#b85d50",
+    "category": "가족 전략",
+    "difficulty": "보통",
+    "image": "",
+    "description": "렉시오 클래식 소장판. 숫자와 문양을 조합해 더 강한 타일을 내고, 자신에게 남은 타일을 가장 먼저 모두 내려놓는 가족 전략 게임."
   }
 ]

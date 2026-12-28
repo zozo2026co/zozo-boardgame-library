@@ -8,6 +8,7 @@ export function missingExpansion(current,expansion){
   if(['candidate-138','candidate-59'].includes(game.id))continue;
   if(game.id==='candidate-118'&&seen.some(g=>g.id==='six-nimmt'&&g.title==='젝스님트'))continue;
   const english=normalize(game.english);
+  if(game.id==='lectio-classic'&&seen.some(isLectio))continue;
   if(seen.some(g=>g.id===game.id||normalize(g.title)===normalize(game.title)||(english&&english===normalize(g.english))))continue;
   added.push(game);seen.push(game);
  }
@@ -61,6 +62,20 @@ export async function applyRecoveredCatalogOnce({repository,ownerId,current,init
  const retained=current.filter(g=>initialIds.has(g.id)).length;
  const recovered=extra.filter(g=>recoveredCatalogIds.includes(g.id));
  const pending=retained>=Math.ceil(initial.length*.8)?missingExpansion(current,recovered):[];
+ if(pending.length)await repository.append(pending);
+ storage.setItem(key,'1');
+ return pending.length?repository.list():current;
+}
+
+// New owned edition: only add once to an existing mostly intact collection.
+export const lectioMarkerKey=ownerId=>'zozo-lectio-2026-12-28:'+ownerId;
+const isLectio=g=>g.id==='lectio-classic'||['렉시오','렉시오클래식'].includes(normalize(g.title))||['lectioclassic','lexioclassic','lectio','lexio'].includes(normalize(g.english));
+export async function applyLectioOnce({repository,ownerId,current,initial,extra,storage}){
+ const key=lectioMarkerKey(ownerId);
+ try{if(storage.getItem(key)==='1')return current;storage.setItem(key,'0');}catch{return current;}
+ const ids=new Set(initial.map(g=>g.id));
+ const eligible=current.filter(g=>ids.has(g.id)).length>=Math.ceil(initial.length*.8);
+ const pending=eligible?missingExpansion(current,extra.filter(g=>g.id==='lectio-classic')):[];
  if(pending.length)await repository.append(pending);
  storage.setItem(key,'1');
  return pending.length?repository.list():current;

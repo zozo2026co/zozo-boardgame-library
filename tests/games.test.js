@@ -233,7 +233,8 @@ test('제6폭 정리한 두 자리에는 등록된 대체 게임만 연결되고
 
 import {makeExpandedPanels} from '../src/data/expandedGallery.js';
 import {missingExpansion,recoveredCatalogIds,applyRecoveredCatalogOnce,recoveredCatalogMarkerKey} from '../src/lib/expansion.js';
-const currentExtraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+const latestExtraStock=JSON.parse(fs.readFileSync(new URL('../public/expansion-games.json',import.meta.url)));
+const currentExtraStock=latestExtraStock.filter(g=>g.id!=='lectio-classic');
 // Historical regression cases use the exact catalog version they were written against.
 const allExtraStock=currentExtraStock.filter(g=>!recoveredCatalogIds.includes(g.id));
 const extraStock=allExtraStock.filter(g=>!['terraforming-mars-amazonis','streams-metro','ticket-ride-10th'].includes(g.id));
@@ -521,4 +522,24 @@ test('펭귄 삭제: 기존 기본행 제거, 사용자 편집 보존, 자동 �
  assert.deepEqual(await applyCatalogRevisions(repo,db),all);
  const custom={...retiredPenguinStock,description:'개인 메모'};
  assert.deepEqual(planCatalogRevisions([custom]).games,[custom]);
+});
+
+import {applyLectioOnce,lectioMarkerKey} from '../src/lib/expansion.js';
+test('렉시오 클래식: 제9폭 코요테 원래 자리, 228종, 이전 컬렉션에 1회만 추가',async()=>{
+ const initial=planCatalogCleanup(games,games).games;
+ const previous=planCatalogRevisions([...initial,...missingExpansion(initial,currentExtraStock)]).games;
+ const lectio=latestExtraStock.find(g=>g.id==='lectio-classic');assert.ok(lectio);
+ const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
+ assert.equal(all.length,228);assert.ok(isGameList(all));
+ const old=makeExpandedPanels([...previous,retiredCoyoteStock]),after=makeExpandedPanels(all);
+ const slot=old[8].placements.find(p=>p.game.id===retiredCoyoteStock.id),now=after[8].placements.find(p=>p.game.id===lectio.id);
+ assert.ok(now);for(const k of ['x','y','w','h'])assert.equal(now[k],slot[k]);
+ assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,29,9]);
+ for(let i=6;i<10;i++)assert.deepEqual(old[i].placements.filter(p=>p.game.id!==retiredCoyoteStock.id),after[i].placements.filter(p=>p.game.id!==lectio.id));
+ const d=getGameDetails(lectio.id);assert.equal(d.players,'2~5명');assert.equal(d.age,'6세 이상');assert.equal(d.duration,'약 20분');assert.equal(d.rules.length,3);
+ let db=[...previous];const repository={list:async()=>db,append:async rows=>db.push(...rows)};const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const options={repository,ownerId:'lectio-test',initial,extra:latestExtraStock,storage};
+ assert.equal((await applyLectioOnce({...options,current:db})).length,228);assert.equal(map.get(lectioMarkerKey('lectio-test')),'1');
+ db=db.filter(g=>g.id!==lectio.id);assert.equal((await applyLectioOnce({...options,current:db})).length,227);
+ assert.deepEqual(missingExpansion([{...lectio,id:'my-lectio',title:'렉시오 클래식',english:'Lexio'}],[lectio]),[]);
 });
