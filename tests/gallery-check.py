@@ -154,7 +154,7 @@ with sync_playwright() as p:
     assert page.locator('.painted-game').count()==22
     assert page.locator('.painted-vacancy').count()==0
     assert page.get_by_role('link',name='픽셔너리 패밀리 상세 보기').count()==1
-    for number,title,n in [(7,'황갈빛 연화 청자',29),(8,'모란 청화',30),(9,'매화 문방',28)]:
+    for number,title,n in [(7,'황갈빛 연화 청자',29),(8,'모란 청화',29),(9,'매화 문방',28)]:
         page.get_by_role('button',name=f'제{number}폭 {title}').click()
         page.locator('.artwork-ready').wait_for()
         assert page.locator('.future-box').count()==n

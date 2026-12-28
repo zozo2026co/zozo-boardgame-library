@@ -5,7 +5,7 @@ export function missingExpansion(current,expansion){
  const added=[];
  for(const game of expansion){
   // Retired stock must never be restored by a stale catalog import.
-  if(game.id==='candidate-138')continue;
+  if(['candidate-138','candidate-59'].includes(game.id))continue;
   if(game.id==='candidate-118'&&seen.some(g=>g.id==='six-nimmt'&&g.title==='젝스님트'))continue;
   const english=normalize(game.english);
   if(seen.some(g=>g.id===game.id||normalize(g.title)===normalize(game.title)||(english&&english===normalize(g.english))))continue;

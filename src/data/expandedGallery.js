@@ -79,6 +79,8 @@ export function makeExpandedPanels(games){
   const filled=new Set(placements.map(p=>p.game.id));
   const empty=design.boxes.filter(s=>!placements.some(p=>p.art===s.art||p.game.id===s.id||normalized(p.game.title)===normalized(s.title)));
   for(const slot of empty){
+   // Leave the removed Penguin's bay empty; do not relocate a reserve game.
+   if(slot.id==='candidate-59')continue;
    const geometry=rectOf(slot.art);
    const i=available.findIndex(g=>{const d=dimensions(g);return !filled.has(g.id)&&!curatedIds.has(g.id)&&!curatedTitles.has(normalized(g.title))&&d.w<=geometry.w&&d.h<=geometry.h&&!placements.some(p=>p.x<geometry.x+geometry.w&&p.x+p.w>geometry.x&&p.y<geometry.y+geometry.h&&p.y+p.h>geometry.y)});
    if(i<0)continue;

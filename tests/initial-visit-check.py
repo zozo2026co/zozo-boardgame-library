@@ -8,7 +8,7 @@ with sync_playwright() as p:
     page=context.new_page()
     page.goto('http://127.0.0.1:4173/')
     try:
-        expect(page.locator('.gallery-title span')).to_have_text(re.compile(r"228\s*종의 소장품"), timeout=60000)
+        expect(page.locator('.gallery-title span')).to_have_text(re.compile(r"227\s*종의 소장품"), timeout=60000)
     except Exception:
         print("Visible headings:", page.locator('h1,h2').all_text_contents())
         print("Gallery count:", page.locator('.gallery-title span').all_text_contents())
@@ -16,7 +16,7 @@ with sync_playwright() as p:
         print("Footer:", page.locator('footer').all_text_contents())
         raise
     page.get_by_role('button',name='제9폭 매화 문방').wait_for()
-    for number, title, n in [(1,'채색 화조',22),(2,'석록 청화',22),(3,'청금 모란',22),(4,'진홍 금채',22),(5,'자운 화초',22),(6,'비취 매화',22),(7,'황갈빛 연화 청자',29),(8,'모란 청화',30),(9,'매화 문방',28),(10,'쪽빛 동백',9)]:
+    for number, title, n in [(1,'채색 화조',22),(2,'석록 청화',22),(3,'청금 모란',22),(4,'진홍 금채',22),(5,'자운 화초',22),(6,'비취 매화',22),(7,'황갈빛 연화 청자',29),(8,'모란 청화',29),(9,'매화 문방',28),(10,'쪽빛 동백',9)]:
         page.get_by_role('button',name=f'제{number}폭 {title}').click()
         page.locator('.artwork-ready').wait_for()
         selector='.painted-game' if number<=6 else '.future-box'
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1440,'height':900})
     page.reload()
     try:
-        expect(page.locator('.gallery-title span')).to_have_text(re.compile(r"228\s*종의 소장품"), timeout=60000)
+        expect(page.locator('.gallery-title span')).to_have_text(re.compile(r"227\s*종의 소장품"), timeout=60000)
     except Exception:
         print("Visible headings:", page.locator('h1,h2').all_text_contents())
         print("Gallery count:", page.locator('.gallery-title span').all_text_contents())
@@ -57,8 +57,9 @@ with sync_playwright() as p:
     # Record the live external image availability separately from core CRUD.
     # A temporary reference-host outage must not prevent the SPA from deploying.
     page.goto('http://127.0.0.1:4173/#/games')
-    page.get_by_text('228 / 228종',exact=True).wait_for(timeout=60000)
+    page.get_by_text('227 / 227종',exact=True).wait_for(timeout=60000)
     expect(page.get_by_role('heading',name='코요테',exact=True)).to_have_count(0)
+    expect(page.get_by_role('heading',name='펭귄',exact=True)).to_have_count(0)
     print('PHOTO AUDIT:',page.evaluate("""async () => {
       const cards = [...document.querySelectorAll('.game-card')].filter(c=>c.getAttribute('href')?.includes('candidate-')||['#/games/gravitrax','#/games/forbidden-city','#/games/heckmeck','#/games/terraforming-mars-amazonis','#/games/streams-metro','#/games/ticket-ride-10th'].includes(c.getAttribute('href')));
       const entries=cards.map(c=>({title:c.querySelector('h2')?.textContent,src:c.querySelector('img')?.src}));
@@ -135,4 +136,4 @@ with sync_playwright() as p:
     print('PASS: corrected Korean titles and owned expansion links.')
     context.close()
     browser.close()
-    print('PASS: fresh real Supabase guest automatically sees 228 games and panels 1–10; reload preserves the collection.')
+    print('PASS: fresh real Supabase guest automatically sees 227 games and panels 1–10; reload preserves the collection.')

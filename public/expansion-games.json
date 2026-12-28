@@ -396,18 +396,6 @@
     "description": "소장 목록 추가 항목입니다. 분류와 난이도는 임시 분류이며, 상세 규칙 및 실물 사진은 확인 후 보완합니다."
   },
   {
-    "id": "candidate-59",
-    "title": "펭귄",
-    "english": "Penguin",
-    "size": "large",
-    "shape": "rectangle",
-    "color": "#496e70",
-    "category": "가족 전략",
-    "difficulty": "보통",
-    "image": "",
-    "description": "소장 목록 추가 항목입니다. 분류와 난이도는 임시 분류이며, 상세 규칙 및 실물 사진은 확인 후 보완합니다."
-  },
-  {
     "id": "candidate-99",
     "title": "할리갈리 익스트림",
     "english": "Halli Galli Extreme",
