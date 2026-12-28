@@ -1,5 +1,6 @@
 // Public product reference images and user-supplied product photos.
 export const boxImages={
+  "lectio-classic": {"localImage":"images/products/lectio-classic.webp","source":"사용자 제공 LECTIO Classic 실물 소장 사진"},
   "ciub": {"localImage":"images/products/ciub.webp","source":"사용자 제공 실물 소장 사진"},
   "speicherstadt": {"localImage":"images/products/speicherstadt.webp","source":"사용자 제공 실물 소장 사진"},
   "om-nom-nom": {"localImage":"images/products/om-nom-nom.webp","source":"사용자 제공 실물 소장 사진"},

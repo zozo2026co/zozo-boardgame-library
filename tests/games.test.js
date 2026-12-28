@@ -578,3 +578,5 @@ test('사용자가 제공한 최신 상자 사진 8종과 버팔로 체스 소�
  }
  const buffalo=getGameDetails('candidate-127');assert.equal(buffalo.age,'8세 이상');assert.equal(buffalo.duration,'15분');assert.equal(buffalo.players,'2명');
 });
+
+ test('렉시오 클래식 실물 앞면 사진',()=>{const ref=boxImages['lectio-classic'];assert.equal(ref.localImage,'images/products/lectio-classic.webp');assert.equal(ref.displayRotation,undefined);const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');});
