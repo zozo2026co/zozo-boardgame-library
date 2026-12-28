@@ -36,6 +36,13 @@ with sync_playwright() as p:
             assert stats and all(abs(s['actual']-s['expected'])<1.1 and s['width']<=.83 for s in stats),stats
 
         page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
+    # Tenth panel uses actual painted artwork variants in three distinct rows.
+    assert page.get_by_role('button',name='제10폭 쪽빛 동백').get_attribute('aria-current')=='true'
+    cards=page.locator('.future-box .sprite-box-face')
+    assert cards.count()==9
+    combinations=cards.evaluate_all("els=>els.map(e=>[e.dataset.template,e.dataset.color])")
+    assert len(set(tuple(v) for v in combinations))==6,combinations
+    assert len(set(v[0] for v in combinations))==3,combinations
     page.get_by_role('button',name='제9폭 매화 문방').click()
     expect(page.locator('[data-game="ticket-ride-10th"]')).to_be_visible()
     expect(page.locator('[data-game="lectio-classic"]')).to_be_visible()

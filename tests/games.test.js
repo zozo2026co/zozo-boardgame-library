@@ -373,7 +373,7 @@ test('티켓 투 라이드 10주년 독립판은 기본판과 유럽판을 보�
 });
 
 import {planCatalogRevisions,applyCatalogRevisions,retiredCoyoteStock,retiredPenguinStock} from '../src/lib/catalogRevisions.js';
-import {paletteConflicts} from '../src/data/expandedPalette.js';
+import {paletteConflicts,placementColor} from '../src/data/expandedPalette.js';
 test('메트로를 트렌스 유로파 독립 ID로 교체하고 개인 사진이나 메모는 보존',async()=>{
  const old={...games.find(g=>g.id==='trans-europa'),id:'metro',title:'메트로',english:'Metro',description:'파리 지하철의 철도 노선을 연결하는 타일 게임.'},six=games.find(g=>g.id==='six-nimmt'),horn=allExtraStock.find(g=>g.id==='candidate-118');
  const original=[old,six,horn];
@@ -542,4 +542,29 @@ test('렉시오 클래식: 제9폭 코요테 원래 자리, 228종, 이전 컬�
  assert.equal((await applyLectioOnce({...options,current:db})).length,228);assert.equal(map.get(lectioMarkerKey('lectio-test')),'1');
  db=db.filter(g=>g.id!==lectio.id);assert.equal((await applyLectioOnce({...options,current:db})).length,227);
  assert.deepEqual(missingExpansion([{...lectio,id:'my-lectio',title:'렉시오 클래식',english:'Lexio'}],[lectio]),[]);
+});
+
+
+test('제10폭: 세 선반의 9종에 가로·세로형 및 6가지 색상, 기존 크기 분류와 사용자 지정 보존',()=>{
+ const initial=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
+ const p=makeExpandedPanels(all)[9];assert.equal(p.artwork,'minhwa-chaekgado-10-reserve.webp');
+ assert.equal(p.placements.length,9);
+ const shelves=[360,640,916];
+ for(const bottom of shelves)assert.equal(p.placements.filter(a=>Math.abs(a.y+a.h-bottom)<.01).length,3);
+ assert.equal(new Set(p.placements.map(placementColor)).size,6);
+ assert.deepEqual(paletteConflicts(p.placements),[]);
+ assert.equal(new Set(p.placements.map(a=>getBoxTemplate(a.visualGame).id)).size,3);
+ assert.ok(p.placements.some(a=>a.game.size==='large'&&a.h>a.w));
+ assert.ok(p.placements.some(a=>a.game.size==='medium'&&a.w>a.h));
+ for(const a of p.placements){
+  assert.equal(a.game.size,a.visualGame.size);
+  assert.ok(a.w>100&&a.h>100&&a.x>=65&&a.y>=92&&a.x+a.w<=1460&&a.y+a.h<=916);
+  for(const b of p.placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.y+a.h<=b.y+.001||b.y+b.h<=a.y+.001);
+ }
+ const changed=all.map(g=>g.id==='puerto-rico'?{...g,boxTemplate:'coral-plum',boxColor:'ink'}:g);
+ const selected=makeExpandedPanels(changed)[9].placements.find(a=>a.game.id==='puerto-rico');
+ assert.equal(selected.visualGame.boxTemplate,'coral-plum');assert.equal(selected.visualGame.boxColor,'ink');
+ const after=makeExpandedPanels(all.filter(g=>g.id!=='om-nom-nom'))[9];
+ assert.deepEqual(after.placements,p.placements.filter(a=>a.game.id!=='om-nom-nom'));
 });

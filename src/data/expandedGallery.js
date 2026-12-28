@@ -46,6 +46,37 @@ function packRows(rows,queue){
  }
  return placements;
 }
+// The approved tenth painting has three clear shelves and three ornamental
+// objects. Use a stable display plan for the nine owned titles instead of
+// packing identical size classes in catalog order. Display choices are never
+// written back to the collection, and the background art is unmodified.
+const tenthBays={
+ 'puerto-rico':{bay:bounds(75,92,465,360),boxTemplate:'gold-chrysanthemum',boxColor:'accent'},
+ 'om-nom-nom':{bay:bounds(480,92,645,360),boxTemplate:'jade-bamboo',boxColor:'original'},
+ 'bruxelles-1893':{bay:bounds(655,92,1085,360),boxTemplate:'gold-chrysanthemum',boxColor:'ink'},
+ 'sushi-wasabi':{bay:bounds(350,416,725,640),boxTemplate:'gold-chrysanthemum',boxColor:'original'},
+ 'terraforming-mars-amazonis':{bay:bounds(740,416,1000,640),boxTemplate:'gold-chrysanthemum',boxColor:'accent',title:'아마조니스',english:'& 보레알리스'},
+ 'notre-dame':{bay:bounds(1020,416,1450,640),boxTemplate:'coral-plum',boxColor:'original'},
+ 'speicherstadt':{bay:bounds(85,690,455,916),boxTemplate:'gold-chrysanthemum',boxColor:'ink'},
+ 'streams-metro':{bay:bounds(470,690,655,916),boxTemplate:'coral-plum',boxColor:'accent'},
+ 'ciub':{bay:bounds(680,690,1010,916),boxTemplate:'gold-chrysanthemum',boxColor:'original'}
+};
+function curatedTenth(queue){
+ const result=[];
+ for(let i=0;i<queue.length;){
+  const game=queue[i],plan=tenthBays[game.id];
+  if(!plan){i++;continue;}
+  const {bay,boxTemplate,boxColor,title,english}=plan;
+  const custom=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor);
+  const compatible=getBoxShape(game)==='rectangle';
+  const visualGame={...game,...(!custom&&compatible?{boxTemplate,boxColor}:{}),...(title&&game.title==='테라포밍 마스: 아마조니스 & 보레알리스'?{title,english}:{})};
+  const d=dimensions(visualGame),ratio=d.w/d.h,w=Math.min(d.w,bay.w,bay.h*ratio),h=w/ratio;
+  result.push({game,visualGame,x:bay.x+(bay.w-w)/2,y:bay.y+bay.h-h,w,h});
+  queue.splice(i,1);
+ }
+ return result;
+}
+
 // Anniversary edition is recognized by title as well as its stock ID (manual registration).
 const isAnniversary=g=>g.id==='ticket-ride-10th'||[g.title,g.english].some(t=>['티켓투라이드10주년기념판','티켓투라이드10주년기념','티켓투라이드10주년','tickettoride10thanniversaryedition','tickettoride10thanniversary'].includes(String(t||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'')));
 const anniversaryPatch={tag:'span',className:'scenic-patch',style:{position:'absolute',left:'4.7%',top:'8.2%',width:'22%',height:'29.2%',zIndex:'0'},children:[{tag:'span',className:'wood-crop scenic-grain',children:[{tag:'img',image:'minhwa-chaekgado-9.webp',style:{width:'454.54545%',height:'342.46575%',left:'-220%',top:'-28.08219%'}}]}]};
@@ -114,7 +145,9 @@ export function makeExpandedPanels(games){
  if(!available.length){const last=panels.findLastIndex(p=>p.games.some(Boolean));return panels.slice(0,Math.max(7,last+1));}
  for(const design of reserve){
   if(!available.length)break;
-  const placements=packRows(design.rows,available);
+  const curated=design===reserve[0]?curatedTenth(available):[];
+  // Additional games start on the subsequent reserve painting; never rearrange these nine bays.
+  const placements=curated.length?curated:packRows(design.rows,available);
   panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game),decorations:[]});
  }
  // A collection may grow beyond the approved thirteenth panel.
