@@ -50,3 +50,7 @@
 
 /* Four-syllable title: keep the word together without hiding the painted motif. */
 .draft-box[data-game="candidate-76"] .standing-title{width:max-content;max-width:80%;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;padding:2% 3%}
+
+/* Match the Korean nameplates of the approved ninth painting on all later shelves. */
+.gallery-korean-only .sprite-box-english,.gallery-korean-only .painted-english,.gallery-korean-only .box-english{display:none!important}
+.gallery-korean-only .sprite-box-title,.gallery-korean-only .standing-title,.gallery-korean-only .slim-title,.gallery-korean-only .vessel-title,.gallery-korean-only .sprite-box-caption,.gallery-korean-only .box-title,.gallery-korean-only .photo-title{font-weight:500}

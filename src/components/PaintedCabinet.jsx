@@ -72,7 +72,7 @@ export default function PaintedCabinet({games}){
  return <div className="gallery-exhibit">
   <div className="gallery-stage" onKeyDown={e=>{if(e.target!==e.currentTarget||zoom)return;if(e.key==='ArrowLeft'){e.preventDefault();navigate(-1)}if(e.key==='ArrowRight'){e.preventDefault();navigate(1)}}} tabIndex={0} aria-label="작품 전환">
    <button className="gallery-arrow prev" aria-label="이전 폭" disabled={current===0} onClick={()=>navigate(-1)}>‹</button>
-   <div className="gallery-art">{panel.artwork?<Painting key={panel.artwork} panel={panel} zoom={zoom} onNavigate={navigate}/>:<ExpansionShelf games={panel.games} green={current%2===1}/>}</div>
+   <div className={"gallery-art"+(current>=8?" gallery-korean-only":"")}>{panel.artwork?<Painting key={panel.artwork} panel={panel} zoom={zoom} onNavigate={navigate}/>:<ExpansionShelf games={panel.games} green={current%2===1}/>}</div>
    <button className="gallery-arrow next" aria-label="다음 폭" disabled={current===count-1} onClick={()=>navigate(1)}>›</button>
   </div>
   <div className="gallery-controls">

@@ -362,14 +362,14 @@ test('신규 지도 확장 및 기존 217종, 사진과 중복 방지 보존',()
  for(const name of ['200-games','chameleon'])assert.ok(fs.existsSync(new URL('../public/images/products/'+name+'.webp',import.meta.url)));
 });
 
-test('티켓 투 라이드 10주년 독립판은 기본판과 유럽판을 보존하며 제9폭에 대형 상자로 배치',()=>{
+test('티켓 투 라이드 10주년 독립판은 기본판과 유럽판을 보존하며 제10폭에 대형 상자로 배치',()=>{
  const clean=planCatalogCleanup(games,games).games;
  const all=[...clean,...missingExpansion(clean,allExtraStock)];
  const anniversary=all.find(g=>g.id==='ticket-ride-10th');
  assert.equal(anniversary.size,'large');assert.equal(anniversary.shape,'square');
  assert.ok(all.some(g=>g.id==='ticket-ride'));assert.ok(all.some(g=>g.id==='ticket-europe'));
- const panels=makeExpandedPanels(all);assert.equal(panels[8].games.some(g=>g.id===anniversary.id),true);
- assert.deepEqual(panels.slice(0,9).map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,28]);
+ const panels=makeExpandedPanels(all);assert.equal(panels[9].games.some(g=>g.id===anniversary.id),true);
+ assert.deepEqual(panels.slice(0,9).map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,27]);
 });
 
 import {planCatalogRevisions,applyCatalogRevisions,retiredCoyoteStock,retiredPenguinStock} from '../src/lib/catalogRevisions.js';
@@ -384,20 +384,20 @@ test('메트로를 트렌스 유로파 독립 ID로 교체하고 개인 사진�
  let db=[...original];const repo={append:async a=>db.push(...a),list:async()=>[...db],removeStock:async g=>{db=db.filter(x=>x!==g)}};
  const result=await applyCatalogRevisions(repo,db);assert.deepEqual(new Set(result.map(g=>g.id)),new Set(['six-nimmt','trans-europa']));
 });
-test('220종: 제9폭 티켓 10주년판, 인접 동일 색상 없음, 원본 6폭 자리 보존',()=>{
+test('220종: 제10폭 티켓 10주년판, 인접 동일 색상 없음, 원본 6폭 자리 보존',()=>{
  const initial=planCatalogCleanup(games,games).games;
  const all=planCatalogRevisions([...initial,...missingExpansion(initial,allExtraStock)]).games;
  const panels=makeExpandedPanels(all);
  assert.equal(all.length,220);
- assert.deepEqual(panels.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,28,2]);
+ assert.deepEqual(panels.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,27,3]);
  assert.equal(panels[1].games.find(g=>g?.id==='trans-europa').title,'트렌스 유로파');
  assert.ok(!all.some(g=>g.id==='metro'||g.id==='candidate-118'));
  for(const p of panels.slice(6,9))assert.deepEqual(paletteConflicts(p.placements),[]);
- const anniversary=panels[8].placements.find(p=>p.game.id==='ticket-ride-10th');
+ const anniversary=panels[9].placements.find(p=>p.game.id==='ticket-ride-10th');
  assert.ok(anniversary.w>=260&&anniversary.h>=250);
- assert.ok(panels[8].placements.filter(p=>p!==anniversary).every(p=>p.x>=anniversary.x+anniversary.w||p.y>=anniversary.y+anniversary.h||p.x+p.w<=anniversary.x||p.y+p.h<=anniversary.y));
+ assert.ok(panels[9].placements.filter(p=>p!==anniversary).every(p=>p.x>=anniversary.x+anniversary.w||p.y>=anniversary.y+anniversary.h||p.x+p.w<=anniversary.x||p.y+p.h<=anniversary.y));
  const manual=all.map(g=>g.id==='ticket-ride-10th'?{...g,id:'manual-anniversary',title:'티켓 투 라이드 10주년',size:'medium',shape:'rectangle'}:g);
- assert.equal(makeExpandedPanels(manual)[8].placements.find(p=>p.game.id==='manual-anniversary').visualGame.shape,'square');
+ assert.equal(makeExpandedPanels(manual)[9].placements.find(p=>p.game.id==='manual-anniversary').visualGame.shape,'square');
 });
 
 test('전체 기본 소장 자료 227종 중 220종에 규칙 요약이 있으며 나머지 7종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;assert.equal(all.length,227);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,7);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','candidate-42','candidate-90','candidate-150','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
@@ -411,7 +411,7 @@ test('누락 7종은 제10폭에만 추가되며 앞선 9폭의 원본과 배치
  assert.equal(next.length,227);assert.ok(isGameList(next));
  const before=makeExpandedPanels(old),after=makeExpandedPanels(next);
  assert.deepEqual(after.slice(0,9),before.slice(0,9));
- assert.deepEqual(after[9].games.slice(2).map(g=>g.id),recoveredCatalogIds);
+ assert.deepEqual(after[9].games.slice(3).map(g=>g.id),recoveredCatalogIds);
  for(const p of after[9].placements)for(const q of after[9].placements.filter(q=>q!==p))assert.ok(p.x+p.w<=q.x+.001||q.x+q.w<=p.x+.001||p.y+p.h<=q.y+.001||q.y+q.h<=p.y+.001);
  for(const id of recoveredCatalogIds){assert.equal(getGameDetails(id).rules.length,3);assert.ok(fs.existsSync(new URL('../public/'+boxImages[id].localImage,import.meta.url)));}
 });
@@ -497,9 +497,10 @@ test('사용자가 승인한 코요테 제외: 신규 등록·이전 기본행·
  const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;
  assert.equal(all.length,227);
  const before=makeExpandedPanels([...all,retiredCoyoteStock]),after=makeExpandedPanels(all);
- assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,28,9]);
+ assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,27,10]);
  assert.deepEqual(before.slice(0,8),after.slice(0,8));
- assert.deepEqual(before[8].placements.filter(p=>p.game.id!==retiredCoyoteStock.id),after[8].placements);
+ const stationary=p=>p.placements.filter(a=>![retiredCoyoteStock.id,'candidate-126','candidate-128'].includes(a.game.id));
+ assert.deepEqual(stationary(before[8]),stationary(after[8]));
  assert.deepEqual(before[9],after[9]);
  let db=[...all,retiredCoyoteStock];const repo={list:async()=>db,removeStock:async g=>{db=db.filter(x=>x!==g)}};
  const result=await applyCatalogRevisions(repo,db);assert.deepEqual(result,all);
@@ -516,7 +517,7 @@ test('펭귄 삭제: 기존 기본행 제거, 사용자 편집 보존, 자동 �
  assert.deepEqual(missingExpansion([], [retiredPenguinStock]),[]);
  const before=makeExpandedPanels([...all,retiredPenguinStock]),after=makeExpandedPanels(all);
  const geometry=p=>p.placements.map(({game,x,y,w,h})=>({id:game.id,x,y,w,h})).filter(p=>p.id!==retiredPenguinStock.id);
- assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,28,9]);
+ assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,27,10]);
  for(let i=6;i<10;i++)assert.deepEqual(geometry(before[i]),geometry(after[i]));
  let db=[...all,retiredPenguinStock];const repo={list:async()=>db,removeStock:async g=>{db=db.filter(x=>x!==g)}};
  assert.deepEqual(await applyCatalogRevisions(repo,db),all);
@@ -534,7 +535,7 @@ test('렉시오 클래식: 제9폭 코요테 원래 자리, 228종, 이전 컬�
  const old=makeExpandedPanels([...previous,retiredCoyoteStock]),after=makeExpandedPanels(all);
  const slot=old[8].placements.find(p=>p.game.id===retiredCoyoteStock.id),now=after[8].placements.find(p=>p.game.id===lectio.id);
  assert.ok(now);for(const k of ['x','y','w','h'])assert.equal(now[k],slot[k]);
- assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,29,9]);
+ assert.deepEqual(after.map(p=>p.games.filter(Boolean).length),[22,22,22,22,22,22,29,29,28,10]);
  for(let i=6;i<10;i++)assert.deepEqual(old[i].placements.filter(p=>p.game.id!==retiredCoyoteStock.id),after[i].placements.filter(p=>p.game.id!==lectio.id));
  const d=getGameDetails(lectio.id);assert.equal(d.players,'2~5명');assert.equal(d.age,'6세 이상');assert.equal(d.duration,'약 20분');assert.equal(d.rules.length,3);
  let db=[...previous];const repository={list:async()=>db,append:async rows=>db.push(...rows)};const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
@@ -545,20 +546,20 @@ test('렉시오 클래식: 제9폭 코요테 원래 자리, 228종, 이전 컬�
 });
 
 
-test('제10폭: 세 선반의 9종에 가로·세로형 및 6가지 색상, 기존 크기 분류와 사용자 지정 보존',()=>{
+test('제10폭: 세 선반의 10종에 가로·세로형 및 6가지 색상, 기존 크기 분류와 사용자 지정 보존',()=>{
  const initial=planCatalogCleanup(games,games).games;
  const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
  const p=makeExpandedPanels(all)[9];assert.equal(p.artwork,'minhwa-chaekgado-10-reserve.webp');
- assert.equal(p.placements.length,9);
+ assert.equal(p.placements.length,10);
  const shelves=[360,640,916];
- for(const bottom of shelves)assert.equal(p.placements.filter(a=>Math.abs(a.y+a.h-bottom)<.01).length,3);
+ for(const [i,bottom] of shelves.entries())assert.equal(p.placements.filter(a=>Math.abs(a.y+a.h-bottom)<.01).length,[4,3,3][i]);
  assert.equal(new Set(p.placements.map(placementColor)).size,6);
  assert.deepEqual(paletteConflicts(p.placements),[]);
- assert.equal(new Set(p.placements.map(a=>getBoxTemplate(a.visualGame).id)).size,3);
+ assert.equal(new Set(p.placements.map(a=>getBoxTemplate(a.visualGame).id)).size,4);
  assert.ok(p.placements.some(a=>a.game.size==='large'&&a.h>a.w));
  assert.ok(p.placements.some(a=>a.game.size==='medium'&&a.w>a.h));
  for(const a of p.placements){
-  assert.equal(a.game.size,a.visualGame.size);
+  assert.equal(a.game.size,a.visualGame.size);assert.equal(a.visualGame.english,'');
   assert.ok(a.w>100&&a.h>100&&a.x>=65&&a.y>=92&&a.x+a.w<=1460&&a.y+a.h<=916);
   for(const b of p.placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.y+a.h<=b.y+.001||b.y+b.h<=a.y+.001);
  }
@@ -585,9 +586,23 @@ test('사용자가 제공한 최신 상자 사진 8종과 버팔로 체스 소�
  const initial=planCatalogCleanup(games,games).games;
  const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
  const panel=makeExpandedPanels(all)[8];
- const ids=['candidate-137','lectio-classic','candidate-119','candidate-126','candidate-128'];
+ const ids=['candidate-137','lectio-classic','candidate-126','candidate-128'];
  const stack=ids.map(id=>panel.placements.find(p=>p.game.id===id));
  assert.ok(stack.every(Boolean));for(let i=1;i<stack.length;i++){const below=stack[i-1],above=stack[i];assert.ok(Math.abs(above.y+above.h-below.y)<3,'support contact: '+ids[i]);assert.ok(above.x>=below.x-3&&above.x+above.w<=below.x+below.w+3,'supported width: '+ids[i]);}
  assert.ok(stack.at(-1).y>=410);assert.ok(panel.decorations.some(d=>d.className==='finishing-ornament'&&d.style.left==='81.44%'));
- assert.equal(panel.games.length,29);
+ const chicken=panel.placements.find(p=>p.game.id==='candidate-119'),wolf=panel.placements.find(p=>p.game.id==='candidate-144');
+ assert.ok(Math.abs(chicken.y+chicken.h-wolf.y)<3&&chicken.x>=wolf.x&&chicken.x+chicken.w<=wolf.x+wolf.w);
+ assert.equal(panel.games.length,28);
+});
+
+import {isAnniversaryGame,findBoxPhotoReference} from '../src/data/photoReference.js';
+test('직접 등록한 10주년판도 제10폭과 제공된 사진에 연결하고 별도 소장 기록은 보존',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...clean,...missingExpansion(clean,latestExtraStock)]).games;
+ const original=all.find(g=>g.id==='ticket-ride-10th');
+ const manual={...original,id:'manual-anniversary-extra',title:'티켓투라이드 10주년 기념판 (2014)',english:''};
+ assert.ok(isAnniversaryGame(manual));assert.equal(findBoxPhotoReference(manual,boxImages,expansionBoxImages),boxImages['ticket-ride-10th']);
+ assert.ok(!isAnniversaryGame({title:'티켓 투 라이드 유럽 15주년'}));
+ const panel=makeExpandedPanels([...all,manual])[9];assert.equal(panel.games.filter(isAnniversaryGame).length,2);
+ assert.equal(panel.games.length,11);
 });

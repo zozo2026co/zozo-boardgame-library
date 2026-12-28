@@ -16,7 +16,7 @@ with sync_playwright() as p:
         print("Footer:", page.locator('footer').all_text_contents())
         raise
     page.get_by_role('button',name='제9폭 매화 문방').wait_for()
-    for number, title, n in [(1,'채색 화조',22),(2,'석록 청화',22),(3,'청금 모란',22),(4,'진홍 금채',22),(5,'자운 화초',22),(6,'비취 매화',22),(7,'황갈빛 연화 청자',29),(8,'모란 청화',29),(9,'매화 문방',29),(10,'쪽빛 동백',9)]:
+    for number, title, n in [(1,'채색 화조',22),(2,'석록 청화',22),(3,'청금 모란',22),(4,'진홍 금채',22),(5,'자운 화초',22),(6,'비취 매화',22),(7,'황갈빛 연화 청자',29),(8,'모란 청화',29),(9,'매화 문방',28),(10,'쪽빛 동백',10)]:
         page.get_by_role('button',name=f'제{number}폭 {title}').click()
         page.locator('.artwork-ready').wait_for()
         selector='.painted-game' if number<=6 else '.future-box'
@@ -39,12 +39,15 @@ with sync_playwright() as p:
     # Tenth panel uses actual painted artwork variants in three distinct rows.
     assert page.get_by_role('button',name='제10폭 쪽빛 동백').get_attribute('aria-current')=='true'
     cards=page.locator('.future-box .sprite-box-face')
-    assert cards.count()==9
-    combinations=cards.evaluate_all("els=>els.map(e=>[e.dataset.template,e.dataset.color])")
-    assert len(set(tuple(v) for v in combinations))==6,combinations
-    assert len(set(v[0] for v in combinations))==3,combinations
-    page.get_by_role('button',name='제9폭 매화 문방').click()
+    assert cards.count()==10
+    assert page.locator('.future-box .sprite-box-english:visible').count()==0
+    assert page.locator('.future-box .sprite-box-title').first.evaluate('e=>getComputedStyle(e).fontWeight')=='500'
     expect(page.locator('[data-game="ticket-ride-10th"]')).to_be_visible()
+    combinations=cards.evaluate_all("els=>els.map(e=>[e.dataset.template,e.dataset.color])")
+    assert len(set(tuple(v) for v in combinations))==7,combinations
+    assert len(set(v[0] for v in combinations))==4,combinations
+    page.get_by_role('button',name='제9폭 매화 문방').click()
+    expect(page.locator('[data-game="ticket-ride-10th"]')).to_have_count(0)
     expect(page.locator('[data-game="lectio-classic"]')).to_be_visible()
     for width,height in [(1440,900),(390,844)]:
         page.set_viewport_size({'width':width,'height':height})
