@@ -568,3 +568,13 @@ test('제10폭: 세 선반의 9종에 가로·세로형 및 6가지 색상, 기�
  const after=makeExpandedPanels(all.filter(g=>g.id!=='om-nom-nom'))[9];
  assert.deepEqual(after.placements,p.placements.filter(a=>a.game.id!=='om-nom-nom'));
 });
+
+
+test('사용자가 제공한 최신 상자 사진 8종과 버팔로 체스 소장판 사양',()=>{
+ const photos={'burgundy':'burgundy-2019','ticket-ride-10th':'ticket-ride-10th','notre-dame':'notre-dame','bruxelles-1893':'bruxelles-1893','sushi-wasabi':'sushi-wasabi','ciub':'ciub','om-nom-nom':'om-nom-nom','speicherstadt':'speicherstadt'};
+ for(const [id,file] of Object.entries(photos)){
+  const ref=boxImages[id];assert.equal(ref.localImage,'images/products/'+file+'.webp');assert.equal(ref.displayRotation,undefined,id);
+  assert.match(ref.source,/사용자 제공/);const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');
+ }
+ const buffalo=getGameDetails('candidate-127');assert.equal(buffalo.age,'8세 이상');assert.equal(buffalo.duration,'15분');assert.equal(buffalo.players,'2명');
+});
