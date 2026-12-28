@@ -580,3 +580,14 @@ test('사용자가 제공한 최신 상자 사진 8종과 버팔로 체스 소�
 });
 
  test('렉시오 클래식 실물 앞면 사진',()=>{const ref=boxImages['lectio-classic'];assert.equal(ref.localImage,'images/products/lectio-classic.webp');assert.equal(ref.displayRotation,undefined);const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');});
+
+ test('제9폭 오른쪽 중단: 소형 상자가 받침 위에 밀착하고 빈 위 칸에는 문방 장식',()=>{
+ const initial=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
+ const panel=makeExpandedPanels(all)[8];
+ const ids=['candidate-137','lectio-classic','candidate-119','candidate-126','candidate-128'];
+ const stack=ids.map(id=>panel.placements.find(p=>p.game.id===id));
+ assert.ok(stack.every(Boolean));for(let i=1;i<stack.length;i++){const below=stack[i-1],above=stack[i];assert.ok(Math.abs(above.y+above.h-below.y)<3,'support contact: '+ids[i]);assert.ok(above.x>=below.x-3&&above.x+above.w<=below.x+below.w+3,'supported width: '+ids[i]);}
+ assert.ok(stack.at(-1).y>=410);assert.ok(panel.decorations.some(d=>d.className==='finishing-ornament'&&d.style.left==='81.44%'));
+ assert.equal(panel.games.length,29);
+});
