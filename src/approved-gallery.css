@@ -58,6 +58,7 @@
 /* Tenth-panel nameplates only; preserve the approved first nine paintings. */
 .draft-box:is([data-panel="쪽빛 동백"],[data-panel="연비취 붓꽃"],[data-panel="홍토빛 수국"],[data-panel="꿀빛 진달래"]){font-size:clamp(3px,1.16cqw,18px)}
 .draft-box:is([data-panel="쪽빛 동백"],[data-panel="연비취 붓꽃"],[data-panel="홍토빛 수국"],[data-panel="꿀빛 진달래"]) .sprite-box-title{font-size:min(1em,13.5cqw);white-space:pre-line}
+.draft-box[data-panel="쪽빛 동백"][data-game="puerto-rico"] .sprite-box-title{font-size:min(1em,5.0cqw);white-space:nowrap}
 .draft-box[data-panel="쪽빛 동백"][data-game="sushi-wasabi"] .sprite-box-title{font-size:1em}
 .draft-box[data-panel="쪽빛 동백"][data-game="streams-metro"] .sprite-box-title{font-size:min(1em,12.5cqw)}
 .draft-box[data-panel="쪽빛 동백"][data-game="om-nom-nom"] .sprite-box-caption{width:81%!important}
