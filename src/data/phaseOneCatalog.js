@@ -56,7 +56,7 @@ export const catalogCompletionIntroductions={
  "candidate-114":"여러 색의 숫자 카드를 연속된 방향으로 배치하는 켈티스의 카드 게임입니다. 각 줄을 언제 시작하고 종료할지 전략적으로 결정합니다.",
  "candidate-115":"주사위에 표시된 콩을 조합해 수확 주문을 달성하는 보난자 계열 게임입니다. 상대의 주사위 결과도 활용해 콩 돈을 모읍니다.",
  "candidate-116":"보난자에 새로운 콩과 추가 전략을 도입하는 하이 본 플러스 확장입니다. 기본판의 거래와 수확을 바탕으로 새로운 점수 획득 방법을 활용합니다.",
- "candidate-154":"보드게임 퍼블리싱 아카데미(Board Game Publishing Academi) 표기의 아이스크림 카드 게임입니다. 아이스크림을 소재로 한 소장 틴케이스 판으로, 정확한 진행 방법과 승리 조건은 설명서 확인이 필요합니다.",
+ "candidate-154":"보드게임 퍼블리싱 아카데미 2013년 1기 졸업작품인 아이스크림(Ice Cream) 카드 게임입니다. 현재 우보펀앤런의 스쿱스(Scoops)로 재출시되었으며, 자신만의 아이스크림을 만드는 카드 배치와 눈치 게임입니다.",
  "candidate-155":"숫자와 특수 기호의 조합을 제출해 중앙 더미의 획득을 경쟁하는 블랙 스완입니다. 팀 플레이와 특수 기호의 점수 조건이 전략에 영향을 줍니다.",
  "candidate-151":"주제와 글자에 맞는 단어를 즉석에서 생각하는 언어 순발력 게임입니다. 다른 사람보다 빠르게 다양한 답을 제시해 점수를 얻습니다.",
  "candidate-79":"사탕 왕국을 여행하며 색깔 지시에 따라 전진하는 어린이 경주 게임입니다. 읽기나 복잡한 계산 없이 차례와 색상 구분을 연습합니다.",
@@ -64,7 +64,7 @@ export const catalogCompletionIntroductions={
  "candidate-40":"곡괭이로 탑을 두드려 보석을 얻는 조작 게임입니다. 보석만 떨어뜨려 점수를 얻고 중심 원반을 건드려 감점되는 상황을 피합니다.",
  "candidate-41":"팬케이크의 토핑을 기억하고 뒤집힌 카드의 그림을 맞히는 어린이 게임입니다. 여러 그림의 위치와 특징을 빠르게 기억해야 합니다.",
  "candidate-117":"날씨 카드와 수위 변화 속에서 구명환을 지키는 카드 게임입니다. 다른 플레이어의 숫자 선택을 예상하며 홍수에서 살아남는 전략을 세웁니다.",
- "candidate-121":"랜드로드라는 제목으로 소장 목록에 등록된 게임입니다. 동명의 여러 게임을 구별할 수 있는 소장판 표지나 제작사 정보 확인 후 상세 소개를 확정합니다.",
+ "candidate-121":"건물주가 되어 아파트를 건설하고 세입자를 받아 임대료를 벌어들이는 풍자적인 경제 카드 게임입니다. 양면 카드와 특수 행동을 활용해 수익을 높이고 상대의 건물 운영을 방해합니다. 소장판은 1998년 ABACUSSPIELE·Rio Grande Games 영어판입니다.",
  "candidate-119":"농장에 숨은 동물의 위치와 색깔을 재빨리 찾아내는 관찰·기억 카드 게임입니다. 정답 카드에 빠르게 손을 대어 자기 짚 더미에 동물을 모읍니다.",
  "candidate-123":"같은 색이나 숫자, 기호의 카드를 내며 손패를 먼저 없애는 가족 카드 게임입니다. 방향 전환과 특수 카드로 상대의 진행에 영향을 줍니다.",
  "candidate-156":"선물을 주고받으면서 어떤 선물이 자신에게 유리한지 추측하는 카드 게임입니다. 상대의 의도를 읽으며 좋은 선물을 확보하는 것이 중요합니다.",
@@ -165,7 +165,7 @@ export function getGameIntroduction(game){
  return (!current||stockPlaceholders.has(current))&&reference?reference:current;
 }
 // The Korean edition's official page identifies the original title.
-export function getReferenceEnglish(game){return game?.english?.trim()||(game?.id==='candidate-135'?'Itchy Feet: The Travel Game':game?.id==='candidate-150'?'What the Fake?!':'');}
+export function getReferenceEnglish(game){return game?.english?.trim()||(game?.id==='candidate-135'?'Itchy Feet: The Travel Game':game?.id==='candidate-150'?'What the Fake?!':game?.id==='candidate-154'?'Ice Cream':game?.id==='candidate-121'?'Landlord!':'');}
 const src=(label,url)=>({label,url});
 export const catalogCompletionDetailUpdates={
  "candidate-87":{"duration":"약 10분","sources":[{"label":"기본판 참고 사양","url":"https://boardgamegeek.com/boardgame/99219"}]},
@@ -236,6 +236,8 @@ export const phaseOneDetailUpdates={
  'uno-disney':{players:'2~4명',duration:'약 10분 (My First UNO 참고값)',publisher:'Mattel',year:'2009년 제품 정보',sources:[src('미키 마우스 클럽하우스 공식 설명서','https://service.mattel.com/instruction_sheets/n5831-0920.pdf'),src('My First UNO 기본판 시간','https://boardgamegeek.com/boardgame/9090')]}
 };
 export const phaseOneNewDetails={
+ 'candidate-154':{"players":"3~6명","age":"8세 이상","duration":"20분","publisher":"보드게임 퍼블리싱 아카데미(BGPA)","year":"2013년 1기 졸업작품","rules":["후속판 스쿱스 기준: 각자 아이스크림 콘 카드를 받고 뒷면의 목표 재료를 다른 사람에게 숨깁니다.","차례마다 카드를 뽑아 자신의 콘 위에 쌓거나 맨 위 카드를 교체하거나 다른 사람의 콘에 놓으며 목표 재료를 모읍니다.","모두 콘 위에 아이스크림을 다섯 장 쌓으면 목표 재료와 일치하는 요소는 가점, 그렇지 않은 요소는 감점하여 점수를 비교합니다."],"sources":[{"label":"우보펀앤런 스쿱스 국내 제품 정보","url":"https://www.popcone.co.kr/goods/goods_view.php?goodsNo=39483"},{"label":"동일 디자이너의 2015년 출시판 정보 및 진행 요약","url":"https://tarsasjatekok.com/tarsasjatek/ice-cream-2015"},{"label":"Ice Cream (2015) 게임 정보","url":"https://boardgamegeek.com/boardgame/186437/ice-cream"}],"note":"소장 실물 상자 뒷면 기준: Jun-Hwan Mun(디자인), Mi-Na Park(일러스트), 3~6명·8세 이상·20분. 현재 우보펀앤런의 스쿱스(Scoops)로 재출시되었으며 후속판은 2~6명·6세 이상·20분입니다. 위 규칙 요약은 후속판 기준이며 2013년 졸업작품 설명서와의 세부 차이는 아직 확인되지 않았습니다."},
+ 'candidate-121':{"players":"2~6명","age":"10세 이상","duration":"20분","publisher":"ABACUSSPIELE / Rio Grande Games","year":"1998년 영어판","rules":["각자 카드 5장과 5달러를 가지고 시작합니다. 건물 상태와 불법 점유자를 먼저 확인한 다음 원하는 만큼 카드를 사용해 아파트와 지붕을 건설하고 세입자를 입주시킵니다.","양면 카드 중 건물 면 또는 세입자·개조·특수 행동 면을 골라 활용합니다. 차례의 카드 사용을 마치면 임대료를 받고, 그 차례에 받은 임대료 한도 내에서 새 카드를 구매할 수 있습니다.","2~4인에서는 카드 더미가 처음 소진되고, 5~6인에서는 버린 카드를 다시 섞어 두 번째로 소진되면 각자 마지막 차례를 한 번씩 진행합니다. 가장 많은 돈을 보유한 사람이 승리합니다."],"sources":[{"label":"1998년 Rio Grande Games 영문 설명서","url":"https://paperzz.com/doc/7322638/landlord----rio-grande-games"},{"label":"1998년판 제품 사양 및 디자이너 정보","url":"https://www.luding.org/cgi-bin/GameData.py/ENgameid/10384"}],"note":"사용자 제공 실물 상자 뒷면 기준: Friedemann Friese 디자인, 카드 110장과 규칙서, Art.-Nr. 68972, 독일 제조. 1998년 ABACUSSPIELE / Rio Grande Games 판본입니다."},
  'candidate-150':{"players":"3~8명","age":"10세 이상","duration":"약 30분 (원판 참고)","publisher":"행복한바오밥 / Cocktail Games","year":"2014년 9월 제조 표기","rules":["참가자에게 진짜 예술가와 가짜 예술가 역할을 배정하고 주제 카드에서 이번 라운드의 주제를 정합니다. 모두 동시에 주제에 해당하는 그림 세 개를 그립니다.","마지막 한 사람을 제외한 모두가 그리기를 마치면 그림을 공개합니다. 진짜 예술가는 다른 사람과 겹치지 않는 유효한 그림마다 1점, 가짜 예술가는 진짜 예술가와 일치하는 유효한 그림마다 1점을 얻습니다.","기본 방식에서는 가짜 예술가 역할을 각자 한 번씩 맡을 때까지 진행하며, 총점이 가장 높은 사람이 승리합니다. 익숙해지면 역할을 숨기는 방식도 즐길 수 있습니다."],"sources":[{"label":"Cocktail Games 공식 설명서","url":"https://www.cocktailgames.com/wp-content/uploads/2016/04/What_the_fake_regles_BD.pdf"},{"label":"동일 원판 플레이 시간","url":"https://www.cliquenabend.de/spiele/492400-What-the-Fake.html"}],"note":"사용자 제공 국내 소장판 상자 뒷면에서 3~8명, 10세 이상, 카드 53장·연필 6개·워크시트 1세트·설명서 1부를 확인했습니다. 시간은 동일 원판의 참고값입니다. 게임 기획 Walter Obert, Stefano Negro, 일러스트 Stivo."},
  'up-and-down':{players:'2~6명',age:'5세 이상',duration:'20분',publisher:'Ravensburger',year:'2005년 기본판',rules:['게임판 구멍에 두더지 쌍을 넣고 색 조합이 적힌 과제 카드를 한 장씩 비밀리에 받습니다.','자기 차례에 서로 다른 두더지 세 개를 뒤집어 색 조합을 맞춥니다. 과제에 표시된 색별 수량과 정확히 일치하면 과제를 완료합니다.','완료한 과제 카드로 삽 점수를 모으며 게임이 끝났을 때 가장 높은 삽 점수를 받은 사람이 이깁니다.'],sources:[src('Ravensburger 2005년판 사양','https://boardgamegeek.com/boardgame/16149'),src('2005년판 진행 규칙','https://spelmagazijn.nl/nl/spelmag/upandd.html')],note:'사용자가 알려주신 라벤스부르거 판의 참고 규칙입니다. 소장판 설명서가 다르면 이를 우선합니다.'},
  'rummikub-disney':{players:'2~4명',age:'4세 이상',duration:'약 30분 (참고판)',publisher:'Pressman Toy Corporation',year:'2009년 저작권 표기 · 제품 #0405',rules:['초급: 받침대의 타일과 새로 뽑은 타일을 사용해 두 장씩 조합합니다. 같은 숫자·다른 색은 그룹, 같은 색의 연속 숫자는 런입니다. 타일 하단의 작은 도형으로 올바른 조합인지 확인합니다.','중급: 조커를 추가하여 필요한 숫자나 색의 타일을 대신합니다. 예를 들어 같은 색의 7과 9 사이에 조커를 두어 8로 사용할 수 있습니다.','고급: 그룹과 런을 각각 세 장 이상으로 만들어 일반 루미큐브에 가까운 조합을 연습합니다.'],sources:[src('2010년 참고판 제품 정보','https://www.nobleknight.com/P/2148126498/Rummikub-Disney-Kids-Edition-2010-Edition'),src('Pressman 디즈니 어린이판','https://www.koop.co.nz/products/disney-kids-edition-rummikub')],evidenceImage:'images/products/rummikub-disney-back.webp',note:'사용자가 제공한 Pressman 제품 #0405 상자 뒷면의 3단계 놀이 요약입니다. 구성품은 타일 42개, 받침대 4개, 규칙서입니다. 시작 배분, 세부 차례 및 종료·승리 조건은 전체 설명서에 따릅니다. 30분은 참고판 시간이며 상자에 표기되지 않았습니다.'}
