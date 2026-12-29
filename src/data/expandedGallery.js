@@ -70,7 +70,7 @@ function curatedTenth(queue){
  for(let i=0;i<queue.length;){
   const game=queue[i];
   if(isAnniversary(game)&&anniversaryIndex<2){
-   const visualGame={...game,size:'large',shape:'square',title:'티켓 투 라이드 10주년',english:''};
+   const visualGame={...game,size:'large',shape:'square',title:'티켓 투 라이드\n10주년',english:''};
    const bay=anniversaryIndex++===0?bounds(820,92,1090,360):bounds(815,690,1100,916);
    result.push({game,visualGame,...fit(visualGame,bay)});
    queue.splice(i,1);continue;

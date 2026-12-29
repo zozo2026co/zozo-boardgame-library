@@ -604,6 +604,7 @@ test('직접 등록한 10주년판도 제10폭과 제공된 사진에 연결하�
  assert.ok(isAnniversaryGame(manual));assert.equal(findBoxPhotoReference(manual,boxImages,expansionBoxImages),boxImages['ticket-ride-10th']);
  assert.ok(!isAnniversaryGame({title:'티켓 투 라이드 유럽 15주년'}));
  const panel=makeExpandedPanels([...all,manual])[9];assert.equal(panel.games.filter(isAnniversaryGame).length,2);
+ assert.ok(panel.placements.filter(p=>isAnniversaryGame(p.game)).every(p=>p.visualGame.title==='티켓 투 라이드\n10주년'));
  assert.equal(panel.games.length,11);
 });
 

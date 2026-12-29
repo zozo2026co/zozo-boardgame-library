@@ -54,6 +54,10 @@ with sync_playwright() as p:
     assert len(set(v[0] for v in combinations))==7,combinations
     expect(page.locator('[data-game="ciub"] .sprite-box-title')).to_have_text(re.compile(r'치우브\s+Ciúb'))
     expect(page.locator('[data-game="speicherstadt"] .sprite-box-title')).to_have_text(re.compile(r'슈파이어\s+슈타트'))
+    assert page.locator('[data-game="speicherstadt"] .sprite-box-caption').evaluate('e=>e.getBoundingClientRect().width/e.closest(".sprite-box-face").clientWidth')<.5
+    ticket=page.locator('[data-anniversary="true"]')
+    assert ticket.locator('.sprite-box-title').inner_text()=='티켓 투 라이드\n10주년'
+    assert ticket.locator('.sprite-box-title').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)<=16 && getComputedStyle(e).whiteSpace==="pre"')
     assert page.locator('[data-game="om-nom-nom"] .sprite-box-title').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)/e.closest(".draft-box").clientWidth')>.12
     page.get_by_role('button',name='제9폭 매화 문방').click()
     expect(page.locator('[data-game="ticket-ride-10th"]')).to_have_count(0)

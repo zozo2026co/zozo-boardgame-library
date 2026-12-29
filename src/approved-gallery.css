@@ -61,6 +61,10 @@
 .draft-box[data-panel="쪽빛 동백"][data-game="om-nom-nom"] .sprite-box-title{font-size:clamp(5px,14.6cqw,19px);white-space:nowrap}
 .draft-box[data-panel="쪽빛 동백"][data-game="ciub"] .sprite-box-caption{width:76%!important}
 .draft-box[data-panel="쪽빛 동백"][data-game="ciub"] .sprite-box-title{font-size:clamp(5px,11.5cqw,18px)}
-.draft-box[data-panel="쪽빛 동백"][data-game="speicherstadt"] .sprite-box-title{white-space:pre-line;font-size:clamp(5px,7.5cqw,19px)}
+.draft-box[data-panel="쪽빛 동백"][data-game="speicherstadt"] .sprite-box-caption{width:44%!important;padding:1.2% 1%;border-radius:8%}
+.draft-box[data-panel="쪽빛 동백"][data-game="speicherstadt"] .sprite-box-title{white-space:pre;font-size:clamp(5px,7.5cqw,19px)}
+.draft-box[data-panel="쪽빛 동백"][data-anniversary="true"] .sprite-box-caption{width:56%!important;padding:1.5% 1%;border-radius:8%}
+.draft-box[data-panel="쪽빛 동백"][data-anniversary="true"] .sprite-box-title{white-space:pre;font-size:clamp(3.5px,6.8cqw,16px);line-height:1.15}
 .draft-box[data-panel="쪽빛 동백"] [data-template="blue-lattice"],.draft-box[data-panel="쪽빛 동백"] [data-template="wine-wave"]{clip-path:polygon(1% 20%,8% 2%,93% 2%,99% 20%,99% 96%,97% 99%,3% 99%,1% 96%)}
 .draft-box[data-panel="쪽빛 동백"] [data-template="ivory-blossom"]{clip-path:polygon(1% 13%,10% 2%,90% 2%,99% 13%,99% 97%,96% 99%,4% 99%,1% 97%)}
+
