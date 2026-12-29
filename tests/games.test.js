@@ -400,7 +400,7 @@ test('220종: 제10폭 티켓 10주년판, 인접 동일 색상 없음, 원본 6
  assert.equal(makeExpandedPanels(manual)[9].placements.find(p=>p.game.id==='manual-anniversary').visualGame.shape,'square');
 });
 
-test('전체 기본 소장 자료 227종 중 221종에 규칙 요약이 있으며 나머지 6종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;assert.equal(all.length,227);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,6);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','candidate-42','candidate-90','candidate-154','candidate-121','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
+test('전체 기본 소장 자료 227종 중 223종에 규칙 요약이 있으며 나머지 4종은 미확인',()=>{const clean=planCatalogCleanup(games,games).games;const all=planCatalogRevisions([...clean,...missingExpansion(clean,currentExtraStock)]).games;assert.equal(all.length,227);const pending=all.filter(g=>!getGameDetails(g.id,g));assert.equal(pending.length,4);assert.deepEqual(pending.map(g=>g.id).sort(),['akkilantis','candidate-42','candidate-90','candidate-134'].sort());for(const g of all.filter(g=>getGameDetails(g.id,g))){const data=getGameDetails(g.id,g);assert.ok(data.players&&data.age&&data.duration);assert.equal(data.rules.length,3);assert.ok(data.sources.every(s=>s.url.startsWith('https://')));}});
 
 test('투어 코리아 소장판의 정확한 인원·시간·채점 조건',()=>{const d=getGameDetails('candidate-33');assert.equal(d.players,'2~5명');assert.equal(d.duration,'30분');assert.equal(d.age,'6세 이상');assert.equal(getPendingDetails('candidate-33'),null);assert.match(d.rules[2],/40·30·20·10·0점/);});
 
@@ -656,4 +656,10 @@ test('10~13폭 칸막이는 상자나 머리장식과 겹치지 않으며 각 �
 test('소장판 뒷면으로 확인한 아낄란티스와 내맘대로 스케치 기본정보',()=>{
  const a=getPendingDetails('akkilantis');assert.deepEqual([a.players,a.age,a.duration],['2~4명','9세 이상','30분 내외']);assert.equal(a.pending,true);
  const s=getGameDetails('candidate-150');assert.deepEqual([s.players,s.age,s.duration],['3~8명','10세 이상','약 30분 (원판 참고)']);assert.equal(s.rules.length,3);assert.equal(getPendingDetails('candidate-150'),null);
+});
+
+
+test('아이스크림 졸업작품 소장판은 스쿱스 후속판과 구분하고 랜드로드는 1998년판 정보를 사용한다',()=>{
+ const ice=getGameDetails('candidate-154');assert.deepEqual([ice.players,ice.age,ice.duration],['3~6명','8세 이상','20분']);assert.match(ice.note,/스쿱스\(Scoops\)/);assert.match(getGameIntroduction({id:'candidate-154'}),/우보펀앤런의 스쿱스/);assert.match(ice.rules[0],/후속판/);
+ const l=getGameDetails('candidate-121');assert.deepEqual([l.players,l.age,l.duration],['2~6명','10세 이상','20분']);assert.equal(l.year,'1998년 영어판');assert.equal(l.rules.length,3);
 });
