@@ -663,3 +663,44 @@ test('아이스크림 졸업작품 소장판은 스쿱스 후속판과 구분하
  const ice=getGameDetails('candidate-154');assert.deepEqual([ice.players,ice.age,ice.duration],['3~6명','8세 이상','20분']);assert.match(ice.note,/스쿱스\(Scoops\)/);assert.match(getGameIntroduction({id:'candidate-154'}),/우보펀앤런의 스쿱스/);assert.match(ice.rules[0],/후속판/);
  const l=getGameDetails('candidate-121');assert.deepEqual([l.players,l.age,l.duration],['2~6명','10세 이상','20분']);assert.equal(l.year,'1998년 영어판');assert.equal(l.rules.length,3);
 });
+
+import {applyVerifiedOmissionsOnce,missingVerifiedOmissions,verifiedOmissionsMarkerKey} from '../src/lib/expansion.js';
+test('최종 누락 점검: 두 종만 추가하고 동일 판본·수정 기록·다른 누락 및 삭제는 보존',async()=>{
+ const initial=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
+ const ids=['terraforming-mars-amazonis','streams-metro'];
+ const removed=all.filter(g=>!ids.includes(g.id)&&g.id!=='ticket-ride-10th');
+ assert.deepEqual(missingVerifiedOmissions(removed,latestExtraStock).map(g=>g.id),ids);
+ const alias={...all.find(g=>g.id==='streams-metro'),id:'manual-streams-metro',title:'스트림스메트로 (소장판)',english:'',description:'내 기록'};
+ assert.deepEqual(missingVerifiedOmissions([...removed,alias],latestExtraStock).map(g=>g.id),[ids[0]]);
+ const mapAlias={...all.find(g=>g.id===ids[0]),id:'manual-mars-map',title:'테라포밍 마스 아마조니스·보레알리스',english:''};
+ assert.deepEqual(missingVerifiedOmissions([...removed,alias,mapAlias],latestExtraStock),[]);
+ let db=[...removed,alias],batches=[];
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const repository={list:async()=>db,append:async rows=>{batches.push(rows);db=[...db,...rows];}};
+ const options={repository,ownerId:'final-audit',initial,extra:latestExtraStock,storage};
+ const out=await applyVerifiedOmissionsOnce({...options,current:db});
+ assert.equal(batches.length,1);assert.deepEqual(batches[0].map(g=>g.id),[ids[0]]);
+ assert.ok(out.includes(alias));assert.ok(!out.some(g=>g.id==='ticket-ride-10th'));
+ assert.equal(map.get(verifiedOmissionsMarkerKey('final-audit')),'1');
+ db=db.filter(g=>g.id!==ids[0]);assert.deepEqual(await applyVerifiedOmissionsOnce({...options,current:db}),db);assert.equal(batches.length,1);
+ // A game registered under its alternate name on another tab must not duplicate.
+ db=[...removed,alias,mapAlias];await applyVerifiedOmissionsOnce({...options,ownerId:'second-audit',current:removed});
+ assert.equal(batches.length,1);
+});
+
+test('10폭 스시와 치우브 박스 디자인만 교환: 제목·지정 크기·선반·칸막이 및 나머지 모든 배치 보존',()=>{
+ const initial=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
+ const original=all.map(g=>g.id==='sushi-wasabi'?{...g,boxTemplate:'gold-chrysanthemum',boxColor:'original'}:g.id==='ciub'?{...g,boxTemplate:'coral-plum',boxColor:'ink'}:g);
+ const before=makeExpandedPanels(original),after=makeExpandedPanels(all);
+ assert.deepEqual(after.slice(0,9),before.slice(0,9));
+ const a=after[9],b=before[9],other=p=>!['sushi-wasabi','ciub'].includes(p.game.id);
+ assert.deepEqual(a.placements.filter(other),b.placements.filter(other));assert.deepEqual(a.decorations,b.decorations);
+ for(const [id,template,color] of [['sushi-wasabi','coral-plum','ink'],['ciub','gold-chrysanthemum','original']]){
+  const x=a.placements.find(p=>p.game.id===id),y=b.placements.find(p=>p.game.id===id);
+  assert.deepEqual([x.visualGame.boxTemplate,x.visualGame.boxColor],[template,color]);
+  assert.equal(x.game.title,y.game.title);assert.equal(x.game.size,y.game.size);
+  assert.ok(Math.abs(x.y+x.h-y.y-y.h)<.001);
+ }
+});

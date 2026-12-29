@@ -55,12 +55,12 @@ const tenthBays={
  'puerto-rico':{bay:bounds(75,92,365,360),boxTemplate:'gold-chrysanthemum',boxColor:'accent'},
  'om-nom-nom':{bay:bounds(385,92,500,360),boxTemplate:'jade-bamboo',boxColor:'original'},
  'bruxelles-1893':{bay:bounds(520,92,800,360),galleryMotif:'ivory-blossom',boxColor:'original'},
- 'sushi-wasabi':{bay:bounds(350,416,725,640),boxTemplate:'gold-chrysanthemum',boxColor:'original'},
+ 'sushi-wasabi':{bay:bounds(350,416,725,640),boxTemplate:'coral-plum',boxColor:'ink'},
  'terraforming-mars-amazonis':{bay:bounds(740,416,1000,640),galleryMotif:'blue-lattice',boxColor:'original',title:'아마조니스\n& 보레알리스'},
  'notre-dame':{bay:bounds(1020,416,1450,640),boxTemplate:'coral-plum',boxColor:'original'},
  'speicherstadt':{bay:bounds(85,690,455,916),galleryMotif:'wine-wave',boxColor:'original',title:'슈파이어\n슈타트'},
  'streams-metro':{bay:bounds(470,690,655,916),boxTemplate:'coral-plum',boxColor:'accent'},
- 'ciub':{bay:bounds(680,690,890,916),boxTemplate:'coral-plum',boxColor:'ink',title:'치우브\nCiúb'}
+ 'ciub':{bay:bounds(680,690,890,916),boxTemplate:'gold-chrysanthemum',boxColor:'original',title:'치우브\nCiúb'}
 };
 function curatedTenth(queue){
  const result=[];

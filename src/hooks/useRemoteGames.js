@@ -1,6 +1,6 @@
 import {applyCatalogRevisions,planCatalogRevisions} from '../lib/catalogRevisions.js';
 import {useCallback,useEffect,useState} from 'react';
-import {fetchExpansion,missingExpansion,applyExpansionOnce,expansionMarkerKey,applyRecoveredCatalogOnce,recoveredCatalogMarkerKey,applyLectioOnce,lectioMarkerKey} from '../lib/expansion.js';
+import {fetchExpansion,missingExpansion,applyExpansionOnce,expansionMarkerKey,applyRecoveredCatalogOnce,recoveredCatalogMarkerKey,applyLectioOnce,lectioMarkerKey,applyVerifiedOmissionsOnce,verifiedOmissionsMarkerKey} from '../lib/expansion.js';
 import {planCatalogCleanup} from '../lib/catalogCleanup.js';
 import {correctedStockTitle} from '../lib/catalogTitles.js';
 import {createGameRepository} from '../lib/supabaseGames.js';
@@ -49,6 +49,7 @@ export function useRemoteGames(){
     next=await applyExpansionOnce({repository:repo,ownerId,current:next,initial,extra,storage:localStorage});
     next=await applyRecoveredCatalogOnce({repository:repo,ownerId,current:next,initial,extra,storage:localStorage});
     next=await applyLectioOnce({repository:repo,ownerId,current:next,initial,extra,storage:localStorage});
+    next=await applyVerifiedOmissionsOnce({repository:repo,ownerId,current:next,initial,extra,storage:localStorage});
    }catch(e){console.warn('추가 소장 목록 자동 반영 실패; 목록에서 다시 가져올 수 있습니다.',e.message);}
    // Match exact stock title and remote JSON; do not overwrite user edits.
    for(const game of next){
@@ -77,7 +78,7 @@ export function useRemoteGames(){
   if(!isGameList(next))throw new Error('게임 목록 형식이 잘못되었습니다.');
   const repo=getRepository();
   await repo.replace(next);
-  try{const owner=await repo.ownerId();localStorage.setItem(expansionMarkerKey(owner),'1');localStorage.setItem(recoveredCatalogMarkerKey(owner),'1');localStorage.setItem(lectioMarkerKey(owner),'1');}catch{}
+  try{const owner=await repo.ownerId();localStorage.setItem(expansionMarkerKey(owner),'1');localStorage.setItem(recoveredCatalogMarkerKey(owner),'1');localStorage.setItem(lectioMarkerKey(owner),'1');localStorage.setItem(verifiedOmissionsMarkerKey(owner),'1');}catch{}
   setGames(next);
  }
  async function importExpansion(){
@@ -86,7 +87,7 @@ export function useRemoteGames(){
   const current=await repo.list();
   const missing=missingExpansion(current,extra).filter(g=>g.id!=='candidate-118'||!current.some(x=>x.id==='six-nimmt'&&x.title==='젝스님트'));
   await repo.append(missing);
-  try{const owner=await repo.ownerId();localStorage.setItem(expansionMarkerKey(owner),'1');localStorage.setItem(recoveredCatalogMarkerKey(owner),'1');localStorage.setItem(lectioMarkerKey(owner),'1');}catch{}
+  try{const owner=await repo.ownerId();localStorage.setItem(expansionMarkerKey(owner),'1');localStorage.setItem(recoveredCatalogMarkerKey(owner),'1');localStorage.setItem(lectioMarkerKey(owner),'1');localStorage.setItem(verifiedOmissionsMarkerKey(owner),'1');}catch{}
   setGames(await repo.list());
   return missing.length;
  }

@@ -80,3 +80,32 @@ export async function applyLectioOnce({repository,ownerId,current,initial,extra,
  storage.setItem(key,'1');
  return pending.length?repository.list():current;
 }
+
+// The final audit found only these two stock records absent from older guest
+// collections. Match common title/edition spellings as well as canonical IDs.
+export const verifiedOmissionIds=['terraforming-mars-amazonis','streams-metro'];
+export const verifiedOmissionsMarkerKey=ownerId=>'zozo-verified-omissions-2026-12-29:'+ownerId;
+const compactTitle=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function isVerifiedEdition(game,id){
+ if(game.id===id)return true;
+ const names=[game.title,game.english].map(compactTitle);
+ if(id==='streams-metro')return names.some(n=>n.includes('스트림스메트로')||n.includes('스트림즈메트로')||n.includes('streamsmetro'));
+ if(id==='terraforming-mars-amazonis')return names.some(n=>/아마조니스|아마조니아|보레알리스|보레아리스|amazonis|vastitas|borealis/.test(n));
+ return false;
+}
+export function missingVerifiedOmissions(current,extra){
+ return missingExpansion(current,extra.filter(g=>verifiedOmissionIds.includes(g.id)&&!current.some(x=>isVerifiedEdition(x,g.id))));
+}
+export async function applyVerifiedOmissionsOnce({repository,ownerId,current,initial,extra,storage}){
+ const key=verifiedOmissionsMarkerKey(ownerId);
+ try{if(storage.getItem(key)==='1')return current;storage.setItem(key,'0');}catch{return current;}
+ const initialIds=new Set(initial.map(g=>g.id));
+ // Do not auto-populate an intentionally empty or substantially customized collection.
+ if(current.filter(g=>initialIds.has(g.id)).length<Math.ceil(initial.length*.8)){storage.setItem(key,'1');return current;}
+ const latest=await repository.list();
+ const pending=missingVerifiedOmissions(latest,extra);
+ if(pending.length)await repository.append(pending);
+ const confirmed=pending.length?await repository.list():latest;
+ if(!missingVerifiedOmissions(confirmed,extra).length)storage.setItem(key,'1');
+ return confirmed;
+}
