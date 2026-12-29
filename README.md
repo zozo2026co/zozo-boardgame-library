@@ -36,6 +36,7 @@
 | 로딩·에러·빈 상태 | StatePanel과 Empty를 공통 사용. 조회 실패 시 다시 시도, 검색 결과가 없으면 전체 보기 제공 |
 | 이벤트와 렌더링 변화 | 검색 결과, 상자 미리보기, 저장 후 목록, 테마, 폭 전환이 상태 변화에 따라 갱신 |
 | 외부 배포 및 README | GitHub Pages 배포, 로컬 실행 방법 및 테스트 결과 제공 |
+| 백엔드 선택 및 연동 난점 해결 (평가 항목 #16) | Supabase와 Firebase(Cloud Firestore) 비교, 실제 연동 문제·해결 방법·검증 근거는 아래 3-6절 |
 
 ### 페이지 및 라우팅
 
@@ -138,6 +139,32 @@ flowchart LR
 | 등록 폼에서 상자 색상 변경 | form.boxColor | 상자 미리보기 색상 변경 |
 | 게임 저장 성공 | App에서 사용하는 games | 목록과 책가도에 반영 |
 | 테마 버튼 클릭 | ThemeContext의 dark | 전체 화면의 라이트/다크 모드 변경 |
+
+
+### 3-6. Supabase를 선택한 이유와 실제 연동 과정에서 해결한 문제 (평가 항목 #16)
+
+Firebase와 Supabase 모두 별도의 백엔드 서버를 구축하지 않고 React에서 원격 CRUD를 구현할 수 있습니다. 이 프로젝트에서는 게임 ID, 소장자 ID, 진열 순서를 관리하고 최초 목록 등록과 백업 복원을 안정적으로 처리해야 했기 때문에 다음 기준으로 비교했습니다.
+
+| 비교 기준 | Supabase (선택) | Firebase (Cloud Firestore) |
+|---|---|---|
+| 데이터 구조 | PostgreSQL의 테이블·행, 기본키·제약조건과 JSONB | NoSQL의 컬렉션·문서, 유연한 필드 구조 |
+| 사용자별 접근 제어 | Supabase Auth + 행 단위 보안 정책(RLS) | Firebase Auth + Firestore Security Rules |
+| 이 프로젝트에 적용 | 소장자 ID와 게임 ID를 복합 기본키로 관리하며 중복을 방지하고 SQL 함수로 초기화·복원을 처리 | 사용자별 문서 경로 및 문서 ID, 보안 규칙, 쓰기 작업을 설계하는 대안 |
+
+**선택 이유:** 기존 JSON 형태의 게임 정보를 PostgreSQL의 JSONB로 유지하면서 소장자 ID와 게임 ID의 관계 및 고유성을 SQL 제약조건으로 관리할 수 있었습니다. 따라서 기존 소장 목록의 중복 방지·보존과 React의 비동기 CRUD 학습을 함께 구현하기에 적합했습니다. Firebase는 비교 검토한 대안이며 실제 연동하거나 성능·비용을 비교 실험하지는 않았습니다.
+
+#### 연동 과정에서 겪은 어려움과 해결 방법
+
+| 문제 또는 설계상 난점 | 원인과 해결 방법 | 실제 코드·검증 근거 |
+|---|---|---|
+| 기존 방문자의 제7폭 이후 게임이 보이지 않음 (실제 발생) | 기존 게스트의 초기화가 이미 완료되어 확대된 기본 목록이 자동 등록되지 않았습니다. 기존 게임을 전부 덮어쓰는 대신 기본 목록의 80% 이상을 보유한 미확장 컬렉션에 누락된 추가 게임만 병합하고, 소장자별 적용 기록으로 반복 추가를 막았습니다. | [expansion.js](src/lib/expansion.js), [개발 이력: 12/26 기존 방문자 자동 확장](docs/DEVELOPMENT-HISTORY.md). 당시 단위 테스트 35/35 통과 |
+| 익명 방문자 간 데이터가 섞이거나 새로고침 때 중복 생성될 위험 | 기존 세션을 먼저 확인하고 없을 때만 익명 인증을 실행합니다. 중복 인증 요청은 sessionPromise로 공유합니다. DB의 RLS는 auth.uid()와 owner_id가 같은 행에만 접근을 허용하고 복합 기본키로 같은 소장자의 동일 게임 중복을 방지합니다. | [supabaseGames.js](src/lib/supabaseGames.js), [schema.sql](supabase/schema.sql). 실제 원격 CRUD·다른 게스트 간 데이터 격리 확인 |
+| 사용자가 모든 게임을 삭제해도 다시 기본 목록이 채워지거나 복원 도중 일부 데이터만 저장될 위험 | 게임 수 대신 별도 zozo_collections 초기화 기록을 사용합니다. zozo_initialize는 최초 한 번만 기본 데이터를 넣으며, zozo_replace는 삭제와 삽입을 동일 SQL 함수의 트랜잭션에서 처리합니다. | [schema.sql](supabase/schema.sql), [Supabase 연동 검증 기록](SUPABASE-설정.md) |
+| 네트워크 요청 실패와 배포 환경 설정 | 조회 실패 시 기존 DB를 초기화하지 않고 error 상태와 다시 시도 버튼을 제공합니다. 저장은 원격 요청 성공 후에만 React 상태를 갱신합니다. 로컬 .env와 GitHub Actions Secrets를 분리하고 배포 빌드 전에 필수 환경변수를 검사합니다. | [useRemoteGames.js](src/hooks/useRemoteGames.js), [배포 워크플로](.github/workflows/pages.yml). [상태 실패 시험](https://github.com/zozo2026co/zozo-boardgame-library/actions/runs/52476090749) 및 [실제 원격 배포 검사](https://github.com/zozo2026co/zozo-boardgame-library/actions/runs/52474257856) |
+
+**학습한 점:** 데이터 조회·변경과 React 화면 갱신은 별개이며, 브라우저 화면에서 데이터를 숨기는 것만으로 DB 권한을 보장할 수 없습니다. 비동기 요청의 성공·실패에 따라 상태를 변경하고 실제 데이터 접근 제한은 RLS에서 처리해야 합니다. 익명 계정과 브라우저의 연결이 끊어질 경우 같은 소장품을 자동으로 가져오지 못하는 한계는 JSON 백업·복원으로 보완했습니다.
+
+공식 참고 자료: [Supabase 행 단위 보안](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Firebase 데이터 모델](https://firebase.google.com/docs/firestore/data-model) · [Firestore 보안 규칙](https://firebase.google.com/docs/firestore/security/get-started)
 
 ## 4. 보너스 과제
 
