@@ -10,7 +10,7 @@ export const boxImages={
   "notre-dame": {"localImage":"images/products/notre-dame.webp","source":"사용자 제공 실물 소장 사진"},
 
   "trans-europa":{"localImage":"images/products/trans-europa.webp","url":"https://www.ravensburger.org/cz/produkte/hry/spole%C4%8Densk%C3%A9-hry/trans-europa-26027/index.html","source":"사용자 제공 라벤스부르거 Trans Europa (2018) 실물 사진 · Trans Amerika 포함"},
-  "ticket-ride-10th": {"localImage":"images/products/ticket-ride-10th.webp","source":"사용자 제공 실물 소장 사진 · Days of Wonder 10주년 기념판 (2014)"},
+  "ticket-ride-10th": {"localImage":"images/products/ticket-ride-10th-owned.webp","source":"사용자 제공 실물 소장 사진 · Days of Wonder 10주년 기념판 (2014)"},
   "streams-metro": {"image":"https://ecimg.cafe24img.com/pg3109b45772563016/happybaobab001/web/product/big/20260820/5246f45b672cfa162047381bd69cf1cd.jpg","url":"https://www.happybaobab.com/product/%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%8A%A4-%EB%A9%94%ED%8A%B8%EB%A1%9C/297/","source":"행복한바오밥 공식 스트림스 메트로"},
   "candidate-127": {"localImage":"images/products/buffalo-chess.webp","source":"사용자 제공 버펄로 체스 실물 사진 · Alex Randolph"},
   "candidate-81": {"localImage":"images/products/200-games.webp","source":"사용자 제공 200가지 게임 모음 실물 사진 · Schmidt Spiele"},

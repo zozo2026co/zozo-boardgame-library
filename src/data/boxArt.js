@@ -49,7 +49,16 @@ export function getBoxColorOptions(game){
   {id:'accent',label:name,color}
  ];
 }
+// Display-only crops reuse the approved painting's distinct motifs. They are
+// never selectable catalogue values or stored in the user's game record.
+const galleryMotifs={
+ 'ivory-blossom':{id:'ivory-blossom',label:'상아빛 꽃가지',shape:'rectangle',rect:[1121,755,155,191],labelAt:[50,56,70],color:'#ded0aa',sprite:'minhwa-chaekgado-6-v19.png'},
+ 'blue-lattice':{id:'blue-lattice',label:'청화 격자',shape:'rectangle',rect:[955,272,326,114],labelAt:[50,57,70],color:'#344d75',sprite:'minhwa-chaekgado-6-v19.png'},
+ 'wine-wave':{id:'wine-wave',label:'자주 물결',shape:'rectangle',rect:[960,146,315,126],labelAt:[50,57,64],color:'#936578',sprite:'minhwa-chaekgado-6-v19.png'}
+};
 export function getBoxTemplate(game){
+ const motif=galleryMotifs[game.galleryMotif];
+ if(motif&&getBoxShape(game)===motif.shape)return motif;
  const base=getBaseBoxTemplate(game);
  const choice=getBoxColorOptions(game).find(c=>c.id===game.boxColor);
  if(!choice||choice.id==='original')return base;

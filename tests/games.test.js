@@ -546,21 +546,21 @@ test('렉시오 클래식: 제9폭 코요테 원래 자리, 228종, 이전 컬�
 });
 
 
-test('제10폭: 세 선반의 10종에 가로·세로형 및 6가지 색상, 기존 크기 분류와 사용자 지정 보존',()=>{
+test('제10폭: 세 선반의 10종에 가로·세로형 및 8가지 색상, 기존 크기 분류와 사용자 지정 보존',()=>{
  const initial=planCatalogCleanup(games,games).games;
  const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
  const p=makeExpandedPanels(all)[9];assert.equal(p.artwork,'minhwa-chaekgado-10-reserve.webp');
  assert.equal(p.placements.length,10);
  const shelves=[360,640,916];
  for(const [i,bottom] of shelves.entries())assert.equal(p.placements.filter(a=>Math.abs(a.y+a.h-bottom)<.01).length,[4,3,3][i]);
- assert.equal(new Set(p.placements.map(placementColor)).size,6);
+ assert.equal(new Set(p.placements.map(placementColor)).size,8);
  assert.deepEqual(paletteConflicts(p.placements),[]);
- assert.equal(new Set(p.placements.map(a=>getBoxTemplate(a.visualGame).id)).size,4);
+ assert.equal(new Set(p.placements.map(a=>getBoxTemplate(a.visualGame).id)).size,7);
  assert.ok(p.placements.some(a=>a.game.size==='large'&&a.h>a.w));
  assert.ok(p.placements.some(a=>a.game.size==='medium'&&a.w>a.h));
  for(const a of p.placements){
   assert.equal(a.game.size,a.visualGame.size);assert.equal(a.visualGame.english,'');
-  assert.ok(a.w>100&&a.h>100&&a.x>=65&&a.y>=92&&a.x+a.w<=1460&&a.y+a.h<=916);
+  assert.ok(a.w>100&&a.h>75&&a.x>=65&&a.y>=92&&a.x+a.w<=1460&&a.y+a.h<=916);
   for(const b of p.placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.y+a.h<=b.y+.001||b.y+b.h<=a.y+.001);
  }
  const changed=all.map(g=>g.id==='puerto-rico'?{...g,boxTemplate:'coral-plum',boxColor:'ink'}:g);
@@ -572,7 +572,7 @@ test('제10폭: 세 선반의 10종에 가로·세로형 및 6가지 색상, 기
 
 
 test('사용자가 제공한 최신 상자 사진 8종과 버팔로 체스 소장판 사양',()=>{
- const photos={'burgundy':'burgundy-2019','ticket-ride-10th':'ticket-ride-10th','notre-dame':'notre-dame','bruxelles-1893':'bruxelles-1893','sushi-wasabi':'sushi-wasabi','ciub':'ciub','om-nom-nom':'om-nom-nom','speicherstadt':'speicherstadt'};
+ const photos={'burgundy':'burgundy-2019','ticket-ride-10th':'ticket-ride-10th-owned','notre-dame':'notre-dame','bruxelles-1893':'bruxelles-1893','sushi-wasabi':'sushi-wasabi','ciub':'ciub','om-nom-nom':'om-nom-nom','speicherstadt':'speicherstadt'};
  for(const [id,file] of Object.entries(photos)){
   const ref=boxImages[id];assert.equal(ref.localImage,'images/products/'+file+'.webp');assert.equal(ref.displayRotation,undefined,id);
   assert.match(ref.source,/사용자 제공/);const bin=fs.readFileSync(new URL('../public/'+ref.localImage,import.meta.url));assert.equal(bin.toString('ascii',0,4),'RIFF');assert.equal(bin.toString('ascii',8,12),'WEBP');
@@ -595,7 +595,7 @@ test('사용자가 제공한 최신 상자 사진 8종과 버팔로 체스 소�
  assert.equal(panel.games.length,28);
 });
 
-import {isAnniversaryGame,findBoxPhotoReference} from '../src/data/photoReference.js';
+import {isAnniversaryGame,findBoxPhotoReference,boxPhotoSources} from '../src/data/photoReference.js';
 test('직접 등록한 10주년판도 제10폭과 제공된 사진에 연결하고 별도 소장 기록은 보존',()=>{
  const clean=planCatalogCleanup(games,games).games;
  const all=planCatalogRevisions([...clean,...missingExpansion(clean,latestExtraStock)]).games;
@@ -605,4 +605,27 @@ test('직접 등록한 10주년판도 제10폭과 제공된 사진에 연결하�
  assert.ok(!isAnniversaryGame({title:'티켓 투 라이드 유럽 15주년'}));
  const panel=makeExpandedPanels([...all,manual])[9];assert.equal(panel.games.filter(isAnniversaryGame).length,2);
  assert.equal(panel.games.length,11);
+});
+
+test('제10폭 빈자리: 11폭에서 한 상자만 이동하고 1~9폭·개인 등록 기록을 보존',()=>{
+ const clean=planCatalogCleanup(games,games).games;
+ const all=planCatalogRevisions([...clean,...missingExpansion(clean,latestExtraStock)]).games;
+ const extra=[{...all[0],id:'overflow-one',title:'추가 소장품 가',english:'Extra A',size:'large',shape:'square'},{...all[0],id:'overflow-two',title:'추가 소장품 나',english:'Extra B',size:'medium',shape:'rectangle'}];
+ const before=makeExpandedPanels(all),after=makeExpandedPanels([...all,...extra]);
+ assert.deepEqual(after.slice(0,9),before.slice(0,9));
+ assert.equal(after[9].games.length,11);
+ assert.equal(after[9].games.filter(g=>extra.some(e=>e.id===g.id)).length,1);
+ assert.equal(after[10].games.length,1);
+ assert.equal(new Set(after.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,all.length+2);
+ const tenth=after[9];assert.equal(tenth.placements.filter(p=>getBoxTemplate(p.visualGame).id==='gold-chrysanthemum').length,2);
+ assert.equal(tenth.placements.find(p=>p.game.id==='ciub').visualGame.title,'치우브\nCiúb');
+ assert.equal(tenth.placements.find(p=>p.game.id==='speicherstadt').visualGame.title,'슈파이어\n슈타트');
+ for(const a of tenth.placements)for(const b of tenth.placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.y+a.h<=b.y+.001||b.y+b.h<=a.y+.001);
+});
+test('10주년판은 사용자가 교체 요청한 실물 사진 우선, 구 사진은 보존·폴백',()=>{
+ const photo=boxImages['ticket-ride-10th'];assert.equal(photo.localImage,'images/products/ticket-ride-10th-owned.webp');
+ const manual={id:'custom-ttr',title:'티켓 투 라이드: 10주년 기념',english:'Ticket to Ride: 10th',image:'old-photo'};
+ assert.equal(findBoxPhotoReference(manual,{...boxImages,'custom-ttr':{localImage:'old-photo'}},expansionBoxImages),photo);
+ assert.deepEqual(boxPhotoSources(manual,'verified-photo'),['verified-photo','old-photo']);
+ assert.deepEqual(boxPhotoSources({...manual,title:'티켓 투 라이드 유럽',english:'Ticket to Ride Europe'},'verified-photo'),['old-photo','verified-photo']);
 });

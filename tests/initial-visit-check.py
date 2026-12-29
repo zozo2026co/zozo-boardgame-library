@@ -44,8 +44,11 @@ with sync_playwright() as p:
     assert page.locator('.future-box .sprite-box-title').first.evaluate('e=>getComputedStyle(e).fontWeight')=='500'
     expect(page.locator('[data-game="ticket-ride-10th"]')).to_be_visible()
     combinations=cards.evaluate_all("els=>els.map(e=>[e.dataset.template,e.dataset.color])")
-    assert len(set(tuple(v) for v in combinations))==7,combinations
-    assert len(set(v[0] for v in combinations))==4,combinations
+    assert len(set(tuple(v) for v in combinations))==10,combinations
+    assert len(set(v[0] for v in combinations))==7,combinations
+    expect(page.locator('[data-game="ciub"] .sprite-box-title')).to_have_text(re.compile(r'치우브\s+Ciúb'))
+    expect(page.locator('[data-game="speicherstadt"] .sprite-box-title')).to_have_text(re.compile(r'슈파이어\s+슈타트'))
+    assert page.locator('[data-game="om-nom-nom"] .sprite-box-title').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)/e.closest(".draft-box").clientWidth')>.12
     page.get_by_role('button',name='제9폭 매화 문방').click()
     expect(page.locator('[data-game="ticket-ride-10th"]')).to_have_count(0)
     expect(page.locator('[data-game="lectio-classic"]')).to_be_visible()
@@ -101,7 +104,7 @@ with sync_playwright() as p:
     expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/catan\.webp$'))
     page.wait_for_function("document.querySelector('.product-box-image').naturalWidth === 1536")
     page.goto('http://127.0.0.1:4173/#/games/ticket-ride-10th')
-    expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/ticket-ride-10th\.webp$'),timeout=60000)
+    expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/ticket-ride-10th-owned\.webp$'),timeout=60000)
     page.wait_for_function("document.querySelector('.product-box-image').naturalWidth > 0")
     expect(page.get_by_role('heading',name='간단한 룰')).to_be_visible()
     page.goto('http://127.0.0.1:4173/#/games/princes-florence')

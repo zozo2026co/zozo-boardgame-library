@@ -1,7 +1,7 @@
 import {approvedPanels} from './approvedPanels.js';
 import {getBoxShape} from './boxProfiles.js';
 import {getBoxTemplate} from './boxArt.js';
-import {balancePalette} from './expandedPalette.js';
+import {balancePalette,paletteConflicts} from './expandedPalette.js';
 import {makePanels} from './paintedLayouts.js';
 import {isAnniversaryGame as isAnniversary} from './photoReference.js';
 
@@ -54,17 +54,18 @@ function packRows(rows,queue){
 const tenthBays={
  'puerto-rico':{bay:bounds(75,92,365,360),boxTemplate:'gold-chrysanthemum',boxColor:'accent'},
  'om-nom-nom':{bay:bounds(385,92,500,360),boxTemplate:'jade-bamboo',boxColor:'original'},
- 'bruxelles-1893':{bay:bounds(520,92,800,360),boxTemplate:'gold-chrysanthemum',boxColor:'ink'},
+ 'bruxelles-1893':{bay:bounds(520,92,800,360),galleryMotif:'ivory-blossom',boxColor:'original'},
  'sushi-wasabi':{bay:bounds(350,416,725,640),boxTemplate:'gold-chrysanthemum',boxColor:'original'},
- 'terraforming-mars-amazonis':{bay:bounds(740,416,1000,640),boxTemplate:'gold-chrysanthemum',boxColor:'accent',title:'아마조니스 & 보레알리스'},
+ 'terraforming-mars-amazonis':{bay:bounds(740,416,1000,640),galleryMotif:'blue-lattice',boxColor:'original',title:'아마조니스\n& 보레알리스'},
  'notre-dame':{bay:bounds(1020,416,1450,640),boxTemplate:'coral-plum',boxColor:'original'},
- 'speicherstadt':{bay:bounds(85,690,455,916),boxTemplate:'gold-chrysanthemum',boxColor:'ink'},
+ 'speicherstadt':{bay:bounds(85,690,455,916),galleryMotif:'wine-wave',boxColor:'original',title:'슈파이어\n슈타트'},
  'streams-metro':{bay:bounds(470,690,655,916),boxTemplate:'coral-plum',boxColor:'accent'},
- 'ciub':{bay:bounds(680,690,1010,916),boxTemplate:'gold-chrysanthemum',boxColor:'original'}
+ 'ciub':{bay:bounds(680,690,890,916),boxTemplate:'coral-plum',boxColor:'ink',title:'치우브\nCiúb'}
 };
 function curatedTenth(queue){
  const result=[];
  const anniversaryCount=queue.filter(isAnniversary).length;
+ const hasOverflow=queue.some(g=>!isAnniversary(g)&&!tenthBays[g.id]);
  let anniversaryIndex=0;
  for(let i=0;i<queue.length;){
   const game=queue[i];
@@ -76,7 +77,8 @@ function curatedTenth(queue){
   }
   const plan=tenthBays[game.id];
   if(!plan){i++;continue;}
-  let {bay,boxTemplate,boxColor,title}=plan;
+  let {bay,boxTemplate,boxColor,title,galleryMotif}=plan;
+  if(anniversaryCount>1&&hasOverflow&&game.id==='notre-dame')bay=bounds(1210,416,1450,640);
   if(anniversaryCount>1){
    if(game.id==='speicherstadt')bay=bounds(85,690,390,916);
    if(game.id==='streams-metro')bay=bounds(410,690,535,916);
@@ -84,10 +86,22 @@ function curatedTenth(queue){
   }
   const custom=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor);
   const compatible=getBoxShape(game)==='rectangle';
-  const visualGame={...game,...(!custom&&compatible?{boxTemplate,boxColor}:{}),...(title&&game.title==='테라포밍 마스: 아마조니스 & 보레알리스'?{title}:{}),english:''};
-  const d=dimensions(visualGame),ratio=d.w/d.h,w=Math.min(d.w,bay.w,bay.h*ratio),h=w/ratio;
+  const visualGame={...game,...(!custom&&compatible?{...(galleryMotif?{galleryMotif}:{boxTemplate}),boxColor}:{}),...(title?{title}:{}),english:''};
+  const d=dimensions(visualGame),scale=game.id==='om-nom-nom'?1.12:1,ratio=d.w/d.h,w=Math.min(d.w*scale,bay.w,bay.h*ratio),h=w/ratio;
   result.push({game,visualGame,x:bay.x+(bay.w-w)/2,y:bay.y+bay.h-h,w,h});
   queue.splice(i,1);
+ }
+ // Pull exactly one overflow record into the open tenth-panel bay. Omit nothing
+ // and leave the 1–9 approved panels and all other overflow records intact.
+ if(result.length&&queue.length){
+  const bay=anniversaryCount>1?bounds(1015,416,1190,640):bounds(910,690,1190,916);
+  const index=queue.findIndex(g=>{const d=dimensions(g);return d.w<=bay.w&&d.h<=bay.h;});
+  const i=index<0?0:index,game=queue[i];
+  const place=visualGame=>{const d=dimensions(visualGame),ratio=d.w/d.h,w=Math.min(d.w,bay.w,bay.h*ratio),h=w/ratio;return {game,visualGame,x:bay.x+(bay.w-w)/2,y:bay.y+bay.h-h,w,h};};
+  const custom=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor);
+  const variants=custom?[{...game,english:''}]:['original','accent','ink'].map(boxColor=>({...game,boxColor,english:''}));
+  const choices=variants.map(place).sort((a,b)=>paletteConflicts([...result,a]).length-paletteConflicts([...result,b]).length);
+  result.push(choices[0]);queue.splice(i,1);
  }
  return result;
 }
@@ -160,7 +174,7 @@ export function makeExpandedPanels(games){
  for(const design of reserve){
   if(!available.length)break;
   const curated=design===reserve[0]?curatedTenth(available):[];
-  // Additional games start on the subsequent reserve painting; never rearrange these ten bays.
+  // Only one extra record fills the open tenth-panel bay; remaining games start on the next reserve painting.
   const placements=curated.length?curated:packRows(design.rows,available);
   panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game),decorations:[]});
  }

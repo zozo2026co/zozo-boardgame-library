@@ -54,3 +54,13 @@
 /* Match the Korean nameplates of the approved ninth painting on all later shelves. */
 .gallery-korean-only .sprite-box-english,.gallery-korean-only .painted-english,.gallery-korean-only .box-english{display:none!important}
 .gallery-light-labels .sprite-box-title,.gallery-light-labels .standing-title,.gallery-light-labels .slim-title,.gallery-light-labels .vessel-title,.gallery-light-labels .sprite-box-caption,.gallery-light-labels .box-title,.gallery-light-labels .photo-title{font-weight:500}
+
+/* Tenth-panel nameplates only; preserve the approved first nine paintings. */
+.draft-box[data-panel="쪽빛 동백"] .sprite-box-title{white-space:pre-line}
+.draft-box[data-panel="쪽빛 동백"][data-game="om-nom-nom"] .sprite-box-caption{width:81%!important}
+.draft-box[data-panel="쪽빛 동백"][data-game="om-nom-nom"] .sprite-box-title{font-size:clamp(5px,14.6cqw,19px);white-space:nowrap}
+.draft-box[data-panel="쪽빛 동백"][data-game="ciub"] .sprite-box-caption{width:76%!important}
+.draft-box[data-panel="쪽빛 동백"][data-game="ciub"] .sprite-box-title{font-size:clamp(5px,11.5cqw,18px)}
+.draft-box[data-panel="쪽빛 동백"][data-game="speicherstadt"] .sprite-box-title{white-space:pre-line;font-size:clamp(5px,7.5cqw,19px)}
+.draft-box[data-panel="쪽빛 동백"] [data-template="blue-lattice"],.draft-box[data-panel="쪽빛 동백"] [data-template="wine-wave"]{clip-path:polygon(1% 20%,8% 2%,93% 2%,99% 20%,99% 96%,97% 99%,3% 99%,1% 96%)}
+.draft-box[data-panel="쪽빛 동백"] [data-template="ivory-blossom"]{clip-path:polygon(1% 13%,10% 2%,90% 2%,99% 13%,99% 97%,96% 99%,4% 99%,1% 97%)}
