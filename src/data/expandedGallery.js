@@ -106,9 +106,17 @@ function curatedTenth(queue){
  return result;
 }
 
-// Use exactly the approved ninth-panel carved divider and cap. Keep the
-// reserve artwork intact: these are independent, noninteractive overlays.
+// Match the approved divider geometry but crop every post and cap from its
+// own reserve painting, so the border's green/gold and flower colors match.
 const dividerArt=approvedPanels[2].decorations.find(d=>d.className==='draft-divider');
+const ownFrameCrop=(image,rect)=>({tag:'img',image,style:{
+ width:W/rect.w*100+'%',height:H/rect.h*100+'%',
+ left:-rect.x/rect.w*100+'%',top:-rect.y/rect.h*100+'%'
+}});
+const dividerChildren=artwork=>[
+ {tag:'span',className:'wood-crop wood-post',children:[ownFrameCrop(artwork,{x:39,y:134,w:22,h:215})]},
+ {tag:'span',className:'wood-crop wood-cap',children:[ownFrameCrop(artwork,{x:19,y:79,w:73,h:50})]}
+];
 const rowLimits=[[80,380],[410,665],[690,945]];
 const preferredCuts=[
  [[535,782],[1075],[665]],
@@ -116,7 +124,7 @@ const preferredCuts=[
  [[550,1010],[880],[520,1080]],
  [[510,950],[625,1130],[850]]
 ];
-const makeDivider=(center,row)=>({...dividerArt,style:{
+const makeDivider=(center,row,artwork)=>({...dividerArt,children:dividerChildren(artwork),style:{
  left:(center-8)/W*100+'%',top:rowLimits[row][0]/H*100+'%',
  width:16/W*100+'%',height:(rowLimits[row][1]-rowLimits[row][0])/H*100+'%'
 }});
@@ -134,7 +142,7 @@ function tenthDividers(design,placements){
    const center=candidates.find(c=>c>=r.x+40&&c<=r.x+r.w-40&&chosen.every(n=>Math.abs(n-c)>150)&&safeDivider(c,row,placements));
    if(center!==undefined)chosen.push(center);
   }
-  return chosen.map(c=>makeDivider(c,row));
+  return chosen.map(c=>makeDivider(c,row,design.artwork));
  });
 }
 function partitionedReserve(design,index,queue){
@@ -143,7 +151,7 @@ function partitionedReserve(design,index,queue){
   const centers=cuts[row];let left=r.x;
   return [...centers.map(center=>{const slot={...r,x:left,w:center-40-left};left=center+40;return slot;}),{...r,x:left,w:r.x+r.w-left}].filter(r=>r.w>0);
  });
- return {placements:packRows(rows,queue),decorations:cuts.flatMap((centers,row)=>centers.map(c=>makeDivider(c,row)))};
+ return {placements:packRows(rows,queue),decorations:cuts.flatMap((centers,row)=>centers.map(c=>makeDivider(c,row,design.artwork)))};
 }
 function settleTenth(placements){
  // Rest the box on the visible wooden shelf rather than its back edge.

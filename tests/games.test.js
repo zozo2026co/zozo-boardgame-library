@@ -644,6 +644,7 @@ test('10~13폭 칸막이는 상자나 머리장식과 겹치지 않으며 각 �
  for(const panel of panels.slice(9,13)){
   const dividers=panel.decorations.filter(d=>d.className==='draft-divider');
   assert.ok(dividers.length>=3,panel.title);
+  for(const divider of dividers)assert.deepEqual(divider.children.map(c=>c.children[0].image),[panel.artwork,panel.artwork]);
   const rect=d=>({x:parseFloat(d.style.left)*15.36,y:parseFloat(d.style.top)*10.24,w:parseFloat(d.style.width)*15.36,h:parseFloat(d.style.height)*10.24});
   const intersects=(a,b)=>a.x<b.x+b.w-.01&&a.x+a.w>b.x+.01&&a.y<b.y+b.h-.01&&a.y+a.h>b.y+.01;
   for(const d of dividers){const r=rect(d);const cap={x:r.x-r.w*1.75,y:r.y,w:r.w*4.5,h:r.h*.17};for(const p of panel.placements){assert.ok(!intersects(r,p),panel.title+' '+p.game.id);assert.ok(!intersects(cap,p),panel.title+' cap '+p.game.id);}}

@@ -39,6 +39,8 @@ with sync_playwright() as p:
             assert page.locator('[data-game="candidate-28"] .compact-title-line').all_text_contents()==['야옹이가','돌돌돌']
         if number==10:
             assert page.locator('.draft-divider').count()==4
+            assert page.locator('.draft-divider img').count()==8
+            assert all(src.endswith('/images/minhwa-chaekgado-10-reserve.webp') for src in page.locator('.draft-divider img').evaluate_all('els=>els.map(e=>e.src)'))
         page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
     # Tenth panel uses actual painted artwork variants in three distinct rows.
     assert page.get_by_role('button',name='제10폭 쪽빛 동백').get_attribute('aria-current')=='true'
