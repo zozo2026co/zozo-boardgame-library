@@ -106,6 +106,50 @@ function curatedTenth(queue){
  return result;
 }
 
+// Use exactly the approved ninth-panel carved divider and cap. Keep the
+// reserve artwork intact: these are independent, noninteractive overlays.
+const dividerArt=approvedPanels[2].decorations.find(d=>d.className==='draft-divider');
+const rowLimits=[[80,380],[410,665],[690,945]];
+const preferredCuts=[
+ [[535,782],[1075],[665]],
+ [[650,1110],[490,1000],[815]],
+ [[550,1010],[880],[520,1080]],
+ [[510,950],[625,1130],[850]]
+];
+const makeDivider=(center,row)=>({...dividerArt,style:{
+ left:(center-8)/W*100+'%',top:rowLimits[row][0]/H*100+'%',
+ width:16/W*100+'%',height:(rowLimits[row][1]-rowLimits[row][0])/H*100+'%'
+}});
+const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function safeDivider(center,row,placements){
+ const [y,bottom]=rowLimits[row],h=bottom-y;
+ return !placements.some(p=>overlap({x:center-10,y,w:20,h},p)||
+  overlap({x:center-38,y,w:76,h:h*.17},p));
+}
+function tenthDividers(design,placements){
+ return preferredCuts[0].flatMap((targets,row)=>{
+  const r=design.rows[row],chosen=[];
+  for(const target of targets){
+   const candidates=Array.from({length:121},(_,i)=>target+(i===0?0:(i%2?1:-1)*Math.ceil(i/2)*2));
+   const center=candidates.find(c=>c>=r.x+40&&c<=r.x+r.w-40&&chosen.every(n=>Math.abs(n-c)>150)&&safeDivider(c,row,placements));
+   if(center!==undefined)chosen.push(center);
+  }
+  return chosen.map(c=>makeDivider(c,row));
+ });
+}
+function partitionedReserve(design,index,queue){
+ const cuts=preferredCuts[index];
+ const rows=design.rows.flatMap((r,row)=>{
+  const centers=cuts[row];let left=r.x;
+  return [...centers.map(center=>{const slot={...r,x:left,w:center-40-left};left=center+40;return slot;}),{...r,x:left,w:r.x+r.w-left}].filter(r=>r.w>0);
+ });
+ return {placements:packRows(rows,queue),decorations:cuts.flatMap((centers,row)=>centers.map(c=>makeDivider(c,row)))};
+}
+function settleTenth(placements){
+ // Rest the box on the visible wooden shelf rather than its back edge.
+ return placements.map(p=>({...p,y:p.y+14}));
+}
+
 // Anniversary edition is recognized by title as well as its stock ID (manual registration).
 export function makeExpandedPanels(games){
  const fixed=makePanels(games).slice(0,6);
@@ -175,10 +219,14 @@ export function makeExpandedPanels(games){
   if(!available.length)break;
   const curated=design===reserve[0]?curatedTenth(available):[];
   // Only one extra record fills the open tenth-panel bay; remaining games start on the next reserve painting.
-  const placements=curated.length?curated:packRows(design.rows,available);
-  panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game),decorations:[]});
+  const index=reserve.indexOf(design);
+  const packed=curated.length?null:partitionedReserve(design,index,available);
+  const placements=settleTenth(curated.length?curated:packed.placements);
+  const decorations=curated.length?tenthDividers(design,placements):packed.decorations;
+  panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game),decorations});
  }
  // A collection may grow beyond the approved thirteenth panel.
  for(let i=0;i<available.length;i+=20)panels.push({title:'확장 진열',games:available.slice(i,i+20)});
  return panels;
 }
+

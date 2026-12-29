@@ -551,7 +551,7 @@ test('제10폭: 세 선반의 10종에 가로·세로형 및 8가지 색상, 기
  const all=planCatalogRevisions([...initial,...missingExpansion(initial,latestExtraStock)]).games;
  const p=makeExpandedPanels(all)[9];assert.equal(p.artwork,'minhwa-chaekgado-10-reserve.webp');
  assert.equal(p.placements.length,10);
- const shelves=[360,640,916];
+ const shelves=[374,654,930];
  for(const [i,bottom] of shelves.entries())assert.equal(p.placements.filter(a=>Math.abs(a.y+a.h-bottom)<.01).length,[4,3,3][i]);
  assert.equal(new Set(p.placements.map(placementColor)).size,8);
  assert.deepEqual(paletteConflicts(p.placements),[]);
@@ -560,7 +560,7 @@ test('제10폭: 세 선반의 10종에 가로·세로형 및 8가지 색상, 기
  assert.ok(p.placements.some(a=>a.game.size==='medium'&&a.w>a.h));
  for(const a of p.placements){
   assert.equal(a.game.size,a.visualGame.size);assert.equal(a.visualGame.english,'');
-  assert.ok(a.w>100&&a.h>75&&a.x>=65&&a.y>=92&&a.x+a.w<=1460&&a.y+a.h<=916);
+  assert.ok(a.w>100&&a.h>75&&a.x>=65&&a.y>=92&&a.x+a.w<=1460&&a.y+a.h<=930);
   for(const b of p.placements.filter(b=>b!==a))assert.ok(a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.y+a.h<=b.y+.001||b.y+b.h<=a.y+.001);
  }
  const changed=all.map(g=>g.id==='puerto-rico'?{...g,boxTemplate:'coral-plum',boxColor:'ink'}:g);
@@ -628,4 +628,24 @@ test('10주년판은 사용자가 교체 요청한 실물 사진 우선, 구 사
  assert.equal(findBoxPhotoReference(manual,{...boxImages,'custom-ttr':{localImage:'old-photo'}},expansionBoxImages),photo);
  assert.deepEqual(boxPhotoSources(manual,'verified-photo'),['verified-photo','old-photo']);
  assert.deepEqual(boxPhotoSources({...manual,title:'티켓 투 라이드 유럽',english:'Ticket to Ride Europe'},'verified-photo'),['old-photo','verified-photo']);
+});
+
+
+test('사용자가 전달한 정확한 등록 ID는 명칭과 관계없이 10주년 실물 사진에 연결',()=>{
+ const manual={id:'7d4b3de8-f83a-4460-afdf-17ca226f461f',title:'티켓투라이드',english:''};
+ assert.ok(isAnniversaryGame(manual));
+ assert.equal(findBoxPhotoReference(manual,boxImages,expansionBoxImages),boxImages['ticket-ride-10th']);
+ assert.equal(getGameDetails(manual.id,manual),getGameDetails('ticket-ride-10th'));
+});
+test('10~13폭 칸막이는 상자나 머리장식과 겹치지 않으며 각 층에 비대칭 배치',()=>{
+ const all=planCatalogRevisions([...planCatalogCleanup(games,games).games,...missingExpansion(planCatalogCleanup(games,games).games,latestExtraStock)]).games;
+ const more=Array.from({length:70},(_,i)=>({...all[0],id:'divider-test-'+i,title:'확장 테스트 '+i,size:'large',shape:'square'}));
+ const panels=makeExpandedPanels([...all,...more]);
+ for(const panel of panels.slice(9,13)){
+  const dividers=panel.decorations.filter(d=>d.className==='draft-divider');
+  assert.ok(dividers.length>=3,panel.title);
+  const rect=d=>({x:parseFloat(d.style.left)*15.36,y:parseFloat(d.style.top)*10.24,w:parseFloat(d.style.width)*15.36,h:parseFloat(d.style.height)*10.24});
+  const intersects=(a,b)=>a.x<b.x+b.w-.01&&a.x+a.w>b.x+.01&&a.y<b.y+b.h-.01&&a.y+a.h>b.y+.01;
+  for(const d of dividers){const r=rect(d);const cap={x:r.x-r.w*1.75,y:r.y,w:r.w*4.5,h:r.h*.17};for(const p of panel.placements){assert.ok(!intersects(r,p),panel.title+' '+p.game.id);assert.ok(!intersects(cap,p),panel.title+' cap '+p.game.id);}}
+ }
 });

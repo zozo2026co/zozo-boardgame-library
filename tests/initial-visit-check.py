@@ -35,6 +35,10 @@ with sync_playwright() as p:
             })""")
             assert stats and all(abs(s['actual']-s['expected'])<1.1 and s['width']<=.83 for s in stats),stats
 
+        if number==7:
+            assert page.locator('[data-game="candidate-28"] .compact-title-line').all_text_contents()==['야옹이가','돌돌돌']
+        if number==10:
+            assert page.locator('.draft-divider').count()==4
         page.wait_for_function("Array.from(document.querySelectorAll('.painting-canvas img')).every(img=>img.complete && img.naturalWidth>0)")
     # Tenth panel uses actual painted artwork variants in three distinct rows.
     assert page.get_by_role('button',name='제10폭 쪽빛 동백').get_attribute('aria-current')=='true'
@@ -104,7 +108,7 @@ with sync_playwright() as p:
     expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/catan\.webp$'))
     page.wait_for_function("document.querySelector('.product-box-image').naturalWidth === 1536")
     page.goto('http://127.0.0.1:4173/#/games/ticket-ride-10th')
-    expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'/images/products/ticket-ride-10th-owned\.webp$'),timeout=60000)
+    expect(page.locator('.product-box-image')).to_have_attribute('src',re.compile(r'^data:image/webp;base64,'),timeout=60000)
     page.wait_for_function("document.querySelector('.product-box-image').naturalWidth > 0")
     expect(page.get_by_role('heading',name='간단한 룰')).to_be_visible()
     page.goto('http://127.0.0.1:4173/#/games/princes-florence')
@@ -160,3 +164,4 @@ with sync_playwright() as p:
     context.close()
     browser.close()
     print('PASS: fresh real Supabase guest automatically sees 228 games and panels 1–10; reload preserves the collection.')
+

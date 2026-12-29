@@ -187,6 +187,14 @@ with sync_playwright() as p:
     page.locator('.product-box-image').wait_for()
     assert page.locator('.product-box-image').get_attribute('src')==ref_url
     assert page.get_by_role('link',name='이미지 출처').is_visible()
+    # Exercise the exact owner-confirmed UUID with an intentionally ambiguous title.
+    manual=dict(seed[0],id='7d4b3de8-f83a-4460-afdf-17ca226f461f',title='티켓투라이드',english='')
+    page.evaluate("(games)=>{localStorage.setItem('zozo-games-v1',JSON.stringify(games))}",clean+[manual])
+    page.goto('http://127.0.0.1:5173/')
+    page.goto('http://127.0.0.1:5173/#/games/'+manual['id'])
+    page.wait_for_function("document.querySelector('.product-box-image')?.naturalWidth > 0")
+    assert page.locator('.product-box-image').get_attribute('src').startswith('data:image/webp;base64,')
     assert not errors,errors
     browser.close()
     print('PASS: seven panels, 132 unique links, empty shelf registration/edit/delete, fit at five viewport sizes, zoom, mobile menu, filter, detail, Context theme persistence, not found')
+

@@ -17,7 +17,7 @@ function ArtworkPiece({piece,game,originalTitle}){
  const adjustment=titleNode&&className.includes('compact-title')?labelAdjustments[game?.id]:null;
  const props={className,style:adjustment?{...piece.style,...adjustment,width:adjustment['--compact-width']}:piece.style};
  if(piece.tag==='img')return <img {...props} src={imgUrl(piece.image)} alt="" draggable={false}/>;
- const children=game?.id==='candidate-32'&&titleNode&&game.title==='닥터 마이크로브'?<><span className="compact-title-line">닥터</span><span className="compact-title-line">마이크로브</span></>:game&&titleNode&&game.title!==originalTitle?game.title:piece.children?.map((child,i)=><ArtworkPiece key={i} piece={child} game={game} originalTitle={originalTitle}/>);
+ const children=game?.id==='candidate-28'&&titleNode&&game.title==='야옹이가 돌돌돌'?<><span className="compact-title-line">야옹이가</span><span className="compact-title-line">돌돌돌</span></>:game?.id==='candidate-32'&&titleNode&&game.title==='닥터 마이크로브'?<><span className="compact-title-line">닥터</span><span className="compact-title-line">마이크로브</span></>:game&&titleNode&&game.title!==originalTitle?game.title:piece.children?.map((child,i)=><ArtworkPiece key={i} piece={child} game={game} originalTitle={originalTitle}/>);
  if(piece.tag==='div')return <div {...props}>{children}</div>;
  return <span {...props} data-template={piece.template} data-color={piece.color}>{children}</span>;
 }
