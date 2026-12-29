@@ -4,7 +4,7 @@ export const boxImages={
   "ciub": {"localImage":"images/products/ciub.webp","source":"사용자 제공 실물 소장 사진"},
   "speicherstadt": {"localImage":"images/products/speicherstadt.webp","source":"사용자 제공 실물 소장 사진"},
   "om-nom-nom": {"localImage":"images/products/om-nom-nom.webp","source":"사용자 제공 실물 소장 사진"},
-  "puerto-rico": {"localImage":"images/products/puerto-rico.webp","source":"사용자 제공 실물 소장 사진"},
+  "puerto-rico": {"localImage":"images/products/puerto-rico-owned.webp","source":"사용자 제공 alea 한국어 구판 정면 소장 사진"},
   "bruxelles-1893": {"localImage":"images/products/bruxelles-1893.webp","source":"사용자 제공 실물 소장 사진"},
   "sushi-wasabi": {"localImage":"images/products/sushi-wasabi.webp","source":"사용자 제공 실물 소장 사진"},
   "notre-dame": {"localImage":"images/products/notre-dame.webp","source":"사용자 제공 실물 소장 사진"},

@@ -32,3 +32,8 @@ test('anniversary, Florence and Tweegles images are local and available',()=>{
  assert.equal(getGameDetails('manual-id',{title:'티켓 투 라이드 10주년 기념판'}),getGameDetails('ticket-ride-10th'));
  assert.equal(getGameDetails('manual-id',{title:'티켓 투 라이드'}),null);
 });
+
+ test('Puerto Rico uses the newly supplied alea Korean edition front cover',()=>{
+ const p=photo({id:'puerto-rico'});assert.equal(p.localImage,'images/products/puerto-rico-owned.webp');assert.match(p.source,/한국어 구판/);
+ const bytes=fs.readFileSync(new URL('../public/'+p.localImage,import.meta.url));assert.equal(bytes.length,453232);assert.equal(bytes.toString('ascii',8,12),'WEBP');
+});
