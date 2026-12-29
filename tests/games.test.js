@@ -608,15 +608,20 @@ test('직접 등록한 10주년판도 제10폭과 제공된 사진에 연결하�
  assert.equal(panel.games.length,11);
 });
 
-test('제10폭 빈자리: 11폭에서 한 상자만 이동하고 1~9폭·개인 등록 기록을 보존',()=>{
+test('제11폭은 추가 게임이 있을 때만 표시하고 1~10폭 및 소장 기록을 보존',()=>{
  const clean=planCatalogCleanup(games,games).games;
  const all=planCatalogRevisions([...clean,...missingExpansion(clean,latestExtraStock)]).games;
  const extra=[{...all[0],id:'overflow-one',title:'추가 소장품 가',english:'Extra A',size:'large',shape:'square'},{...all[0],id:'overflow-two',title:'추가 소장품 나',english:'Extra B',size:'medium',shape:'rectangle'}];
  const before=makeExpandedPanels(all),after=makeExpandedPanels([...all,...extra]);
- assert.deepEqual(after.slice(0,9),before.slice(0,9));
- assert.equal(after[9].games.length,11);
- assert.equal(after[9].games.filter(g=>extra.some(e=>e.id===g.id)).length,1);
- assert.equal(after[10].games.length,1);
+ assert.equal(before.length,10);
+ assert.deepEqual(after.slice(0,10),before);
+ assert.equal(after[9].games.length,10);
+ assert.equal(makeExpandedPanels([...all,extra[0]])[10].games.length,1);
+ assert.deepEqual(after[10].games,extra);
+ assert.equal(after[10].artwork,'minhwa-chaekgado-11-reserve.webp');
+ assert.ok(after[10].decorations.length>=3);
+ assert.ok(after[10].placements.every(p=>p.visualGame.english===''));
+ assert.equal(makeExpandedPanels(all).length,10);
  assert.equal(new Set(after.flatMap(p=>p.games.filter(Boolean).map(g=>g.id))).size,all.length+2);
  const tenth=after[9];assert.equal(tenth.placements.filter(p=>getBoxTemplate(p.visualGame).id==='gold-chrysanthemum').length,2);
  assert.equal(tenth.placements.find(p=>p.game.id==='ciub').visualGame.title,'치우브\nCiúb');

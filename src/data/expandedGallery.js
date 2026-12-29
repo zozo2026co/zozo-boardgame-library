@@ -1,7 +1,7 @@
 import {approvedPanels} from './approvedPanels.js';
 import {getBoxShape} from './boxProfiles.js';
 import {getBoxTemplate} from './boxArt.js';
-import {balancePalette,paletteConflicts} from './expandedPalette.js';
+import {balancePalette,areAdjacent,placementColor} from './expandedPalette.js';
 import {makePanels} from './paintedLayouts.js';
 import {isAnniversaryGame as isAnniversary} from './photoReference.js';
 
@@ -65,7 +65,6 @@ const tenthBays={
 function curatedTenth(queue){
  const result=[];
  const anniversaryCount=queue.filter(isAnniversary).length;
- const hasOverflow=queue.some(g=>!isAnniversary(g)&&!tenthBays[g.id]);
  let anniversaryIndex=0;
  for(let i=0;i<queue.length;){
   const game=queue[i];
@@ -78,7 +77,6 @@ function curatedTenth(queue){
   const plan=tenthBays[game.id];
   if(!plan){i++;continue;}
   let {bay,boxTemplate,boxColor,title,galleryMotif}=plan;
-  if(anniversaryCount>1&&hasOverflow&&game.id==='notre-dame')bay=bounds(1210,416,1450,640);
   if(anniversaryCount>1){
    if(game.id==='speicherstadt')bay=bounds(85,690,390,916);
    if(game.id==='streams-metro')bay=bounds(410,690,535,916);
@@ -90,18 +88,6 @@ function curatedTenth(queue){
   const d=dimensions(visualGame),scale=game.id==='om-nom-nom'?1.12:1,ratio=d.w/d.h,w=Math.min(d.w*scale,bay.w,bay.h*ratio),h=w/ratio;
   result.push({game,visualGame,x:bay.x+(bay.w-w)/2,y:bay.y+bay.h-h,w,h});
   queue.splice(i,1);
- }
- // Pull exactly one overflow record into the open tenth-panel bay. Omit nothing
- // and leave the 1–9 approved panels and all other overflow records intact.
- if(result.length&&queue.length){
-  const bay=anniversaryCount>1?bounds(1015,416,1190,640):bounds(910,690,1190,916);
-  const index=queue.findIndex(g=>{const d=dimensions(g);return d.w<=bay.w&&d.h<=bay.h;});
-  const i=index<0?0:index,game=queue[i];
-  const place=visualGame=>{const d=dimensions(visualGame),ratio=d.w/d.h,w=Math.min(d.w,bay.w,bay.h*ratio),h=w/ratio;return {game,visualGame,x:bay.x+(bay.w-w)/2,y:bay.y+bay.h-h,w,h};};
-  const custom=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor);
-  const variants=custom?[{...game,english:''}]:['original','accent','ink'].map(boxColor=>({...game,boxColor,english:''}));
-  const choices=variants.map(place).sort((a,b)=>paletteConflicts([...result,a]).length-paletteConflicts([...result,b]).length);
-  result.push(choices[0]);queue.splice(i,1);
  }
  return result;
 }
@@ -153,6 +139,18 @@ function partitionedReserve(design,index,queue){
  });
  return {placements:packRows(rows,queue),decorations:cuts.flatMap((centers,row)=>centers.map(c=>makeDivider(c,row,design.artwork)))};
 }
+// Keep future panels Korean-first and vary adjacent painted colours without
+// mutating the owned record or overriding intentional custom artwork.
+function styleReserve(placements){
+ const result=[];
+ for(const p of placements){
+  const game=p.game,custom=Boolean(game.boxTemplate&&game.boxTemplate!=='auto'||game.boxColor&&game.boxColor!=='original');
+  const variants=(custom?[game]:['original','accent','ink'].map(boxColor=>({...game,boxColor}))).map(g=>({...p,visualGame:{...g,english:''}}));
+  const cost=q=>result.reduce((n,r)=>n+(placementColor(r)===placementColor(q)?(areAdjacent(r,q)?100:1):0),0);
+  result.push(variants.sort((a,b)=>cost(a)-cost(b))[0]);
+ }
+ return result;
+}
 function settleTenth(placements){
  // Rest the box on the visible wooden shelf rather than its back edge.
  return placements.map(p=>({...p,y:p.y+14}));
@@ -164,6 +162,7 @@ export function makeExpandedPanels(games){
  const occupied=new Set(fixed.flatMap(p=>p.games.filter(Boolean).map(g=>g.id)));
  const available=games.filter(g=>!occupied.has(g.id));
  const panels=[...fixed];
+ const tenthEstablished=Object.keys(tenthBays).every(id=>games.some(g=>g.id===id))&&games.some(isAnniversary);
  for(const design of approvedPanels){
   const placements=[];
   for(const slot of design.boxes){
@@ -195,6 +194,7 @@ export function makeExpandedPanels(games){
   const filled=new Set(placements.map(p=>p.game.id));
   const empty=design.boxes.filter(s=>!placements.some(p=>p.art===s.art||p.game.id===s.id||normalized(p.game.title)===normalized(s.title)));
   for(const slot of empty){
+   if(tenthEstablished)break;
    // Leave the removed Penguin's bay empty; do not relocate a reserve game.
    if(slot.id==='candidate-59'||slot.id==='candidate-138'||slot.id==='candidate-118')continue;
    const geometry=rectOf(slot.art);
@@ -226,10 +226,11 @@ export function makeExpandedPanels(games){
  for(const design of reserve){
   if(!available.length)break;
   const curated=design===reserve[0]?curatedTenth(available):[];
-  // Only one extra record fills the open tenth-panel bay; remaining games start on the next reserve painting.
+  // The approved tenth panel is fixed; additional records open the eleventh.
   const index=reserve.indexOf(design);
   const packed=curated.length?null:partitionedReserve(design,index,available);
-  const placements=settleTenth(curated.length?curated:packed.placements);
+  const placements=settleTenth(curated.length?curated:styleReserve(packed.placements));
+  if(!placements.length)continue;
   const decorations=curated.length?tenthDividers(design,placements):packed.decorations;
   panels.push({...design,future:true,expanded:true,placements,games:placements.map(p=>p.game),decorations});
  }
