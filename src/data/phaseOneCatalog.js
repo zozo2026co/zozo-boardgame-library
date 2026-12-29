@@ -37,7 +37,7 @@ export const catalogCompletionIntroductions={
  "candidate-103":"마법 물약에 넣을 재료를 비밀리에 선택하는 눈치 게임입니다. 주사위가 제시한 조건과 다른 참가자의 선택을 추측해야 합니다.",
  "candidate-101":"가축을 경매로 구입하고 다른 사람과 거래하여 동물 세트를 모으는 경제 카드 게임입니다. 돈의 가치와 상대의 협상 의도를 읽는 것이 중요합니다.",
  "candidate-106":"색과 기호가 있는 주사위를 이용해 여러 길을 전진하는 켈티스의 주사위 게임입니다. 이동과 소원석 확보의 균형을 맞춰 점수를 높입니다.",
- "candidate-150":"행복한바오밥의 그림 활동 중심 가족·파티 게임입니다. 최대 8명까지 즐기는 것으로 소장 상자에서 확인되며 세부 진행 방식은 설명서 확인이 필요합니다.",
+ "candidate-150":"한 가지 주제로 세 그림을 그리는 그림·눈치 파티 게임입니다. 진짜 예술가는 다른 사람과 겹치지 않는 그림을, 가짜 예술가는 진짜 예술가의 그림과 일치하는 그림을 그려 점수를 얻습니다.",
  "candidate-64":"당나귀에게 색깔 먹이를 주고 어떤 색의 먹이가 나올지 맞히는 기억력 게임입니다. 앞서 먹인 순서와 색 분포를 잘 기억해야 합니다.",
  "candidate-68":"꼬마 마녀를 소재로 여러 과제를 해결하는 어린이 협동 게임입니다. 함께 움직이며 목표를 달성하는 과정을 즐깁니다.",
  "candidate-31":"주사위로 얻은 자원을 활용해 자기만의 성을 그리는 롤앤라이트 게임입니다. 성벽과 탑 등 건축 요소를 선택하며 가장 가치 있는 성을 완성합니다.",
@@ -165,7 +165,7 @@ export function getGameIntroduction(game){
  return (!current||stockPlaceholders.has(current))&&reference?reference:current;
 }
 // The Korean edition's official page identifies the original title.
-export function getReferenceEnglish(game){return game?.english?.trim()||(game?.id==='candidate-135'?'Itchy Feet: The Travel Game':'');}
+export function getReferenceEnglish(game){return game?.english?.trim()||(game?.id==='candidate-135'?'Itchy Feet: The Travel Game':game?.id==='candidate-150'?'What the Fake?!':'');}
 const src=(label,url)=>({label,url});
 export const catalogCompletionDetailUpdates={
  "candidate-87":{"duration":"약 10분","sources":[{"label":"기본판 참고 사양","url":"https://boardgamegeek.com/boardgame/99219"}]},
@@ -236,11 +236,12 @@ export const phaseOneDetailUpdates={
  'uno-disney':{players:'2~4명',duration:'약 10분 (My First UNO 참고값)',publisher:'Mattel',year:'2009년 제품 정보',sources:[src('미키 마우스 클럽하우스 공식 설명서','https://service.mattel.com/instruction_sheets/n5831-0920.pdf'),src('My First UNO 기본판 시간','https://boardgamegeek.com/boardgame/9090')]}
 };
 export const phaseOneNewDetails={
+ 'candidate-150':{"players":"3~8명","age":"10세 이상","duration":"약 30분 (원판 참고)","publisher":"행복한바오밥 / Cocktail Games","year":"2014년 9월 제조 표기","rules":["참가자에게 진짜 예술가와 가짜 예술가 역할을 배정하고 주제 카드에서 이번 라운드의 주제를 정합니다. 모두 동시에 주제에 해당하는 그림 세 개를 그립니다.","마지막 한 사람을 제외한 모두가 그리기를 마치면 그림을 공개합니다. 진짜 예술가는 다른 사람과 겹치지 않는 유효한 그림마다 1점, 가짜 예술가는 진짜 예술가와 일치하는 유효한 그림마다 1점을 얻습니다.","기본 방식에서는 가짜 예술가 역할을 각자 한 번씩 맡을 때까지 진행하며, 총점이 가장 높은 사람이 승리합니다. 익숙해지면 역할을 숨기는 방식도 즐길 수 있습니다."],"sources":[{"label":"Cocktail Games 공식 설명서","url":"https://www.cocktailgames.com/wp-content/uploads/2016/04/What_the_fake_regles_BD.pdf"},{"label":"동일 원판 플레이 시간","url":"https://www.cliquenabend.de/spiele/492400-What-the-Fake.html"}],"note":"사용자 제공 국내 소장판 상자 뒷면에서 3~8명, 10세 이상, 카드 53장·연필 6개·워크시트 1세트·설명서 1부를 확인했습니다. 시간은 동일 원판의 참고값입니다. 게임 기획 Walter Obert, Stefano Negro, 일러스트 Stivo."},
  'up-and-down':{players:'2~6명',age:'5세 이상',duration:'20분',publisher:'Ravensburger',year:'2005년 기본판',rules:['게임판 구멍에 두더지 쌍을 넣고 색 조합이 적힌 과제 카드를 한 장씩 비밀리에 받습니다.','자기 차례에 서로 다른 두더지 세 개를 뒤집어 색 조합을 맞춥니다. 과제에 표시된 색별 수량과 정확히 일치하면 과제를 완료합니다.','완료한 과제 카드로 삽 점수를 모으며 게임이 끝났을 때 가장 높은 삽 점수를 받은 사람이 이깁니다.'],sources:[src('Ravensburger 2005년판 사양','https://boardgamegeek.com/boardgame/16149'),src('2005년판 진행 규칙','https://spelmagazijn.nl/nl/spelmag/upandd.html')],note:'사용자가 알려주신 라벤스부르거 판의 참고 규칙입니다. 소장판 설명서가 다르면 이를 우선합니다.'},
  'rummikub-disney':{players:'2~4명',age:'4세 이상',duration:'약 30분 (참고판)',publisher:'Pressman Toy Corporation',year:'2009년 저작권 표기 · 제품 #0405',rules:['초급: 받침대의 타일과 새로 뽑은 타일을 사용해 두 장씩 조합합니다. 같은 숫자·다른 색은 그룹, 같은 색의 연속 숫자는 런입니다. 타일 하단의 작은 도형으로 올바른 조합인지 확인합니다.','중급: 조커를 추가하여 필요한 숫자나 색의 타일을 대신합니다. 예를 들어 같은 색의 7과 9 사이에 조커를 두어 8로 사용할 수 있습니다.','고급: 그룹과 런을 각각 세 장 이상으로 만들어 일반 루미큐브에 가까운 조합을 연습합니다.'],sources:[src('2010년 참고판 제품 정보','https://www.nobleknight.com/P/2148126498/Rummikub-Disney-Kids-Edition-2010-Edition'),src('Pressman 디즈니 어린이판','https://www.koop.co.nz/products/disney-kids-edition-rummikub')],evidenceImage:'images/products/rummikub-disney-back.webp',note:'사용자가 제공한 Pressman 제품 #0405 상자 뒷면의 3단계 놀이 요약입니다. 구성품은 타일 42개, 받침대 4개, 규칙서입니다. 시작 배분, 세부 차례 및 종료·승리 조건은 전체 설명서에 따릅니다. 30분은 참고판 시간이며 상자에 표기되지 않았습니다.'}
 };
 export const phaseOnePending={
- 'akkilantis':{players:'소장판 확인 필요',age:'초등 고학년 대상 (교육 자료)',duration:'소장판 확인 필요',publisher:'행복한바오밥',rules:[],pending:true,note:'2nd 제품 소개에서 자본금으로 보석을 거래하여 가장 높은 수익을 내는 목표를 확인했습니다. 초기 배분, 거래 순서와 종료 조건은 소장 설명서가 필요합니다.',sources:[src('행복한바오밥 제공 교육 게임 소개','https://edu.chosun.com/m/edu_article.html?contid=2014010702444'),src('2nd 게임 소개 영상','https://www.youtube.com/watch?v=NowqJ_0RcxA')]},
+ 'akkilantis':{players:'2~4명',age:'9세 이상',duration:'30분 내외',publisher:'행복한바오밥',year:'2011년 8월 제조 표기 · 업그레이드판',rules:[],pending:true,note:'사용자 제공 소장판 상자 뒷면 확인: 노빈손 경제대륙 아낄란티스를 가다! 업그레이드판. 보석 무역상으로서 보석을 사고팔아 가장 많은 수익을 얻는 사람이 승리합니다. 구성품은 게임판, 생산 카드·액션 카드·시세표 각 18장, 선 마커, 보석 4종 총 72개, 게임돈, 주사위, 설명서입니다. 초기 배분 및 거래 진행 순서는 전체 설명서 확인이 필요합니다.',sources:[src('행복한바오밥 제공 교육 게임 소개','https://edu.chosun.com/m/edu_article.html?contid=2014010702444'),src('2nd 게임 소개 영상','https://www.youtube.com/watch?v=NowqJ_0RcxA')]},
 };
 export function enrichPhaseOneDetails(id,base){
  const patch=catalogCompletionDetailUpdates[id]??phaseOneDetailUpdates[id];if(!base||!patch)return base;
